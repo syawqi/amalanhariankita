@@ -42,6 +42,48 @@ it('puts the theme switch in the header, right before the credits link', () => {
   expect(within(kepala).getByRole('button', { name: /^Tema: (terang|gelap)\. Ganti ke (gelap|terang)\.$/ })).toBe(kontrol[0])
 })
 
+describe('back control in the header', () => {
+  afterEach(() => {
+    window.location.hash = ''
+  })
+
+  it.each(['#/', '#/quran', '#/salat', '#/tasbih', '#/doa'])('is absent on the root %s', (alamat) => {
+    window.location.hash = alamat
+    render(<App />)
+    expect(screen.queryByRole('link', { name: 'Kembali' })).not.toBeInTheDocument()
+  })
+
+  it.each([
+    ['#/quran/1', '#/quran'],
+    ['#/kiblat', '#/salat'],
+    ['#/arsip', '#/'],
+    ['#/arsip/2026-12-20', '#/arsip'],
+    ['#/tentang', '#/'],
+    ['#/tidak-ada', '#/'],
+  ])('on %s is a link in the header to %s', (alamat, tujuan) => {
+    window.location.hash = alamat
+    render(<App />)
+    const kepala = screen.getAllByRole('banner')[0]
+    const kembali = within(kepala).getByRole('link', { name: 'Kembali' })
+    expect(kembali).toHaveAttribute('href', tujuan)
+  })
+
+  it('comes first in the header, ahead of the theme switch and the credits link', () => {
+    window.location.hash = '#/tentang'
+    render(<App />)
+    const kontrol = [...screen.getByRole('banner').querySelectorAll('a, button')]
+    expect(kontrol.map((k) => k.textContent?.trim())).toEqual(['Kembali', 'Tema', 'Kredit dan Sumber'])
+  })
+
+  it('takes the visitor to the parent page, not out of the app', async () => {
+    window.location.hash = '#/quran/1'
+    render(<App />)
+    await userEvent.click(screen.getByRole('link', { name: 'Kembali' }))
+    expect(window.location.hash).toBe('#/quran')
+    expect(screen.queryByRole('link', { name: 'Kembali' })).not.toBeInTheDocument()
+  })
+})
+
 describe('scroll position on route change', () => {
   let posisi = 0
   const asli = Object.getOwnPropertyDescriptor(Element.prototype, 'scrollTop')

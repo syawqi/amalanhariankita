@@ -356,6 +356,13 @@ a.tombol-kecil {
   padding: var(--jarak-2) var(--jarak-3) 0;
 }
 
+/* Icon only: it sits at the left edge while the other controls stay on the right. */
+.tombol-kembali {
+  min-width: var(--target-sentuh);
+  justify-content: center;
+  margin-inline-end: auto;
+}
+
 /* The theme button and the credits link: same quiet label, same size. */
 .kontrol-kepala {
   display: inline-flex;
