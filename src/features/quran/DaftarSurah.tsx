@@ -1,5 +1,6 @@
 import { useEffect, useId, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { Ikon } from '../../ui/Ikon'
 import { daftarSurah, jumlahTersimpan, unduhSemua, UKURAN_UNDUHAN } from './data'
 import { daftarBookmark } from './penanda'
 import './quran.css'
@@ -69,6 +70,7 @@ function UnduhLuring() {
         <>
           <p>Simpan semua {JUMLAH_SURAH} surah di perangkat supaya bisa dibaca tanpa internet. Ukurannya sekitar {ukuranMB} MB.</p>
           <button type="button" className="tombol-garis" onClick={mulai}>
+            <Ikon nama="unduh" ukuran={20} />
             Unduh untuk luring
           </button>
         </>

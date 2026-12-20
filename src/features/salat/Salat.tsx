@@ -4,6 +4,7 @@ import { jadwalHari, namaHari, singkatanZona } from './hari'
 import { formatJam, type Jadwal } from './hitung'
 import { useLokasi, type HasilGps, type Lokasi } from './lokasi'
 import { PilihKota } from './PilihKota'
+import { Ikon } from '../../ui/Ikon'
 import './salat.css'
 
 const BARIS: { kunci: keyof Jadwal; nama: string }[] = [
@@ -90,7 +91,10 @@ function WaktuSalat({ lokasi, onUbah }: { lokasi: Lokasi; onUbah(): void }) {
         <p>Dihitung di perangkat ini dengan sudut Subuh 20°, Isya 18°, dan ihtiyat 3 menit. Lokasi tidak dikirim ke mana pun.</p>
       </div>
       <p className="tautan-kiblat">
-        <Link to="/kiblat">Arah kiblat dari lokasi ini</Link>
+        <Link to="/kiblat" className="dengan-ikon">
+          <Ikon nama="kiblat" ukuran={20} />
+          Arah kiblat dari lokasi ini
+        </Link>
       </p>
     </>
   )
@@ -113,6 +117,7 @@ function PilihLokasi({ mintaGps, onSelesai }: { mintaGps(): Promise<HasilGps>; o
       {adaGps ? (
         <div className="gps">
           <button type="button" className="tombol-utama" onClick={pakaiGps} disabled={gps === 'mencari'}>
+            <Ikon nama="lokasi" ukuran={20} />
             Gunakan lokasi saya
           </button>
           {gps === 'mencari' && <p role="status">Mencari lokasi…</p>}

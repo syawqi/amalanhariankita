@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { createHashRouter, NavLink, Outlet, RouterProvider, useLocation } from 'react-router-dom'
 import { pageRoutes } from './routes'
+import { Ikon, type NamaIkon } from './ui/Ikon'
 
-const navItems = [
-  { to: '/', label: 'Beranda', end: true },
-  { to: '/quran', label: "Qur'an", end: false },
-  { to: '/salat', label: 'Salat', end: false },
-  { to: '/tasbih', label: 'Tasbih', end: false },
-  { to: '/doa', label: 'Doa', end: false },
+const navItems: { to: string; label: string; ikon: NamaIkon; end: boolean }[] = [
+  { to: '/', label: 'Beranda', ikon: 'beranda', end: true },
+  { to: '/quran', label: "Qur'an", ikon: 'quran', end: false },
+  { to: '/salat', label: 'Salat', ikon: 'salat', end: false },
+  { to: '/tasbih', label: 'Tasbih', ikon: 'tasbih', end: false },
+  { to: '/doa', label: 'Doa', ikon: 'doa', end: false },
 ]
 
 // The router owns the URL hash, so the skip link moves focus itself instead of navigating to #isi.
@@ -33,12 +34,18 @@ function Layout() {
       <a href="#isi" className="lewati-ke-isi" onClick={lewatiKeIsi}>
         Lewati ke isi
       </a>
+      <header className="kepala-aplikasi">
+        <NavLink to="/tentang" className="tautan-sumber" aria-label="Kredit dan sumber">
+          <Ikon nama="sumber" />
+        </NavLink>
+      </header>
       <main id="isi" className="isi" tabIndex={-1}>
         <Outlet />
       </main>
       <nav className="bilah-bawah" aria-label="Navigasi utama">
         {navItems.map(item => (
           <NavLink key={item.to} to={item.to} end={item.end}>
+            <Ikon nama={item.ikon} />
             {item.label}
           </NavLink>
         ))}

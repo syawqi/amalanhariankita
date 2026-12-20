@@ -146,7 +146,7 @@
   position: sticky;
   top: 0;
   z-index: 2;
-  margin: calc(-1 * var(--jarak-5)) calc(-1 * var(--jarak-3)) 0;
+  margin: calc(-1 * var(--isi-atas)) calc(-1 * var(--jarak-3)) 0;
   padding: var(--jarak-2) var(--jarak-3);
   background: var(--warna-latar);
   border-bottom: 1px solid var(--warna-garis);
@@ -160,8 +160,6 @@
 }
 
 .surah-bilah-baris a {
-  display: inline-flex;
-  align-items: center;
   min-height: 44px;
 }
 
@@ -306,11 +304,20 @@
   font-size: 0.9375rem;
 }
 
+/* The footnote icon replaces the disclosure triangle; the note opening right below shows the state. */
 .ayat-catatan summary {
+  display: flex;
+  align-items: center;
+  gap: var(--jarak-2);
+  list-style: none;
   width: fit-content;
   padding: 0.625rem 0;
   color: var(--warna-aksen-teks);
   font-weight: 600;
+}
+
+.ayat-catatan summary::-webkit-details-marker {
+  display: none;
 }
 
 .ayat-catatan summary:hover {
@@ -341,7 +348,5 @@
 }
 
 .surah-tidak-ada a {
-  display: inline-flex;
-  align-items: center;
   min-height: 44px;
 }

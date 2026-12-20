@@ -64,10 +64,25 @@ input[type='radio']:not(:disabled) {
   border-radius: var(--sudut-kecil);
 }
 
+/* An icon always sits before its visible label, centred on the text line. */
+.ikon {
+  flex: none;
+}
+
+.dengan-ikon {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--jarak-2);
+}
+
 /* Buttons shared by the list and reading screens. */
 .tombol-utama,
 .tombol-garis,
 .tombol-kecil {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--jarak-2);
   min-height: 44px;
   padding: var(--jarak-2) var(--jarak-3);
   border-radius: var(--sudut-kecil);
@@ -152,10 +167,46 @@ input[type='radio']:not(:disabled) {
   transform: none;
 }
 
-.isi {
+.kepala-aplikasi {
+  display: flex;
+  justify-content: flex-end;
   max-width: var(--lebar-baca);
   margin: 0 auto;
-  padding: var(--jarak-5) var(--jarak-3) calc(var(--tinggi-bilah-bawah) + env(safe-area-inset-bottom) + var(--jarak-5));
+  padding: var(--jarak-2) var(--jarak-3) 0;
+}
+
+/* The 44px target is wider than the 24px icon; the negative margin lines the icon up with the text column. */
+.tautan-sumber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  border-radius: var(--sudut-pil);
+  color: var(--warna-teks-redup);
+}
+
+.tautan-sumber:hover {
+  color: var(--warna-teks);
+  background: var(--warna-permukaan);
+}
+
+.tautan-sumber:active {
+  background: var(--warna-aksen-lembut);
+}
+
+.tautan-sumber[aria-current='page'] {
+  background: var(--warna-aksen-lembut);
+  color: var(--warna-aksen-teks);
+}
+
+/* Pages that pin a bar to the top pull it up by --isi-atas so it starts flush under the header. */
+.isi {
+  --isi-atas: var(--jarak-3);
+  max-width: var(--lebar-baca);
+  margin: 0 auto;
+  padding: var(--isi-atas) var(--jarak-3) calc(var(--tinggi-bilah-bawah) + env(safe-area-inset-bottom) + var(--jarak-5));
 }
 
 .isi:focus {
@@ -178,12 +229,15 @@ input[type='radio']:not(:disabled) {
   max-width: 7rem;
   min-height: 44px;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: var(--jarak-2) var(--jarak-1);
+  gap: 2px;
+  padding: var(--jarak-1);
   border-radius: var(--sudut-pil);
   color: var(--warna-teks-redup);
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
+  line-height: 1.2;
   text-decoration: none;
   white-space: nowrap;
 }

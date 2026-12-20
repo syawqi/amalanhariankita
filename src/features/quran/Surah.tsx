@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useTersimpan } from '../../lib/store'
+import { Ikon } from '../../ui/Ikon'
 import { Ayat } from './Ayat'
 import { alamatAudio, tandaiGagalAudio, useAudioGagal } from './audio'
 import { ambilSurah, daftarSurah, type SurahFile, type SurahMeta } from './data'
@@ -45,7 +46,10 @@ function TidakDitemukan() {
     <div className="surah-tidak-ada">
       <h1>Surah tidak ditemukan</h1>
       <p>Nomor surah di alamat ini tidak ada. Al-Qur'an terdiri dari 114 surah.</p>
-      <Link to="/quran">Kembali ke daftar surah</Link>
+      <Link to="/quran" className="dengan-ikon">
+        <Ikon nama="kembali" ukuran={20} />
+        Kembali ke daftar surah
+      </Link>
     </div>
   )
 }
@@ -177,7 +181,10 @@ function BacaSurah({ meta }: { meta: SurahMeta }) {
     <div className="surah">
       <div className="surah-bilah" onKeyDown={tutupDenganEscape}>
         <div className="surah-bilah-baris">
-          <Link to="/quran">Daftar surah</Link>
+          <Link to="/quran" className="dengan-ikon">
+            <Ikon nama="kembali" ukuran={20} />
+            Daftar surah
+          </Link>
           <button
             ref={tombolTampilan}
             type="button"
@@ -186,6 +193,7 @@ function BacaSurah({ meta }: { meta: SurahMeta }) {
             aria-controls="panel-tampilan"
             onClick={() => setPanelBuka(!panelBuka)}
           >
+            <Ikon nama="tampilan" ukuran={20} />
             Tampilan
           </button>
         </div>

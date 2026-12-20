@@ -1,4 +1,5 @@
 import { memo } from 'react'
+import { Ikon } from '../../ui/Ikon'
 
 type Props = {
   nomor: number
@@ -31,6 +32,7 @@ export const Ayat = memo(function Ayat(p: Props) {
                 data-aktif={p.diputar || undefined}
                 onClick={() => p.onPutar(p.nomor)}
               >
+                <Ikon nama={p.diputar ? 'hentikan' : 'putar'} ukuran={20} />
                 {p.diputar ? 'Hentikan' : 'Putar'}
               </button>
             )}
@@ -41,6 +43,7 @@ export const Ayat = memo(function Ayat(p: Props) {
               aria-pressed={p.ditandai}
               onClick={() => p.onTandai(p.nomor)}
             >
+              <Ikon nama={p.ditandai ? 'bookmark-terisi' : 'bookmark'} ukuran={20} />
               Bookmark
             </button>
           </div>
@@ -52,7 +55,10 @@ export const Ayat = memo(function Ayat(p: Props) {
         {p.terjemah !== null && <p className="ayat-terjemah">{p.terjemah.trim()}</p>}
         {p.catatan !== null && (
           <details className="ayat-catatan">
-            <summary>Catatan kaki</summary>
+            <summary>
+              <Ikon nama="catatan" ukuran={20} />
+              Catatan kaki
+            </summary>
             <p>{p.catatan.trim()}</p>
           </details>
         )}

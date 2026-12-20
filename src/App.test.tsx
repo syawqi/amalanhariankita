@@ -22,6 +22,18 @@ it('skip link moves focus to the main content without changing the route', async
   expect(screen.getByRole('link', { name: 'Tasbih' })).toHaveAttribute('aria-current', 'page')
 })
 
+describe('credits and sources link', () => {
+  it.each(['#/', '#/quran/1'])('is on %s and opens the credits page', async (alamat) => {
+    window.location.hash = alamat
+    render(<App />)
+    const tautan = screen.getByRole('link', { name: 'Kredit dan sumber' })
+    expect(tautan).not.toHaveAttribute('aria-current')
+    await userEvent.click(tautan)
+    expect(window.location.hash).toBe('#/tentang')
+    expect(screen.getByRole('link', { name: 'Kredit dan sumber' })).toHaveAttribute('aria-current', 'page')
+  })
+})
+
 describe('scroll position on route change', () => {
   let posisi = 0
   const asli = Object.getOwnPropertyDescriptor(Element.prototype, 'scrollTop')
