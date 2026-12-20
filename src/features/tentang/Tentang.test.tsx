@@ -52,7 +52,7 @@ it('opens every external link safely in a new tab', () => {
 it('links each source to its public address', () => {
   tampil()
   // Every external link tells a screen reader that it opens a new tab.
-  const alamat = (nama: string) => screen.getAllByRole('link', { name: `${nama} (membuka tab baru)` })[0].getAttribute('href')
+  const alamat = (nama: string) => screen.getAllByRole('link', { name: `${nama}, membuka tab baru` })[0].getAttribute('href')
   expect(alamat('quran.nu.or.id')).toBe('https://quran.nu.or.id/')
   expect(alamat('hadits.nu.or.id')).toBe('https://hadits.nu.or.id/')
   expect(alamat('Quran Foundation')).toBe('https://quran.foundation/')

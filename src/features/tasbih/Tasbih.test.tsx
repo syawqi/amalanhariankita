@@ -57,7 +57,7 @@ describe('zikir only in the picker', () => {
   it('still counts a sholawat opened from its link, with its text and source, and leads back to free counting', async () => {
     tampil('/tasbih?bacaan=uji-sholawat', [...DAFTAR, SHOLAWAT])
     expect(screen.getByText('[arab sholawat]')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Sumber sholawat (membuka tab baru)' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Sumber sholawat, membuka tab baru' })).toBeInTheDocument()
     expect(pilihan()).not.toContain('Uji sholawat')
     pencet(2)
     expect(tombolHitung()).toHaveAccessibleName('Hitung, Uji sholawat')

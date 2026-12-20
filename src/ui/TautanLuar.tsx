@@ -6,8 +6,10 @@ export function TautanLuar({ href, children }: { href: string; children: ReactNo
   return (
     <a href={href} target="_blank" rel="noopener noreferrer" className="dengan-ikon">
       <Ikon nama="tautan-luar" ukuran={20} />
+      {/* No space before the note: a visible trailing space would be underlined before the next punctuation. */}
       <span>
-        {children} <span className="hanya-pembaca-layar">(membuka tab baru)</span>
+        {children}
+        <span className="hanya-pembaca-layar">, membuka tab baru</span>
       </span>
     </a>
   )
