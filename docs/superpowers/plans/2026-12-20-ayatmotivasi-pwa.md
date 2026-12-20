@@ -395,6 +395,7 @@ test('every built entry has arab, terjemah, sumber and an NU url (or a surah ref
 - [ ] **Step 2:** In the browser: load once online; go offline (DevTools); reload. Verify and record each: Beranda, Arsip, Tasbih, Doa, Salat (saved location), Kiblat (degrees) work; a surah opened earlier opens; a surah never opened shows the retry message; after "Unduh untuk luring" every surah opens; audio button hides with its note.
 - [ ] **Step 3:** Network tab while online: the only third-party requests are to `verses.quran.com` on play. No request to any Kemenag host, Google Fonts, or analytics.
 - [ ] **Step 4:** Run the full antislop delivery gate across the app and Lighthouse (PWA installable, accessibility ≥ 95). Fix failures in the owning feature, re-run its tests.
+- [ ] **Step 4b (added 20 Dec, owner chose Firebase Hosting):** Create `firebase.json` for static hosting only: `"public": "dist"`, ignore defaults, headers `Cache-Control: no-cache` for `/index.html`, `/sw.js`, `/manifest.webmanifest` and `public, max-age=31536000, immutable` for `/assets/**`; no rewrites (hash router). No `.firebaserc`, no Firebase SDK, no deploy: the owner creates the project and runs the deploy. Add a short "Unggah ke Firebase Hosting" section to `docs/uji-luring.md` with the three commands the owner runs (`npm run build`, `firebase use --add`, `firebase deploy --only hosting`).
 - [ ] **Step 5:** Write results to `docs/uji-luring.md`, including anything not verified (real iPhone install, real compass). Commit: `record offline and release checks`.
 
 ## Owner checkpoints (work stops for these)
@@ -403,4 +404,4 @@ test('every built entry has arab, terjemah, sumber and an NU url (or a surah ref
 2. Task 7: only if the official Kemenag schedule is unreachable.
 3. Task 12: review of the doa and zikir list.
 
-Not in this plan (owner's, from spec §7): LPMQ letter, domain and hosting.
+Not in this plan (owner's, from spec §7): LPMQ letter, Firebase project and deploy, domain.

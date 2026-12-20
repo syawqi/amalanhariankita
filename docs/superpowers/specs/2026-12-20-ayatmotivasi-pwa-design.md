@@ -120,10 +120,10 @@ Bagian 1 dan 3–6 adalah **[usulan]** yang tidak ditolak pemilik.
 - Susunan folder, pustaka pendukung (router, penyimpanan lokal), dan rincian tampilan selama mengikuti 5.1.
 - Bentuk persis berkas JSON ringkas.
 - Pengujian: uji unit untuk hitung salat (bandingkan dengan jadwal Kemenag beberapa kota), sudut kiblat, pengubah data (jumlah ayat per surah cocok, teks identik dengan sumber), dan penghitung tasbih; uji pasang dan luring di peramban.
-- Hosting: situs statis; penyedia dan domain belum diputuskan pemilik. Versi pertama cukup berjalan lokal dan siap diunggah.
+- Hosting: **Firebase Hosting [keputusan pemilik, 20 Des 2026]**, hanya sebagai hosting statis (tanpa Firestore, Auth, Analytics, atau SDK Firebase di aplikasi). Pembangun menyiapkan `firebase.json`; proyek Firebase, login, dan perintah unggah dilakukan pemilik.
 
 ## 7. Terbuka (urusan pemilik, tidak menghalangi pembangunan)
 
 1. Surat ke LPMQ Kemenag: izin data dan kebutuhan tashih. Draf bisa disiapkan; pengiriman oleh pemilik.
-2. Domain dan tempat hosting.
+2. Proyek Firebase (nama proyek, login) dan domain. Tempat hosting sudah diputuskan: Firebase Hosting.
 3. Pemeriksaan daftar doa dan zikir sebelum rilis.
