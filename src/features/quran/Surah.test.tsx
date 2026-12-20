@@ -123,7 +123,16 @@ it.each([
 it('leaves going back to the list to the header, so the reading bar holds only the display button', async () => {
   tampilkan('/quran/1')
   await screen.findAllByRole('article')
-  expect(screen.queryByRole('link', { name: 'Daftar surah' })).not.toBeInTheDocument()
+  const bilah = screen.getByRole('button', { name: 'Tampilan' }).closest<HTMLElement>('.surah-bilah')!
+  expect(within(bilah).queryByRole('link')).not.toBeInTheDocument()
+})
+
+it.each(['1', '36', '114'])('ends surah %s with a link back to the surah list', async (nomor) => {
+  ambilMock.mockResolvedValue(fatihah)
+  tampilkan(`/quran/${nomor}`)
+  await screen.findAllByRole('article')
+  const lain = screen.getByRole('navigation', { name: 'Surah lain' })
+  expect(within(lain).getByRole('link', { name: 'Daftar surah' })).toHaveAttribute('href', '/quran')
 })
 
 it('hides latin when the reader turns it off and remembers it', async () => {

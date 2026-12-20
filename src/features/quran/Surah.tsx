@@ -293,7 +293,11 @@ function BacaSurah({ meta }: { meta: SurahMeta }) {
 
       <nav className="surah-lain" aria-label="Surah lain">
         {sebelum && <Link to={`/quran/${sebelum.id}`}>Sebelumnya: {sebelum.nama}</Link>}
-        {sesudah && <Link to={`/quran/${sesudah.id}`}>Berikutnya: {sesudah.nama}</Link>}
+        {sesudah && <Link to={`/quran/${sesudah.id}`} className="surah-lain-berikut">Berikutnya: {sesudah.nama}</Link>}
+        <Link to="/quran" className="surah-lain-daftar dengan-ikon">
+          <Ikon nama="kembali" ukuran={20} />
+          Daftar surah
+        </Link>
       </nav>
 
       <footer className="sumber">

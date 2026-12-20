@@ -248,6 +248,11 @@
   min-height: var(--target-sentuh);
 }
 
-.surah-lain a:last-child {
+.surah-lain a.surah-lain-berikut {
   margin-left: auto;
+}
+
+/* On its own row under the neighbours, which keep their left and right places even when one is missing. */
+.surah-lain a.surah-lain-daftar {
+  flex-basis: 100%;
 }
