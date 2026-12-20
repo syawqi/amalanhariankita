@@ -14,6 +14,28 @@ export function Tentang() {
   return (
     <div className="tentang">
       <h1>Kredit dan sumber</h1>
+
+      <section className="persembahan">
+        <h2>Persembahan</h2>
+        <p>Aplikasi ini dipersembahkan untuk almarhum dan almarhumah:</p>
+        <ul className="persembahan-nama" aria-label="Nama yang didoakan">
+          {NAMA_PERSEMBAHAN.map((nama) => (
+            <li key={nama}>{nama}</li>
+          ))}
+        </ul>
+        <p>serta kaum muslimin dan muslimat yang telah mendahului kita.</p>
+        <p>
+          Semoga Allah mengampuni mereka, merahmati mereka, melapangkan kubur mereka, dan menempatkan mereka di tempat
+          terbaik di sisi-Nya.
+        </p>
+        <p>Semoga setiap bacaan di aplikasi ini menjadi kebaikan bagi mereka.</p>
+        {semuaBacaan.some((b) => b.id === ID_DOA_ORANG_TUA) && (
+          <p className="persembahan-doa">
+            <Link to={`/doa/${ID_DOA_ORANG_TUA}`}>Doa untuk kedua orang tua</Link>
+          </p>
+        )}
+      </section>
+
       <p>
         Halaman ini menyebut asal setiap bahan di aplikasi. Bila ada teks yang keliru, kabari lewat Instagram{' '}
         <TautanLuar href={URL_INSTAGRAM}>{AKUN_INSTAGRAM}</TautanLuar>.
@@ -99,21 +121,6 @@ export function Tentang() {
         Aplikasi ini gratis dan nirlaba, untuk syiar Islam dan motivasi harian, rumah akun{' '}
         <TautanLuar href={URL_INSTAGRAM}>{AKUN_INSTAGRAM}</TautanLuar>. Saran dan koreksi bisa dikirim lewat Instagram itu.
       </p>
-
-      <h2>Persembahan</h2>
-      <p>Aplikasi ini dipersembahkan untuk:</p>
-      <ul className="persembahan-nama" aria-label="Nama yang didoakan">
-        {NAMA_PERSEMBAHAN.map((nama) => (
-          <li key={nama}>{nama}</li>
-        ))}
-      </ul>
-      <p>serta kaum muslimin dan muslimat yang telah mendahului kita.</p>
-      <p>Semoga Allah mengampuni dan merahmati mereka.</p>
-      {semuaBacaan.some((b) => b.id === ID_DOA_ORANG_TUA) && (
-        <p className="persembahan-doa">
-          <Link to={`/doa/${ID_DOA_ORANG_TUA}`}>Doa untuk kedua orang tua</Link>
-        </p>
-      )}
     </div>
   )
 }

@@ -17,6 +17,7 @@ it('has one h1 and the sections in order', () => {
   tampil()
   expect(screen.getAllByRole('heading', { level: 1 }).map(h => h.textContent)).toEqual(['Kredit dan sumber'])
   expect(screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent)).toEqual([
+    'Persembahan',
     "Al-Qur'an",
     'Audio',
     'Doa, zikir, dan sholawat',
@@ -27,7 +28,6 @@ it('has one h1 and the sections in order', () => {
     'Ikon',
     'Privasi',
     'Tanpa biaya',
-    'Persembahan',
   ])
 })
 
@@ -111,18 +111,30 @@ describe('the dedication', () => {
     'Ratna Ningsih Binti M Udin',
   ]
 
-  it('closes the page with the twelve names in the order the owner gave them', () => {
-    tampil()
+  it('opens the page, before the introduction, with the twelve names in the order the owner gave them', () => {
+    const { container } = tampil()
     const judul = bagian('Persembahan')
-    expect(screen.getAllByRole('heading', { level: 2 }).at(-1)).toBe(judul)
-    expect(screen.getByText('Aplikasi ini dipersembahkan untuk:')).toBeInTheDocument()
+    expect(screen.getAllByRole('heading', { level: 2 })[0]).toBe(judul)
+    expect(container.querySelector('h1')?.nextElementSibling?.firstElementChild).toBe(judul)
+    const pembuka = screen.getByText('Aplikasi ini dipersembahkan untuk almarhum dan almarhumah:')
+    expect(judul.nextElementSibling).toBe(pembuka)
+    const pengantar = screen.getByText(/^Halaman ini menyebut asal setiap bahan/)
+    expect(pembuka.compareDocumentPosition(pengantar) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(within(screen.getByRole('list', { name: 'Nama yang didoakan' })).getAllByRole('listitem').map((li) => li.textContent)).toEqual(NAMA)
     expect(screen.getByText('serta kaum muslimin dan muslimat yang telah mendahului kita.')).toBeInTheDocument()
-    expect(screen.getByText('Semoga Allah mengampuni dan merahmati mereka.')).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'Semoga Allah mengampuni mereka, merahmati mereka, melapangkan kubur mereka, dan menempatkan mereka di tempat terbaik di sisi-Nya.',
+      ),
+    ).toBeInTheDocument()
+    expect(screen.getByText('Semoga setiap bacaan di aplikasi ini menjadi kebaikan bagi mereka.')).toBeInTheDocument()
   })
 
-  it('links to the doa for both parents in the Doa menu', () => {
+  it('ends with the link to the doa for both parents in the Doa menu', () => {
     tampil()
-    expect(screen.getByRole('link', { name: 'Doa untuk kedua orang tua' })).toHaveAttribute('href', '/doa/doa-untuk-kedua-orang-tua')
+    const tautan = screen.getByRole('link', { name: 'Doa untuk kedua orang tua' })
+    expect(tautan).toHaveAttribute('href', '/doa/doa-untuk-kedua-orang-tua')
+    expect(tautan.parentElement?.nextElementSibling).toBeNull()
+    expect(tautan.closest('section')?.nextElementSibling).toBe(screen.getByText(/^Halaman ini menyebut asal setiap bahan/))
   })
 })

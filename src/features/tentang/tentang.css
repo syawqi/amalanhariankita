@@ -17,6 +17,11 @@
   vertical-align: -0.2em;
 }
 
+/* The dedication opens the page; the wider gap after it keeps the introduction from reading as part of it. */
+.persembahan {
+  margin-bottom: var(--jarak-5);
+}
+
 /* Names one per line, unmarked, with room between them so each can be read on its own. */
 .persembahan-nama {
   margin: 0 0 var(--jarak-3);
