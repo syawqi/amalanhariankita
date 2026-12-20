@@ -44,12 +44,6 @@ function WaktuSalat({ lokasi, onUbah }: { lokasi: Lokasi; onUbah(): void }) {
       ) : (
         <p className="kosong">{JADWAL_TIDAK_TERHITUNG}</p>
       )}
-      <p className="tautan-kiblat">
-        <Link to="/kiblat" className="dengan-ikon">
-          <Ikon nama="kiblat" ukuran={20} />
-          Arah kiblat dari lokasi ini
-        </Link>
-      </p>
     </>
   )
 }
@@ -100,6 +94,12 @@ export function Salat() {
       <h1 ref={judulRef} tabIndex={-1}>
         Jadwal salat
       </h1>
+      <p className="tautan-kiblat">
+        <Link to="/kiblat" className="tombol-garis">
+          <Ikon nama="kiblat" ukuran={20} />
+          Arah kiblat
+        </Link>
+      </p>
       {tampilPilihan ? (
         <>
           {lokasi && (

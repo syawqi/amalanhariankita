@@ -227,12 +227,31 @@ describe('with a saved location', () => {
     expect(screen.getByText('Kota Jakarta Pusat')).toBeInTheDocument()
   })
 
-  it('notes that the times are calculated and links to Kiblat', () => {
+  it('notes that the times are calculated', () => {
     simpanLokasi(JAKARTA)
     mulaiWaktu('2026-12-20T05:00:00Z')
     tampil()
     expect(screen.getByText(CATATAN_SELISIH_JADWAL)).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /Arah kiblat/ })).toHaveAttribute('href', '/kiblat')
+  })
+})
+
+describe('link to Kiblat', () => {
+  const cekTautan = () => expect(screen.getAllByRole('link', { name: 'Arah kiblat' })).toHaveLength(1)
+
+  it('shows in the picker when no location is saved', () => {
+    tampil()
+    cekTautan()
+    expect(screen.getByRole('link', { name: 'Arah kiblat' })).toHaveAttribute('href', '/kiblat')
+  })
+
+  it('shows with the schedule and while the picker is open for a saved location', async () => {
+    simpanLokasi(JAKARTA)
+    mulaiWaktu('2026-12-20T05:00:00Z')
+    tampil()
+    cekTautan()
+    expect(screen.getByRole('link', { name: 'Arah kiblat' })).toHaveAttribute('href', '/kiblat')
+    await userEvent.click(screen.getByRole('button', { name: 'Ubah' }))
+    cekTautan()
   })
 })
 
@@ -242,4 +261,5 @@ it('says the schedule cannot be computed instead of failing near the pole', () =
   tampil()
   expect(screen.getByText(/Waktu salat tidak bisa dihitung untuk lokasi ini/)).toBeInTheDocument()
   expect(screen.getByRole('button', { name: 'Ubah' })).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Arah kiblat' })).toHaveAttribute('href', '/kiblat')
 })

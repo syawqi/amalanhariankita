@@ -90,6 +90,12 @@ input[type='radio']:not(:disabled) {
   font-weight: 600;
 }
 
+a.tombol-utama,
+a.tombol-garis,
+a.tombol-kecil {
+  text-decoration: none;
+}
+
 .tombol-utama {
   border: 0;
   background: var(--warna-aksen-teks);

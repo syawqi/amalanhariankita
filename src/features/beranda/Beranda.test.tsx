@@ -208,6 +208,16 @@ describe('secondary rows', () => {
     expect(screen.getByRole('link', { name: 'Lanjutkan membaca Al-Baqarah, ayat 255' })).toHaveAttribute('href', '/quran/2?ayat=255')
   })
 
+  it('links to the qibla page with and without a saved location', () => {
+    mulaiWaktu(new Date(2026, 11, 19, 7))
+    const { unmount } = tampil()
+    expect(screen.getByRole('link', { name: 'Arah kiblat' })).toHaveAttribute('href', '/kiblat')
+    unmount()
+    localStorage.setItem('aam:lokasi', JSON.stringify({ nama: 'Kota Jakarta Pusat', lat: -6.17, lon: 106.82, zona: 'Asia/Jakarta' }))
+    tampil()
+    expect(screen.getByRole('link', { name: 'Arah kiblat' })).toHaveAttribute('href', '/kiblat')
+  })
+
   it('links to the archive', () => {
     mulaiWaktu(new Date(2026, 11, 19, 7))
     tampil()

@@ -50,6 +50,10 @@ function Pintasan() {
           Atur lokasi untuk jadwal salat
         </Link>
       )}
+      <Link to="/kiblat" className="dengan-ikon">
+        <Ikon nama="kiblat" ukuran={20} />
+        Arah kiblat
+      </Link>
       <LanjutkanMembaca />
       <Link to="/arsip" className="dengan-ikon">
         <Ikon nama="arsip" ukuran={20} />

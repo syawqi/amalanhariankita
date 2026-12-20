@@ -100,11 +100,5 @@
 }
 
 .tautan-kiblat {
-  margin: var(--jarak-4) 0 0;
-}
-
-.tautan-kiblat a {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--target-sentuh);
+  margin: var(--jarak-3) 0 var(--jarak-4);
 }
