@@ -2,7 +2,7 @@ import { useId, useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useTersimpan } from '../../lib/store'
 import { useHariIni } from '../../lib/tanggal'
-import { hitunganHariIni, idTersimpan, petaDariTersimpan, pilihZikir, tambah, ulang, type PetaHitungan } from './hitung'
+import { hitunganHariIni, type Hitungan, idTersimpan, petaDariTersimpan, pilihZikir, tambah, ulang, type PetaHitungan } from './hitung'
 import { Penghitung } from './Penghitung'
 import { TeksZikir } from './TeksZikir'
 import { semuaZikir, type Zikir } from './zikir'
@@ -36,7 +36,7 @@ export function Tasbih({ daftar = semuaZikir }: { daftar?: Zikir[] }) {
 
   const hitungan = hitunganHariIni(peta, zikir.id, hariIni)
 
-  function simpanHitungan(baru: ReturnType<typeof tambah>) {
+  function simpanHitungan(baru: Hitungan) {
     const petaBaru: PetaHitungan = { ...peta, [baru.zikir]: baru }
     simpanPeta(petaBaru)
   }

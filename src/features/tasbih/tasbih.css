@@ -1,8 +1,3 @@
-.tasbih .kosong {
-  margin-top: var(--jarak-4);
-  color: var(--warna-teks-redup);
-}
-
 .pilihan-label {
   display: block;
   margin-bottom: var(--jarak-1);
@@ -51,7 +46,7 @@
   margin-top: var(--jarak-4);
 }
 
-/* At 360px this is 72vw (about 260px), well over 60% of the width and inside thumb reach above the bottom nav. */
+/* The frame is 72vw (about 260px at 360px) and the button fills 92% of it: about 66% of the viewport width. */
 .cincin-bingkai {
   position: relative;
   width: min(72vw, 18rem);
@@ -89,7 +84,7 @@
 
 .tombol-hitung {
   position: absolute;
-  inset: 8%;
+  inset: 4%;
   display: flex;
   align-items: center;
   justify-content: center;

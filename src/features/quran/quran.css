@@ -79,11 +79,6 @@
   font-size: 0.875rem;
 }
 
-.kosong {
-  margin-top: var(--jarak-4);
-  color: var(--warna-teks-redup);
-}
-
 .baris-surah {
   margin: var(--jarak-4) 0 0;
   padding: 0;

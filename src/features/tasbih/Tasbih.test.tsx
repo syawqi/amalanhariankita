@@ -30,6 +30,7 @@ const pencet = (kali: number) => {
 }
 
 afterEach(() => {
+  vi.restoreAllMocks()
   vi.useRealTimers()
   Reflect.deleteProperty(navigator, 'vibrate')
   localStorage.clear()
@@ -145,6 +146,33 @@ describe('target', () => {
     tampil()
     pencet(1)
     expect(document.querySelector('.target')).toHaveTextContent('Sudah 100 dari 100')
+  })
+})
+
+describe('edge cases', () => {
+  it('vibrates again when the target is reached again after Ulang', async () => {
+    const getar = vi.fn()
+    Object.defineProperty(navigator, 'vibrate', { value: getar, configurable: true })
+    const user = userEvent.setup()
+    localStorage.setItem('aam:tasbih', JSON.stringify({ 'uji-seratus': { zikir: 'uji-seratus', jumlah: 99, tanggal: new Date().toLocaleDateString('sv') } }))
+    tampil()
+    await user.click(tombolHitung())
+    expect(getar).toHaveBeenCalledTimes(1)
+    await user.click(screen.getByRole('button', { name: 'Ulang' }))
+    await user.click(screen.getByRole('button', { name: 'Ya, ulang' }))
+    for (let i = 0; i < 100; i++) await user.click(tombolHitung())
+    expect(getar).toHaveBeenCalledTimes(2)
+  })
+
+  it('keeps counting when localStorage.setItem throws', async () => {
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('full', 'QuotaExceededError')
+    })
+    const user = userEvent.setup()
+    tampil()
+    await user.click(tombolHitung())
+    await user.click(tombolHitung())
+    expect(within(tombolHitung()).getByText('2')).toBeInTheDocument()
   })
 })
 
