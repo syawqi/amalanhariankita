@@ -70,3 +70,11 @@ describe('scroll position on route change', () => {
     expect(posisi).toBe(640)
   })
 })
+
+it('shows a not-found page with the navigation for an unknown address', async () => {
+  window.location.hash = '#/apa-saja'
+  render(<App />)
+  expect(await screen.findByRole('heading', { level: 1, name: 'Halaman tidak ditemukan' })).toBeInTheDocument()
+  expect(screen.getByRole('navigation', { name: 'Navigasi utama' })).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Kembali ke Beranda' })).toHaveAttribute('href', '#/')
+})

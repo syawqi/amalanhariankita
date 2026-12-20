@@ -5,9 +5,14 @@ Berkas ini dibuat oleh `npm run data:doa` (`scripts/build-doa.mjs`); jangan disu
 
 ## Teks dari situs NU
 
-Halaman diambil dengan HTTP biasa (satu permintaan per detik) dan disimpan di `data-src/nu/`
-(tidak masuk git), lalu diubah menjadi teks dengan langkah yang sama dan berurutan seperti skrip
-kartu di folder konten (`kartu/buat_desember.py`):
+Halaman NU disimpan oleh orang dari perambannya ke `data-src/nu/` (tidak masuk git). Skrip hanya
+membaca simpanan itu dan berhenti bila sebuah halaman belum tersimpan; skrip tidak mengambil
+halaman NU sendiri. Pilihan `--ambil` membolehkan skrip mengambil halaman yang belum tersimpan
+dengan HTTP biasa (satu permintaan per detik). Pilihan itu hanya untuk dijalankan oleh orang, bukan
+oleh asisten AI, karena robots.txt situs ini melarang agen AI (lihat di bawah).
+
+Teks halaman diubah menjadi teks dengan langkah yang sama dan berurutan seperti skrip kartu di
+folder konten (`kartu/buat_desember.py`):
 
 1. buang `<script>` dan `<style>`;
 2. ganti setiap tag HTML dengan satu spasi;
@@ -41,9 +46,10 @@ hanya diambil potongan yang menyebut kitab atau penyusun, disimpan di `asal` den
 `Allow: /`, jadi `/wirid/` dan `/doa/` tidak dilarang, dengan
 `Content-Signal: search=yes,ai-train=no,use=reference`. Berkas yang sama melarang seluruh situs
 (`Disallow: /`) untuk sejumlah perayap dan agen AI yang disebut namanya, antara lain ClaudeBot,
-Claude-User, anthropic-ai, GPTBot, dan ChatGPT-User. Skrip ini memakai agen
-`build-script (Node.js)`, tetapi dijalankan oleh Claude (asisten AI) atas permintaan pemilik.
-Halaman diambil sekali (10 halaman) dan disimpan; pembuatan ulang memakai simpanan itu.
+Claude-User, anthropic-ai, GPTBot, dan ChatGPT-User. Sepuluh halaman di daftar bawah diambil sekali
+pada 20 Desember 2026 oleh skrip yang dijalankan Claude (asisten AI) atas permintaan pemilik, sebelum
+aturan ini dipatuhi. Sejak itu pembuatan ulang hanya memakai simpanan itu, dan halaman baru disimpan
+oleh orang dari perambannya.
 
 ## Ayat pilihan
 

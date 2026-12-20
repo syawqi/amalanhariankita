@@ -27,7 +27,7 @@ type Unduhan =
   | { tahap: 'tersembunyi' }
   | { tahap: 'siap' }
   | { tahap: 'mengunduh'; selesai: number }
-  | { tahap: 'gagal'; selesai: number }
+  | { tahap: 'gagal'; selesai: number; luring: boolean }
   | { tahap: 'selesai' }
   | { tahap: 'tidak-bisa' }
 
@@ -48,16 +48,21 @@ function UnduhLuring() {
   async function mulai() {
     let selesai = 0
     setUnduhan({ tahap: 'mengunduh', selesai })
+    let hasil: Awaited<ReturnType<typeof unduhSemua>>
     try {
-      await unduhSemua((n) => {
+      hasil = await unduhSemua((n) => {
         selesai = n
         setUnduhan({ tahap: 'mengunduh', selesai: n })
       })
-    } catch {
-      setUnduhan({ tahap: 'gagal', selesai })
+    } catch (e) {
+      setUnduhan({ tahap: 'gagal', selesai, luring: e instanceof Error && e.message === 'luring' })
       return
     }
-    // unduhSemua also resolves when the browser has no Cache Storage, so count what was actually kept.
+    if (hasil === 'tidak-bisa') {
+      setUnduhan({ tahap: 'tidak-bisa' })
+      return
+    }
+    // A full or blocked storage drops files without an error, so count what was actually kept.
     const tersimpan = await jumlahTersimpan().catch(() => 0)
     setUnduhan({ tahap: tersimpan >= JUMLAH_SURAH ? 'selesai' : 'tidak-bisa' })
   }
@@ -87,7 +92,10 @@ function UnduhLuring() {
       {unduhan.tahap === 'gagal' && (
         <>
           <p role="alert">
-            Unduhan terhenti karena koneksi terputus. {unduhan.selesai} dari {JUMLAH_SURAH} surah sudah tersimpan.
+            {unduhan.luring
+              ? 'Unduhan terhenti karena koneksi terputus.'
+              : 'Unduhan terhenti karena ada berkas surah yang tidak bisa dibaca.'}{' '}
+            {unduhan.selesai} dari {JUMLAH_SURAH} surah sudah tersimpan.
           </p>
           <button type="button" className="tombol-garis" onClick={mulai}>
             Coba lagi

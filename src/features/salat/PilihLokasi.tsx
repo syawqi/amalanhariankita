@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { HasilGps, Lokasi } from './lokasi'
 import { PilihKota } from './PilihKota'
 import { Ikon } from '../../ui/Ikon'
@@ -13,16 +13,21 @@ const PESAN_GPS: Record<Exclude<HasilGps, 'ok'>, string> = {
 export function PilihLokasi({
   pengantar,
   mintaGps,
+  batalkanGps,
   pilih,
   onSelesai,
 }: {
   pengantar: string
   mintaGps(): Promise<HasilGps>
+  batalkanGps(): void
   pilih(l: Lokasi): void
   onSelesai(): void
 }) {
   const [gps, setGps] = useState<'diam' | 'mencari' | HasilGps>('diam')
   const adaGps = typeof navigator !== 'undefined' && 'geolocation' in navigator
+
+  // Leaving the picker (Batal, or a city picked) abandons a search still running.
+  useEffect(() => batalkanGps, [batalkanGps])
 
   async function pakaiGps() {
     setGps('mencari')

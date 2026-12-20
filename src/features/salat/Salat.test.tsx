@@ -235,3 +235,11 @@ describe('with a saved location', () => {
     expect(screen.getByRole('link', { name: /Arah kiblat/ })).toHaveAttribute('href', '/kiblat')
   })
 })
+
+it('says the schedule cannot be computed instead of failing near the pole', () => {
+  mulaiWaktu('2026-06-21T10:00:00Z')
+  simpanLokasi({ nama: 'Longyearbyen', lat: 78.22, lon: 15.65, zona: 'Arctic/Longyearbyen' })
+  tampil()
+  expect(screen.getByText(/Waktu salat tidak bisa dihitung untuk lokasi ini/)).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Ubah' })).toBeInTheDocument()
+})

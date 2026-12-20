@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type Ref } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Ikon } from '../../ui/Ikon'
+import { TidakDitemukan } from '../../ui/TidakDitemukan'
 import { jumlahBagianAwal, KELOMPOK, semuaBacaan, type Bacaan, type Bagian } from './bacaan'
 import './doa.css'
 
@@ -105,11 +106,12 @@ export function BacaanDoa({ daftar = semuaBacaan }: { daftar?: Bacaan[] }) {
 
   if (bacaan === undefined) {
     return (
-      <div className="doa">
-        <h1>Bacaan tidak ditemukan</h1>
-        <p>Tidak ada bacaan dengan alamat ini.</p>
-        <KembaliKeDaftar ke="/doa" />
-      </div>
+      <TidakDitemukan
+        judul="Bacaan tidak ditemukan"
+        keterangan="Tidak ada bacaan dengan alamat ini."
+        kembaliKe="/doa"
+        labelKembali="Kembali ke daftar"
+      />
     )
   }
 

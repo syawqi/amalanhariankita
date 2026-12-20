@@ -15,7 +15,16 @@ import './beranda.css'
 
 function SalatBerikutnya({ lokasi }: { lokasi: Lokasi }) {
   const kini = useSekarang()
-  const { berikut } = jadwalHari(lokasi, kini)
+  const hari = jadwalHari(lokasi, kini)
+  if (!hari) {
+    return (
+      <Link to="/salat" className="dengan-ikon">
+        <Ikon nama="jam" ukuran={20} />
+        Jadwal salat tidak bisa dihitung untuk lokasi ini
+      </Link>
+    )
+  }
+  const { berikut } = hari
   const zona = singkatanZona(lokasi.zona)
   const nama = NAMA_WAKTU[berikut.nama] + (berikut.besok ? ' besok' : '')
   const jam = formatJam(berikut.waktu, lokasi.zona) + (zona ? ` ${zona}` : '')

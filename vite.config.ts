@@ -1,6 +1,7 @@
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { configDefaults, defineConfig } from 'vitest/config'
+import { NAMA_CACHE } from './src/features/quran/versi-data.ts'
 
 // Same value as --warna-latar in src/styles/tokens.css (light).
 const WARNA_LATAR = '#f6f3ea'
@@ -37,7 +38,7 @@ export default defineConfig({
             urlPattern: /\/quran-kemenag\/\d+\.json$/,
             handler: 'CacheFirst',
             options: {
-              cacheName: 'quran-kemenag-v1',
+              cacheName: NAMA_CACHE,
               cacheableResponse: { statuses: [200] },
             },
           },

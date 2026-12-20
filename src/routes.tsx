@@ -9,6 +9,7 @@ import { Surah } from './features/quran/Surah'
 import { Salat } from './features/salat/Salat'
 import { Tasbih } from './features/tasbih/Tasbih'
 import { Tentang } from './features/tentang/Tentang'
+import { TidakDitemukan } from './ui/TidakDitemukan'
 
 export const pageRoutes: RouteObject[] = [
   { index: true, element: <Beranda /> },
@@ -23,4 +24,5 @@ export const pageRoutes: RouteObject[] = [
   { path: 'arsip/:tanggal', element: <ArsipKonten /> },
   { path: 'arsip/:tanggal/:urut', element: <ArsipKonten /> },
   { path: 'tentang', element: <Tentang /> },
+  { path: '*', element: <TidakDitemukan /> },
 ]

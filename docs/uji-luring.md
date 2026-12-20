@@ -44,10 +44,6 @@ Lighthouse tidak terpasang dan tidak diunduh. Pemeriksaan aksesibilitas dikerjak
 - `firebase.json`: `/` dan `workbox-*.js` sekarang `no-cache`; huruf, ikon, dan data surah diberi masa simpan.
 - `npm run lint` sekarang gagal bila ada peringatan (`oxlint --deny-warnings`).
 
-## Catatan
-
-- Audio ayat yang pernah diputar saat daring bisa diputar lagi saat luring dari cache HTTP peramban sendiri, bukan dari service worker. Aplikasi tidak menyimpan audio.
-
 ## Belum diverifikasi (perlu dicek pemilik di ponsel sungguhan)
 
 - Pasang ke layar utama di iPhone (Safari: Bagikan, lalu Tambahkan ke Layar Utama) dan langkah yang ditampilkan aplikasi untuk iPhone.
@@ -56,6 +52,7 @@ Lighthouse tidak terpasang dan tidak diunduh. Pemeriksaan aksesibilitas dikerjak
 - Izin lokasi (GPS) di ponsel: diizinkan dan ditolak.
 - Getar di Tasbih (Android; iPhone tidak punya getar dari web).
 - Audio benar-benar terdengar saat daring (di uji ini audio dimuat, tetapi tidak didengar).
+- Belum diuji: apakah audio yang pernah diputar bisa diputar lagi saat luring. Aplikasi tidak menyimpan audio dan tidak menjanjikannya.
 - Uji luring di hosting Firebase sungguhan setelah deploy (uji ini memakai server lokal dan emulator).
 - Skor Lighthouse (tidak dijalankan karena Lighthouse tidak terpasang).
 - Halaman di tengah pergantian hari saat aplikasi dibiarkan terbuka (sudah diuji otomatis, belum dilihat di ponsel).

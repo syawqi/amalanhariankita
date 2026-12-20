@@ -38,6 +38,11 @@ export function hitungJadwal(lat: number, lon: number, tanggal: Date): Jadwal {
   }
 }
 
+/** Near the poles the sun may not rise or set on a given day, and those times come back as Invalid Date. */
+export function jadwalLengkap(j: Jadwal): boolean {
+  return Object.values(j).every((waktu) => Number.isFinite(waktu.getTime()))
+}
+
 /** The next of the five prayers after `kini`, or null once Isya has passed (use tomorrow's schedule). */
 export function waktuBerikutnya(j: Jadwal, kini: Date): { nama: keyof Jadwal; waktu: Date } | null {
   for (const nama of DAFTAR_SALAT) {

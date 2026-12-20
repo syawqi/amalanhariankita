@@ -3,6 +3,7 @@ import { createHashRouter, NavLink, Outlet, RouterProvider, useLocation } from '
 import { Pasang } from './features/pwa/Pasang'
 import { VersiBaru } from './features/pwa/VersiBaru'
 import { pageRoutes } from './routes'
+import { GalatHalaman } from './ui/GalatHalaman'
 import { Ikon, type NamaIkon } from './ui/Ikon'
 
 const navItems: { to: string; label: string; ikon: NamaIkon; end: boolean }[] = [
@@ -62,6 +63,11 @@ function Layout() {
 }
 
 export default function App() {
-  const [router] = useState(() => createHashRouter([{ element: <Layout />, children: pageRoutes }]))
+  // A page that fails is shown inside the shell, so the navigation stays usable; the outer one catches a failing shell.
+  const [router] = useState(() =>
+    createHashRouter([
+      { element: <Layout />, errorElement: <GalatHalaman />, children: [{ errorElement: <GalatHalaman />, children: pageRoutes }] },
+    ]),
+  )
   return <RouterProvider router={router} />
 }

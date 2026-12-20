@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from 'react'
+import { useCallback, useMemo, useRef } from 'react'
 import { useTersimpan } from '../../lib/store'
 
 export type Lokasi = { nama: string; lat: number; lon: number; zona: string }
@@ -35,12 +35,25 @@ const bulat = (n: number) => Math.round(n * 1e4) / 1e4
 export function useLokasi(): {
   lokasi: Lokasi | null
   mintaGps(): Promise<HasilGps>
+  batalkanGps(): void
   pilih(l: Lokasi): void
 } {
   const [mentah, simpan] = useTersimpan<unknown>('lokasi', null)
   const lokasi = useMemo(() => lokasiValid(mentah), [mentah])
+  // Only the latest GPS request may store its answer: a city picked or a request abandoned meanwhile wins.
+  const permintaan = useRef(0)
 
-  const pilih = useCallback((l: Lokasi) => simpan(l), [simpan])
+  const batalkanGps = useCallback(() => {
+    permintaan.current += 1
+  }, [])
+
+  const pilih = useCallback(
+    (l: Lokasi) => {
+      batalkanGps()
+      simpan(l)
+    },
+    [simpan, batalkanGps],
+  )
 
   const mintaGps = useCallback(
     () =>
@@ -49,10 +62,15 @@ export function useLokasi(): {
           selesai('tidak-ada')
           return
         }
-        const penjaga = setTimeout(() => selesai('tidak-ada'), BATAS_PERMINTAAN_MS)
+        const id = ++permintaan.current
+        const penjaga = setTimeout(() => {
+          batalkanGps()
+          selesai('tidak-ada')
+        }, BATAS_PERMINTAAN_MS)
         navigator.geolocation.getCurrentPosition(
           ({ coords }) => {
             clearTimeout(penjaga)
+            if (id !== permintaan.current) return
             simpan({
               nama: 'Lokasi saya',
               lat: bulat(coords.latitude),
@@ -68,8 +86,8 @@ export function useLokasi(): {
           { timeout: BATAS_GPS_MS, maximumAge: 60_000 },
         )
       }),
-    [simpan],
+    [simpan, batalkanGps],
   )
 
-  return { lokasi, mintaGps, pilih }
+  return { lokasi, mintaGps, batalkanGps, pilih }
 }

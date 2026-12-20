@@ -1,4 +1,4 @@
-import { hitungJadwal, waktuBerikutnya, type Jadwal } from './hitung'
+import { hitungJadwal, jadwalLengkap, waktuBerikutnya, type Jadwal } from './hitung'
 import type { Lokasi } from './lokasi'
 
 /** Display names in the order the day runs. */
@@ -39,11 +39,14 @@ export function namaHari(kini: Date, zona: string): string {
 
 export type Berikut = { nama: keyof Jadwal; waktu: Date; besok: boolean }
 
-export function jadwalHari(lokasi: Lokasi, kini: Date): { jadwal: Jadwal; berikut: Berikut } {
+/** Null when a time of the day cannot be computed for this place (near the poles). */
+export function jadwalHari(lokasi: Lokasi, kini: Date): { jadwal: Jadwal; berikut: Berikut } | null {
   const hari = kalenderDiZona(kini, lokasi.zona)
   const jadwal = hitungJadwal(lokasi.lat, lokasi.lon, hari)
+  if (!jadwalLengkap(jadwal)) return null
   const hariIni = waktuBerikutnya(jadwal, kini)
   if (hariIni) return { jadwal, berikut: { ...hariIni, besok: false } }
   const besok = hitungJadwal(lokasi.lat, lokasi.lon, new Date(hari.getFullYear(), hari.getMonth(), hari.getDate() + 1, 12))
+  if (!jadwalLengkap(besok)) return null
   return { jadwal, berikut: { nama: 'subuh', waktu: besok.subuh, besok: true } }
 }

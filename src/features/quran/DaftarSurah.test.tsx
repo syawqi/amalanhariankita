@@ -23,7 +23,7 @@ function tampilkan() {
 beforeEach(() => {
   localStorage.clear()
   jumlahMock.mockReset().mockResolvedValue(0)
-  unduhMock.mockReset().mockResolvedValue(undefined)
+  unduhMock.mockReset().mockResolvedValue('selesai')
 })
 
 it('lists all 114 surahs with meaning, ayah count, and place', async () => {
@@ -59,7 +59,7 @@ it('shows the download size, progress, and a finished state', async () => {
   let tuntas: () => void = () => {}
   unduhMock.mockImplementation((onMaju) => {
     lapor = onMaju
-    return new Promise<void>((r) => (tuntas = r))
+    return new Promise((r) => (tuntas = () => r('selesai')))
   })
   tampilkan()
   expect(await screen.findByText(/3,4 MB/)).toBeInTheDocument()
@@ -77,9 +77,25 @@ it('offers a retry when the download stops', async () => {
   unduhMock.mockRejectedValueOnce(new Error('luring'))
   tampilkan()
   await userEvent.click(await screen.findByRole('button', { name: 'Unduh untuk luring' }))
-  expect(await screen.findByText(/Unduhan terhenti/)).toBeInTheDocument()
+  expect(await screen.findByText(/Unduhan terhenti karena koneksi terputus/)).toBeInTheDocument()
   await userEvent.click(screen.getByRole('button', { name: 'Coba lagi' }))
   expect(unduhMock).toHaveBeenCalledTimes(2)
+})
+
+it('does not blame the connection when a downloaded file is bad', async () => {
+  unduhMock.mockRejectedValueOnce(new Error('rusak'))
+  tampilkan()
+  await userEvent.click(await screen.findByRole('button', { name: 'Unduh untuk luring' }))
+  expect(await screen.findByText(/Unduhan terhenti karena ada berkas surah yang tidak bisa dibaca/)).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Coba lagi' })).toBeInTheDocument()
+})
+
+it('says the device cannot store the Quran when the browser has no Cache Storage', async () => {
+  unduhMock.mockResolvedValue('tidak-bisa')
+  tampilkan()
+  await userEvent.click(await screen.findByRole('button', { name: 'Unduh untuk luring' }))
+  expect(await screen.findByText('Peramban ini tidak bisa menyimpan Al-Qur’an untuk dibaca tanpa internet.')).toBeInTheDocument()
+  expect(jumlahMock).toHaveBeenCalledTimes(1)
 })
 
 it('says the device cannot store the Quran when the download resolves but nothing was kept', async () => {

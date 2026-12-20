@@ -95,7 +95,7 @@ function ArahKiblat({ lokasi, onUbah }: { lokasi: Lokasi; onUbah(): void }) {
 }
 
 export function Kiblat() {
-  const { lokasi, mintaGps, pilih } = useLokasi()
+  const { lokasi, mintaGps, batalkanGps, pilih } = useLokasi()
   const [mengubah, setMengubah] = useState(false)
   const tampilPilihan = lokasi === null || mengubah
   const judulRef = useFokusJudul(tampilPilihan)
@@ -115,6 +115,7 @@ export function Kiblat() {
           <PilihLokasi
             pengantar="Arah kiblat dihitung dari lokasi yang dipilih. Lokasi hanya disimpan di perangkat ini."
             mintaGps={mintaGps}
+            batalkanGps={batalkanGps}
             pilih={pilih}
             onSelesai={() => setMengubah(false)}
           />

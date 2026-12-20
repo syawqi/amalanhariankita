@@ -1,7 +1,7 @@
-// Shared by the data scripts: fetch an NU page once (cached on disk), turn it into plain text,
+// Shared by the data scripts: read an NU page saved on disk, turn it into plain text,
 // and slice text between two markers copied from that page.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 
 const AGEN = 'build-script (Node.js)';
 const JEDA_MS = 1000;
@@ -81,10 +81,17 @@ export function tanggalAmbil(folderCache) {
 
 let ambilTerakhir = 0;
 
-/** Returns the page HTML, from `folderCache` when present, else fetched (at most 1 request a second). */
-export async function ambilHalaman(url, folderCache) {
+/**
+ * Returns the page HTML saved in `folderCache`. A missing page is an error unless `bolehAmbil` is set
+ * (the scripts' `--ambil` flag, for a person to run): the NU site's robots.txt disallows AI agents.
+ * When allowed, a missing page is fetched (at most 1 request a second) and saved.
+ */
+export async function ambilHalaman(url, folderCache, { bolehAmbil = false } = {}) {
   const berkas = join(folderCache, namaCache(url));
   if (existsSync(berkas)) return readFileSync(berkas, 'utf8');
+  if (!bolehAmbil) {
+    throw new Error(`halaman belum tersimpan di ${relative(process.cwd(), berkas)}; simpan halamannya dari peramban Anda`);
+  }
   const tunggu = ambilTerakhir + JEDA_MS - Date.now();
   if (tunggu > 0) await new Promise((selesai) => setTimeout(selesai, tunggu));
   ambilTerakhir = Date.now();

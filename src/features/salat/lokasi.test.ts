@@ -97,4 +97,53 @@ describe('useLokasi', () => {
       vi.useRealTimers()
     }
   })
+
+  it('keeps a city picked while GPS is still searching', async () => {
+    let jawab: PositionCallback = () => {}
+    pasangGps((ok) => {
+      jawab = ok
+    })
+    const kota = { nama: 'Kota Makassar', lat: -5.1331, lon: 119.4136, zona: 'Asia/Makassar' }
+    const { result } = renderHook(() => useLokasi())
+    act(() => {
+      void result.current.mintaGps()
+    })
+    act(() => result.current.pilih(kota))
+    act(() => jawab({ coords: { latitude: -6.2, longitude: 106.8 } } as GeolocationPosition))
+    expect(result.current.lokasi).toEqual(kota)
+  })
+
+  it('keeps the stored location when GPS is cancelled before it answers', () => {
+    let jawab: PositionCallback = () => {}
+    pasangGps((ok) => {
+      jawab = ok
+    })
+    const kota = { nama: 'Kota Makassar', lat: -5.1331, lon: 119.4136, zona: 'Asia/Makassar' }
+    const { result } = renderHook(() => useLokasi())
+    act(() => result.current.pilih(kota))
+    act(() => {
+      void result.current.mintaGps()
+    })
+    act(() => result.current.batalkanGps())
+    act(() => jawab({ coords: { latitude: -6.2, longitude: 106.8 } } as GeolocationPosition))
+    expect(result.current.lokasi).toEqual(kota)
+  })
+
+  it('ignores a GPS answer that arrives after it gave up', async () => {
+    vi.useFakeTimers()
+    try {
+      let jawab: PositionCallback = () => {}
+      pasangGps((ok) => {
+        jawab = ok
+      })
+      const { result } = renderHook(() => useLokasi())
+      const janji = result.current.mintaGps()
+      await vi.advanceTimersByTimeAsync(30_000)
+      await expect(janji).resolves.toBe('tidak-ada')
+      act(() => jawab({ coords: { latitude: -6.2, longitude: 106.8 } } as GeolocationPosition))
+      expect(result.current.lokasi).toBeNull()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
 })

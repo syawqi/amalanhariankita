@@ -29,7 +29,8 @@ it('gives the exact credit lines and the honest LPMQ status', () => {
   tampil()
   expect(screen.getByText("Teks dan terjemahan: Qur'an Kemenag (LPMQ).")).toBeInTheDocument()
   expect(screen.getByText('Qari: Mishary Rashid Alafasy · Audio: Quran Foundation (Quran.com)')).toBeInTheDocument()
-  expect(screen.getByText(/Izin tertulis dari LPMQ sedang diurus/)).toBeInTheDocument()
+  expect(screen.getByText(/Izin tertulis dari LPMQ belum ada; permohonannya sedang disiapkan\./)).toBeInTheDocument()
+  expect(screen.queryByText(/sedang diurus/)).not.toBeInTheDocument()
   expect(screen.getByText(/Teks tidak diubah/)).toBeInTheDocument()
 })
 

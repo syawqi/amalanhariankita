@@ -53,16 +53,16 @@ Lalu unggah ulang. Butir bertanggal depan ikut dibundel tetapi baru tampil pada 
 
 ## Menambah doa, zikir, atau sholawat
 
-Teks hanya dari quran.nu.or.id, hadits.nu.or.id, atau quran.nu.or.id/doa. Teks Arab tidak pernah diketik.
+Teks doa, zikir, dan sholawat hanya dari quran.nu.or.id, hadits.nu.or.id, atau quran.nu.or.id/doa. Ayat pilihan diambil dari data Qur'an Kemenag di `public/quran-kemenag/`, tidak dari situs NU. Teks Arab tidak pernah diketik.
 
-`robots.txt` situs NU melarang agen AI (termasuk Claude) mengambil halamannya, jadi halaman diambil oleh orang, bukan asisten AI:
+`robots.txt` situs NU melarang agen AI (termasuk Claude) mengambil halamannya. Karena itu skrip tidak mengambil halaman NU sendiri: halaman disimpan oleh orang dari peramban.
 
-1. Simpan halaman ke `data-src/nu/` dengan nama alamatnya tanpa `https://`, setiap `/` diganti `_`, ditambah `.html`. Contoh: `quran.nu.or.id_wirid_shalawat_shalawat-badar.html`. Bila Anda sendiri menjalankan perintah di langkah 2 untuk halaman yang belum tersimpan, skrip mengambil dan menyimpannya.
+1. Buka halaman di peramban, lalu simpan HTML-nya ke `data-src/nu/` dengan nama alamatnya tanpa `https://`, setiap `/` diganti `_`, ditambah `.html`. Contoh: `quran.nu.or.id_wirid_shalawat_shalawat-badar.html`.
 2. `npm run data:doa -- --usul <alamat>` mencetak draf entri dengan penanda awal dan akhir yang disalin dari halaman. (`--tinjau <alamat>` menampilkan blok bernomor halaman itu.)
-3. Periksa draf, isi `id`, `kelompok` (`doa`, `zikir`, `sholawat`, atau `ayat`), `tasbih`, dan `target`, lalu tambahkan ke `scripts/doa-sumber.json`.
+3. Periksa draf, isi `id`, `kelompok` (`doa`, `zikir`, atau `sholawat`), `tasbih`, dan `target`, lalu tambahkan ke `scripts/doa-sumber.json`. Ayat pilihan (`kelompok` `ayat`) ditulis dengan `quran` (nomor surah dan ayat), bukan `url`.
 4. `npm run data:doa`, lalu `npm run test:scripts` dan `npm run build`.
 
-Skrip membaca halaman dari `data-src/nu/` dan gagal bila teks hasil tidak sama persis dengan halaman. Rincian: `src/data/SUMBER-doa.md`.
+Skrip membaca halaman dari `data-src/nu/` dan berhenti dengan pesan "halaman belum tersimpan di data-src/nu/<nama>" bila halaman belum disimpan. Pilihan `--ambil` (misalnya `npm run data:doa -- --ambil --usul <alamat>`) membuat skrip mengambil sendiri halaman yang belum tersimpan; pilihan itu hanya untuk dijalankan oleh orang, tidak oleh asisten AI. Skrip juga gagal bila teks hasil tidak sama persis dengan halaman. Rincian: `src/data/SUMBER-doa.md`.
 
 ## Unggah ke Firebase Hosting
 

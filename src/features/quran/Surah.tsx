@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Keyb
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useTersimpan } from '../../lib/store'
 import { Ikon } from '../../ui/Ikon'
+import { TidakDitemukan } from '../../ui/TidakDitemukan'
 import { Ayat } from './Ayat'
 import { alamatAudio, tandaiGagalAudio, useAudioGagal } from './audio'
 import { ambilSurah, daftarSurah, type SurahFile, type SurahMeta } from './data'
@@ -37,21 +38,17 @@ const JEDA_CATAT_MS = 1000
 export function Surah() {
   const { id = '' } = useParams()
   const meta = /^\d+$/.test(id) ? daftarSurah[Number(id) - 1] : undefined
-  if (!meta) return <TidakDitemukan />
+  if (!meta) {
+    return (
+      <TidakDitemukan
+        judul="Surah tidak ditemukan"
+        keterangan="Nomor surah di alamat ini tidak ada. Al-Qur'an terdiri dari 114 surah."
+        kembaliKe="/quran"
+        labelKembali="Kembali ke daftar surah"
+      />
+    )
+  }
   return <BacaSurah key={meta.id} meta={meta} />
-}
-
-function TidakDitemukan() {
-  return (
-    <div className="surah-tidak-ada">
-      <h1>Surah tidak ditemukan</h1>
-      <p>Nomor surah di alamat ini tidak ada. Al-Qur'an terdiri dari 114 surah.</p>
-      <Link to="/quran" className="dengan-ikon">
-        <Ikon nama="kembali" ukuran={20} />
-        Kembali ke daftar surah
-      </Link>
-    </div>
-  )
 }
 
 type Muatan = { status: 'memuat' } | { status: 'siap'; data: SurahFile } | { status: 'gagal'; luring: boolean }

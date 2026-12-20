@@ -214,3 +214,10 @@ describe('secondary rows', () => {
     expect(screen.getByRole('link', { name: 'Arsip konten' })).toHaveAttribute('href', '/arsip')
   })
 })
+
+it('does not fail when the saved location has no prayer times today', () => {
+  mulaiWaktu(new Date('2026-06-21T10:00:00Z'))
+  localStorage.setItem('aam:lokasi', JSON.stringify({ nama: 'Longyearbyen', lat: 78.22, lon: 15.65, zona: 'Arctic/Longyearbyen' }))
+  tampil()
+  expect(screen.getByRole('link', { name: 'Jadwal salat tidak bisa dihitung untuk lokasi ini' })).toHaveAttribute('href', '/salat')
+})

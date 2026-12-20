@@ -234,6 +234,10 @@ input[type='radio']:not(:disabled) {
   margin-top: var(--jarak-2);
 }
 
+.tidak-ditemukan a {
+  min-height: 44px;
+}
+
 .kosong {
   margin-top: var(--jarak-4);
   color: var(--warna-teks-redup);

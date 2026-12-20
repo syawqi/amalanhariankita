@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import { useHariIni } from '../../lib/tanggal'
 import { Ikon } from '../../ui/Ikon'
+import { TidakDitemukan } from '../../ui/TidakDitemukan'
 import { alamatArsip, arsip, cuplikan, formatTanggal, kelompokBulan, kontenTanggal, LABEL_JENIS, semuaKonten } from './konten'
 import { KontenHarian } from './KontenHarian'
 import { KontenLain } from './KontenLain'
@@ -61,11 +62,12 @@ export function ArsipKonten() {
 
   if (!konten) {
     return (
-      <div className="arsip">
-        <h1>Konten tidak ditemukan</h1>
-        <p>Tidak ada konten untuk tanggal di alamat ini.</p>
-        <KembaliKeArsip />
-      </div>
+      <TidakDitemukan
+        judul="Konten tidak ditemukan"
+        keterangan="Tidak ada konten untuk tanggal di alamat ini."
+        kembaliKe="/arsip"
+        labelKembali="Kembali ke arsip"
+      />
     )
   }
   return (
