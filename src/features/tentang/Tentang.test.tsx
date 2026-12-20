@@ -107,7 +107,7 @@ describe('the dedication', () => {
     'Abdul Karim Bin H M Ridwan',
     'Irniyansyah Bin H Herman',
     'Abdul Kanip Bin Mahmud',
-    'Salbiah Binti Marno',
+    'Salbiah Binti Marmo',
     'Siti Komariah Binti M Udin',
     'Ratna Ningsih Binti M Udin',
   ]
