@@ -6,6 +6,7 @@ import {
   ALAMAT_GAMBAR_BAGIKAN,
   ALAMAT_SITUS,
   BERKAS_GAMBAR_BAGIKAN,
+  POLA_BERKAS_LUAR_APLIKASI,
   DESKRIPSI_SITUS,
   JUDUL_BERANDA,
   TEKS_ALT_GAMBAR_BAGIKAN,
@@ -54,6 +55,21 @@ it('Open Graph and Twitter tags repeat the constants', () => {
 it('the share image exists in public/', () => {
   const berkasPublik = Object.keys(import.meta.glob('../../public/*', { query: '?url' }))
   expect(berkasPublik).toContain(`../../public/${BERKAS_GAMBAR_BAGIKAN}`)
+})
+
+it('og:image:width and height match the real PNG', async () => {
+  const [muat] = Object.values(import.meta.glob('../../public/og.png', { query: '?inline', import: 'default' }))
+  const uri = (await muat()) as string
+  const bita = Uint8Array.from(atob(uri.split(',')[1]), (huruf) => huruf.charCodeAt(0))
+  const kepala = new DataView(bita.buffer)
+  // PNG: 8-byte signature, then the IHDR chunk with width and height as 32-bit big-endian numbers.
+  expect(kepala.getUint32(16)).toBe(Number(meta('property', 'og:image:width')))
+  expect(kepala.getUint32(20)).toBe(Number(meta('property', 'og:image:height')))
+})
+
+it('the service worker navigation fallback skips crawler files only', () => {
+  for (const jalur of ['/robots.txt', '/sitemap.xml', '/og.png']) expect(POLA_BERKAS_LUAR_APLIKASI.test(jalur)).toBe(true)
+  for (const jalur of ['/', '/index.html']) expect(POLA_BERKAS_LUAR_APLIKASI.test(jalur)).toBe(false)
 })
 
 it('the JSON-LD describes a free web app with the same name, url and description', () => {

@@ -1,6 +1,7 @@
 import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import App from './App'
+import { JUDUL_BERANDA } from './lib/situs'
 
 it('shows the five main navigation links', () => {
   render(<App />)
@@ -132,11 +133,19 @@ it('shows a not-found page with the navigation for an unknown address', async ()
 describe('route changes for screen readers', () => {
   it('names the tab after the page heading', async () => {
     render(<App />)
-    await waitFor(() => expect(document.title).toBe('Hari ini · Amalan Harian Kita'))
+    await waitFor(() => expect(document.title).toBe(JUDUL_BERANDA))
     await userEvent.click(screen.getByRole('link', { name: 'Tasbih' }))
     expect(document.title).toBe('Tasbih · Amalan Harian Kita')
     await userEvent.click(screen.getByRole('link', { name: "Qur'an" }))
     expect(document.title).toBe("Baca Al-Qur'an · Amalan Harian Kita")
+  })
+
+  it('restores the search title when returning to Beranda', async () => {
+    render(<App />)
+    await userEvent.click(screen.getByRole('link', { name: 'Tasbih' }))
+    expect(document.title).toBe('Tasbih · Amalan Harian Kita')
+    await userEvent.click(screen.getByRole('link', { name: 'Beranda' }))
+    expect(document.title).toBe(JUDUL_BERANDA)
   })
 
   it('names an unknown address as not found', async () => {

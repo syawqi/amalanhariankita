@@ -5,6 +5,7 @@ import { VersiBaru } from './features/pwa/VersiBaru'
 import { indukRute, pageRoutes } from './routes'
 import { GalatHalaman } from './ui/GalatHalaman'
 import { NAMA_APLIKASI } from './lib/nama'
+import { JUDUL_BERANDA } from './lib/situs'
 import { Ikon, type NamaIkon } from './ui/Ikon'
 import { TombolTema } from './ui/TombolTema'
 
@@ -31,7 +32,9 @@ function Layout() {
   const jalurTerakhir = useRef<string | null>(null)
   useEffect(() => {
     const judul = document.querySelector<HTMLHeadingElement>('#isi h1')
-    document.title = judul?.textContent ? `${judul.textContent} · ${NAMA_APLIKASI}` : NAMA_APLIKASI
+    // Beranda keeps the title written for search results and link previews (src/lib/situs.ts).
+    if (pathname === '/') document.title = JUDUL_BERANDA
+    else document.title = judul?.textContent ? `${judul.textContent} · ${NAMA_APLIKASI}` : NAMA_APLIKASI
     const awal = jalurTerakhir.current === null
     if (jalurTerakhir.current === pathname) return
     jalurTerakhir.current = pathname

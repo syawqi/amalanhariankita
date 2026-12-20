@@ -3,6 +3,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 import { configDefaults, defineConfig } from 'vitest/config'
 import paket from './package.json' with { type: 'json' }
 import { NAMA_APLIKASI, NAMA_PENDEK_APLIKASI } from './src/lib/nama.ts'
+import { POLA_BERKAS_LUAR_APLIKASI } from './src/lib/situs.ts'
 import { NAMA_CACHE } from './src/features/quran/versi-data.ts'
 
 // Same value as --warna-latar in src/styles/tokens.css (light).
@@ -37,7 +38,7 @@ export default defineConfig({
         // Files for crawlers and link previews are never needed offline.
         globIgnores: ['quran-kemenag/**', 'og.png', 'robots.txt', 'sitemap.xml'],
         navigateFallback: 'index.html',
-        navigateFallbackDenylist: [/\/(robots\.txt|sitemap\.xml|og\.png)$/],
+        navigateFallbackDenylist: [POLA_BERKAS_LUAR_APLIKASI],
         runtimeCaching: [
           {
             urlPattern: /\/quran-kemenag\/\d+\.json$/,
