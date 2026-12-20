@@ -1,8 +1,48 @@
 import react from '@vitejs/plugin-react'
+import { VitePWA } from 'vite-plugin-pwa'
 import { configDefaults, defineConfig } from 'vitest/config'
 
+// Same value as --warna-latar in src/styles/tokens.css (light).
+const WARNA_LATAR = '#f6f3ea'
+
 export default defineConfig({
-  plugins: [react()],
+  base: './',
+  plugins: [
+    react(),
+    VitePWA({
+      registerType: 'prompt',
+      manifest: {
+        name: 'Ayat Ayat Motivasi',
+        short_name: 'Ayat Motivasi',
+        lang: 'id',
+        display: 'standalone',
+        start_url: './',
+        scope: './',
+        theme_color: WARNA_LATAR,
+        background_color: WARNA_LATAR,
+        icons: [
+          { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+      },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg,png,webmanifest,ttf}'],
+        globIgnores: ['quran-kemenag/**'],
+        navigateFallback: 'index.html',
+        runtimeCaching: [
+          {
+            urlPattern: /\/quran-kemenag\/\d+\.json$/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'quran-kemenag-v1',
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+        ],
+      },
+    }),
+  ],
   test: {
     environment: 'jsdom',
     globals: true,
