@@ -1,7 +1,10 @@
+import { Link } from 'react-router-dom'
 import { CATATAN_SELISIH_JADWAL } from '../../lib/catatan-jadwal'
 import { AKUN_INSTAGRAM, URL_INSTAGRAM } from '../../lib/instagram'
 import { KREDIT_AUDIO, KREDIT_TEKS_KEMENAG } from '../../lib/kredit'
 import { TautanLuar } from '../../ui/TautanLuar'
+import { semuaBacaan } from '../doa/bacaan'
+import { ID_DOA_ORANG_TUA, NAMA_PERSEMBAHAN } from './persembahan'
 import './tentang.css'
 
 const LISENSI_KARLA = `${import.meta.env.BASE_URL}fonts/OFL-Karla.txt`
@@ -96,6 +99,21 @@ export function Tentang() {
         Aplikasi ini gratis dan nirlaba, untuk syiar Islam dan motivasi harian, rumah akun{' '}
         <TautanLuar href={URL_INSTAGRAM}>{AKUN_INSTAGRAM}</TautanLuar>. Saran dan koreksi bisa dikirim lewat Instagram itu.
       </p>
+
+      <h2>Persembahan</h2>
+      <p>Aplikasi ini dipersembahkan untuk:</p>
+      <ul className="persembahan-nama" aria-label="Nama yang didoakan">
+        {NAMA_PERSEMBAHAN.map((nama) => (
+          <li key={nama}>{nama}</li>
+        ))}
+      </ul>
+      <p>serta kaum muslimin dan muslimat yang telah mendahului kita.</p>
+      <p>Semoga Allah mengampuni dan merahmati mereka.</p>
+      {semuaBacaan.some((b) => b.id === ID_DOA_ORANG_TUA) && (
+        <p className="persembahan-doa">
+          <Link to={`/doa/${ID_DOA_ORANG_TUA}`}>Doa untuk kedua orang tua</Link>
+        </p>
+      )}
     </div>
   )
 }

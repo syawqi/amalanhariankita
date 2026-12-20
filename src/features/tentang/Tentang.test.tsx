@@ -1,9 +1,14 @@
 import { render, screen, within } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
 import { CATATAN_SELISIH_JADWAL } from '../../lib/catatan-jadwal'
 import { Tentang } from './Tentang'
 
 function tampil() {
-  return render(<Tentang />)
+  return render(
+    <MemoryRouter>
+      <Tentang />
+    </MemoryRouter>,
+  )
 }
 
 const bagian = (nama: string) => screen.getByRole('heading', { level: 2, name: nama })
@@ -22,6 +27,7 @@ it('has one h1 and the sections in order', () => {
     'Ikon',
     'Privasi',
     'Tanpa biaya',
+    'Persembahan',
   ])
 })
 
@@ -41,7 +47,7 @@ it('keeps the one-sentence caveat from the Salat page', () => {
 
 it('opens every external link safely in a new tab', () => {
   tampil()
-  const luar = screen.getAllByRole('link')
+  const luar = screen.getAllByRole('link').filter((a) => a.getAttribute('href')?.startsWith('http'))
   expect(luar.length).toBeGreaterThanOrEqual(10)
   for (const tautan of luar) {
     expect(tautan).toHaveAttribute('target', '_blank')
@@ -86,4 +92,36 @@ it('names where the Doa menu takes its text from', () => {
   tampil()
   expect(screen.getByText(/^Doa, zikir, dan sholawat di menu Doa disalin dari NU Online/)).toBeInTheDocument()
   expect(screen.getByText("Ayat pilihan di menu Doa diambil dari data Qur'an Kemenag di atas.")).toBeInTheDocument()
+})
+
+describe('the dedication', () => {
+  const NAMA = [
+    'H M Ridwan',
+    'Hj Saariah',
+    'H Herman Bin Amir',
+    'Hj Masitah Binti Alan',
+    'Hj Sri Isnayanti Binti H Herman',
+    'Abdul Rahman Bin H M Ridwan',
+    'Abdul Karim Bin H M Ridwan',
+    'Irniyansyah Bin H Herman',
+    'Abdul Kanip Bin Mahmud',
+    'Salbiah Binti Marno',
+    'Siti Komariah Binti M Udin',
+    'Ratna Ningsih Binti M Udin',
+  ]
+
+  it('closes the page with the twelve names in the order the owner gave them', () => {
+    tampil()
+    const judul = bagian('Persembahan')
+    expect(screen.getAllByRole('heading', { level: 2 }).at(-1)).toBe(judul)
+    expect(screen.getByText('Aplikasi ini dipersembahkan untuk:')).toBeInTheDocument()
+    expect(within(screen.getByRole('list', { name: 'Nama yang didoakan' })).getAllByRole('listitem').map((li) => li.textContent)).toEqual(NAMA)
+    expect(screen.getByText('serta kaum muslimin dan muslimat yang telah mendahului kita.')).toBeInTheDocument()
+    expect(screen.getByText('Semoga Allah mengampuni dan merahmati mereka.')).toBeInTheDocument()
+  })
+
+  it('links to the doa for both parents in the Doa menu', () => {
+    tampil()
+    expect(screen.getByRole('link', { name: 'Doa untuk kedua orang tua' })).toHaveAttribute('href', '/doa/doa-untuk-kedua-orang-tua')
+  })
 })
