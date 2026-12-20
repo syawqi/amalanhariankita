@@ -64,7 +64,8 @@ export function useLokasi(): {
         }
         const id = ++permintaan.current
         const penjaga = setTimeout(() => {
-          batalkanGps()
+          // A request abandoned earlier must not cancel the newer one that replaced it.
+          if (id === permintaan.current) batalkanGps()
           selesai('tidak-ada')
         }, BATAS_PERMINTAAN_MS)
         navigator.geolocation.getCurrentPosition(

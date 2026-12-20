@@ -146,4 +146,26 @@ describe('useLokasi', () => {
       vi.useRealTimers()
     }
   })
+
+  it('lets a newer request store its answer after an abandoned one times out', async () => {
+    vi.useFakeTimers()
+    try {
+      const jawaban: PositionCallback[] = []
+      pasangGps((ok) => {
+        jawaban.push(ok)
+      })
+      const { result } = renderHook(() => useLokasi())
+      const lama = result.current.mintaGps()
+      act(() => result.current.batalkanGps())
+      await vi.advanceTimersByTimeAsync(20_000)
+      const baru = result.current.mintaGps()
+      await vi.advanceTimersByTimeAsync(10_000)
+      await expect(lama).resolves.toBe('tidak-ada')
+      act(() => jawaban[1]({ coords: { latitude: -6.2, longitude: 106.8 } } as GeolocationPosition))
+      await expect(baru).resolves.toBe('ok')
+      expect(result.current.lokasi?.nama).toBe('Lokasi saya')
+    } finally {
+      vi.useRealTimers()
+    }
+  })
 })
