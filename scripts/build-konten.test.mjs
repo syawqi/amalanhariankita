@@ -13,7 +13,8 @@ const surah = (id) => JSON.parse(readFileSync(`public/quran-kemenag/${id}.json`,
 const kartuContoh = {
   file: '2026-11-19-a-hr-muslim',
   label: 'HADIS',
-  arab: ' اَلْعَرَبِيَّةُ ',
+  // Arabic is never typed by hand, so the sample takes a real ayah and pads it with spaces.
+  arab: ` ${surah(1).a[0].trim()} `,
   latin: 'latin',
   terjemah: 'terjemah',
   sumber: 'HR. Muslim',

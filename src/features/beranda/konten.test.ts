@@ -14,7 +14,7 @@ import {
 const butir = (tanggal: string): Konten => ({
   tanggal,
   jenis: 'ayat',
-  arab: 'عربي',
+  arab: 'teks arab',
   latin: 'latin',
   terjemah: 'terjemah',
   sumber: 'Sumber',
@@ -100,5 +100,5 @@ it('cuts a long translation at a word', () => {
 })
 
 it('builds the share text from Arabic, translation, source and the account', () => {
-  expect(teksBagikan(butir('2026-12-20'))).toBe('عربي\n\nterjemah\n\nSumber\n\n@ayatayat_motivasi')
+  expect(teksBagikan(butir('2026-12-20'))).toBe('teks arab\n\nterjemah\n\nSumber\n\n@ayatayat_motivasi')
 })
