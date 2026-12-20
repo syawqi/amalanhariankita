@@ -9,6 +9,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
+    "test:scripts": "node --test \"scripts/**/*.test.mjs\"",
     "data:quran": "node scripts/build-quran.mjs",
     "data:konten": "node scripts/build-konten.mjs",
     "data:doa": "node scripts/build-doa.mjs"
