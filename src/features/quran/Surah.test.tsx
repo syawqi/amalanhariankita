@@ -77,7 +77,7 @@ it('shows every ayah with its Arabic text exactly as stored, latin, translation,
   expect(within(ayat[1]).getByText(fatihah.l[1].trim())).toBeInTheDocument()
   expect(within(ayat[1]).getByText(fatihah.t[1].trim())).toBeInTheDocument()
   expect(screen.getByText("Teks dan terjemahan: Qur'an Kemenag (LPMQ)")).toBeInTheDocument()
-  expect(screen.getByText('Qari: Mishary Rashid Alafasy · Audio: Quran Foundation (Quran.com)')).toBeInTheDocument()
+  expect(screen.getByText('Qari: Abdurrahman as-Sudais · Audio: Quran Foundation (Quran.com)')).toBeInTheDocument()
 })
 
 it('puts each footnote in a "Catatan kaki" disclosure only where the ayah has one', async () => {
@@ -250,11 +250,11 @@ it('plays one ayah at a time through a single audio element', async () => {
   expect(audio[0]).toHaveAttribute('preload', 'none')
 
   await userEvent.click(screen.getByRole('button', { name: 'Putar ayat 5' }))
-  expect(audio[0].src).toBe('https://verses.quran.com/Alafasy/mp3/001005.mp3')
+  expect(audio[0].src).toBe('https://verses.quran.com/Sudais/mp3/001005.mp3')
   expect(screen.getByRole('button', { name: 'Hentikan ayat 5' })).toBeInTheDocument()
 
   await userEvent.click(screen.getByRole('button', { name: 'Putar ayat 6' }))
-  expect(audio[0].src).toBe('https://verses.quran.com/Alafasy/mp3/001006.mp3')
+  expect(audio[0].src).toBe('https://verses.quran.com/Sudais/mp3/001006.mp3')
   expect(screen.getByRole('button', { name: 'Putar ayat 5' })).toBeInTheDocument()
   expect(screen.getByRole('button', { name: 'Hentikan ayat 6' })).toBeInTheDocument()
 
@@ -325,7 +325,7 @@ describe('sequential playback', () => {
     const audio = await mulaiDari(1, 2)
     gulir.mockClear()
     fireEvent.ended(audio)
-    expect(audio.src).toBe('https://verses.quran.com/Alafasy/mp3/001003.mp3')
+    expect(audio.src).toBe('https://verses.quran.com/Sudais/mp3/001003.mp3')
     expect(screen.getByRole('button', { name: 'Hentikan ayat 3' })).toHaveAttribute('data-aktif')
     expect(screen.getByRole('button', { name: 'Putar ayat 2' })).not.toHaveAttribute('data-aktif')
     expect(gulir).toHaveBeenCalledTimes(1)
@@ -355,7 +355,7 @@ describe('sequential playback', () => {
     const audio = await mulaiDari(1, 7)
     fireEvent.ended(audio)
     expect(screen.queryByRole('button', { name: /^Hentikan/ })).not.toBeInTheDocument()
-    expect(audio.src).toBe('https://verses.quran.com/Alafasy/mp3/001007.mp3')
+    expect(audio.src).toBe('https://verses.quran.com/Sudais/mp3/001007.mp3')
   })
 
   it('stops the whole sequence on Hentikan, and a late "ended" starts nothing', async () => {
@@ -365,13 +365,13 @@ describe('sequential playback', () => {
     fireEvent.ended(audio)
     expect(screen.queryByRole('button', { name: /^Hentikan/ })).not.toBeInTheDocument()
     expect(putar).toHaveBeenCalledTimes(kali)
-    expect(audio.src).toBe('https://verses.quran.com/Alafasy/mp3/001002.mp3')
+    expect(audio.src).toBe('https://verses.quran.com/Sudais/mp3/001002.mp3')
   })
 
   it('jumps the sequence to another ayah and continues from there', async () => {
     const audio = await mulaiDari(2, 2)
     await userEvent.click(screen.getByRole('button', { name: 'Putar ayat 5' }))
-    expect(audio.src).toBe('https://verses.quran.com/Alafasy/mp3/002005.mp3')
+    expect(audio.src).toBe('https://verses.quran.com/Sudais/mp3/002005.mp3')
     fireEvent.ended(audio)
     expect(screen.getByRole('button', { name: 'Hentikan ayat 6' })).toBeInTheDocument()
   })
@@ -382,7 +382,7 @@ describe('sequential playback', () => {
     expect(screen.queryAllByRole('button', { name: /^Putar ayat/ })).toHaveLength(0)
     expect(screen.getByText(/Audio tidak bisa dimuat saat ini\./)).toBeInTheDocument()
     fireEvent.ended(audio)
-    expect(audio.src).toBe('https://verses.quran.com/Alafasy/mp3/001002.mp3')
+    expect(audio.src).toBe('https://verses.quran.com/Sudais/mp3/001002.mp3')
   })
 
   it('stops the sequence when something outside pauses the audio', async () => {
