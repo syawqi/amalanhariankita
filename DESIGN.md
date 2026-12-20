@@ -1,4 +1,4 @@
-# DESIGN.md: arah tampilan Ayat Ayat Motivasi
+# DESIGN.md: arah tampilan Amalan Harian Kita
 
 Berkas ini menyalin jawaban pemilik (20 Desember 2026) dan rancangan §5.1 (`docs/superpowers/specs/2026-12-20-ayatmotivasi-pwa-design.md`). Pemilik adalah penulis arah ini. Hal yang tidak dijawab pemilik ditulis "belum ditentukan pemilik", atau dicatat di bagian "Pilihan pembangun, belum dikonfirmasi pemilik" di bawah supaya bisa dikoreksi.
 
@@ -6,7 +6,7 @@ Aturan antislop dipakai **selama membangun** (pilihan pemilik untuk sesi ini). N
 
 ## Identitas
 
-- Nama: **Ayat Ayat Motivasi**. Rumah akun Instagram @ayatayat_motivasi (syiar Islam dan motivasi harian).
+- Nama: **Amalan Harian Kita** (sebelumnya "Ayat Ayat Motivasi", diganti pemilik 21 Desember 2026). Rumah akun Instagram @ayatayat_motivasi (syiar Islam dan motivasi harian).
 - Pengguna: pengikut akun itu.
 - Isi selalu membawa rasa syukur, menghindari perdebatan, dan tidak menjanjikan hasil.
 

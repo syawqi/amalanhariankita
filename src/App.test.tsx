@@ -132,17 +132,17 @@ it('shows a not-found page with the navigation for an unknown address', async ()
 describe('route changes for screen readers', () => {
   it('names the tab after the page heading', async () => {
     render(<App />)
-    await waitFor(() => expect(document.title).toBe('Hari ini · Ayat Ayat Motivasi'))
+    await waitFor(() => expect(document.title).toBe('Hari ini · Amalan Harian Kita'))
     await userEvent.click(screen.getByRole('link', { name: 'Tasbih' }))
-    expect(document.title).toBe('Tasbih · Ayat Ayat Motivasi')
+    expect(document.title).toBe('Tasbih · Amalan Harian Kita')
     await userEvent.click(screen.getByRole('link', { name: "Qur'an" }))
-    expect(document.title).toBe("Baca Al-Qur'an · Ayat Ayat Motivasi")
+    expect(document.title).toBe("Baca Al-Qur'an · Amalan Harian Kita")
   })
 
   it('names an unknown address as not found', async () => {
     window.location.hash = '#/apa-saja'
     render(<App />)
-    await waitFor(() => expect(document.title).toBe('Halaman tidak ditemukan · Ayat Ayat Motivasi'))
+    await waitFor(() => expect(document.title).toBe('Halaman tidak ditemukan · Amalan Harian Kita'))
   })
 
   it('moves focus to the new page heading, but not on first load', async () => {

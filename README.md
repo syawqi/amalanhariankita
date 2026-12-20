@@ -1,4 +1,4 @@
-# Ayat Ayat Motivasi
+# Amalan Harian Kita
 
 Aplikasi web (PWA) untuk pengikut @ayatayat_motivasi: konten harian dari akun, Al-Qur'an Kemenag dengan audio, jadwal salat, arah kiblat, tasbih, serta doa, zikir, dan sholawat. Bisa dipasang di layar utama dan dipakai tanpa internet. Tanpa server, tanpa login, tanpa analitik: semua data ikut di dalam aplikasi, pengaturan pengguna disimpan di `localStorage` perangkatnya.
 

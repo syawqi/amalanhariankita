@@ -1,4 +1,4 @@
-# Ayat Ayat Motivasi — PWA
+# Amalan Harian Kita — PWA
 
 Rancangan: `docs/superpowers/specs/2026-12-20-ayatmotivasi-pwa-design.md`.
 Rencana: `docs/superpowers/plans/2026-12-20-ayatmotivasi-pwa.md`.

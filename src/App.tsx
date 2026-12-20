@@ -4,6 +4,7 @@ import { Pasang } from './features/pwa/Pasang'
 import { VersiBaru } from './features/pwa/VersiBaru'
 import { indukRute, pageRoutes } from './routes'
 import { GalatHalaman } from './ui/GalatHalaman'
+import { NAMA_APLIKASI } from './lib/nama'
 import { Ikon, type NamaIkon } from './ui/Ikon'
 import { TombolTema } from './ui/TombolTema'
 
@@ -20,8 +21,6 @@ function lewatiKeIsi(event: MouseEvent<HTMLAnchorElement>) {
   event.preventDefault()
   document.getElementById('isi')?.focus()
 }
-
-const NAMA_APLIKASI = 'Ayat Ayat Motivasi'
 
 function Layout() {
   const { pathname, search } = useLocation()
