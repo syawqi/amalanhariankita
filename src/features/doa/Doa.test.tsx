@@ -108,6 +108,102 @@ describe('a group with categories', () => {
   })
 })
 
+describe('search', () => {
+  const doa = (id: string, judul: string, kategori: string | null, latin = '', terjemah = ''): Bacaan => ({
+    ...SHOLAWAT,
+    id,
+    judul,
+    kelompok: 'doa',
+    kategori,
+    tasbih: false,
+    bagian: [{ arab: '[arab rahasia]', latin, terjemah, catatan: null }],
+  })
+  const ENAM = [
+    doa('a', 'Doa Sebelum Tidur', 'Malam', 'Bismika', 'Dengan nama-Mu'),
+    doa('b', 'Doa Bangun Tidur', 'Pagi', 'Alhamdulillah', 'Segala puji'),
+    doa('c', 'Doa Sebelum Makan', 'Pagi', 'Allahumma barik', 'Berkahilah rezeki kami'),
+    doa('d', 'Doa Sesudah Makan', 'Pagi', 'Alhamdulillahilladzi', 'Yang telah memberi kami makan'),
+    doa('e', 'Doa Masuk Rumah', 'Rumah', 'Bismillahi walajna', 'Dengan nama Allah kami masuk'),
+    doa('f', 'Doa Keluar Rumah', 'Rumah', 'Bismillahi tawakkaltu', 'Dengan nama Allah aku berserah'),
+  ]
+  const dicari = () => screen.queryByRole('searchbox')
+  const judulTampil = () => screen.getAllByRole('link').map((a) => a.textContent).filter((t) => t?.startsWith('Doa '))
+
+  it('shows no field for five entries and one field for six', () => {
+    const { unmount } = tampil('/doa?kelompok=doa', ENAM.slice(0, 5))
+    expect(dicari()).not.toBeInTheDocument()
+    unmount()
+    tampil('/doa?kelompok=doa', ENAM)
+    expect(screen.getAllByRole('searchbox')).toHaveLength(1)
+    expect(screen.getByLabelText('Cari doa')).toBe(dicari())
+  })
+
+  it('labels the field after the tab', () => {
+    const zikir = ENAM.map((b) => ({ ...b, kelompok: 'zikir' as const, kategori: null }))
+    tampil('/doa?kelompok=zikir', zikir)
+    expect(screen.getByLabelText('Cari zikir')).toBeInTheDocument()
+  })
+
+  it('matches the title, the Latin text and the translation', async () => {
+    const user = userEvent.setup()
+    tampil('/doa?kelompok=doa', ENAM)
+    await user.type(screen.getByLabelText('Cari doa'), 'tidur')
+    expect(judulTampil()).toEqual(['Doa Sebelum Tidur', 'Doa Bangun Tidur'])
+    await user.clear(screen.getByLabelText('Cari doa'))
+    await user.type(screen.getByLabelText('Cari doa'), 'barik')
+    expect(judulTampil()).toEqual(['Doa Sebelum Makan'])
+    await user.clear(screen.getByLabelText('Cari doa'))
+    await user.type(screen.getByLabelText('Cari doa'), 'berserah')
+    expect(judulTampil()).toEqual(['Doa Keluar Rumah'])
+  })
+
+  it('does not match the Arabic text', async () => {
+    const user = userEvent.setup()
+    tampil('/doa?kelompok=doa', ENAM)
+    await user.type(screen.getByLabelText('Cari doa'), 'rahasia')
+    expect(judulTampil()).toEqual([])
+  })
+
+  it('hides a category heading with no match and keeps the others, announcing the count', async () => {
+    const user = userEvent.setup()
+    tampil('/doa?kelompok=doa', ENAM)
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(['Malam', 'Pagi', 'Rumah'])
+    await user.type(screen.getByLabelText('Cari doa'), 'makan')
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(['Pagi'])
+    expect(screen.getByRole('status')).toHaveTextContent('2 bacaan ditemukan')
+  })
+
+  it('says plainly when nothing matches and clears with a button, returning focus to the field', async () => {
+    const user = userEvent.setup()
+    tampil('/doa?kelompok=doa', ENAM)
+    await user.type(screen.getByLabelText('Cari doa'), 'zzz')
+    expect(screen.getByText('Tidak ada bacaan yang cocok dengan “zzz”.')).toHaveClass('kosong')
+    expect(screen.queryByRole('heading', { level: 2 })).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Hapus pencarian' }))
+    expect(screen.getByLabelText('Cari doa')).toHaveValue('')
+    expect(screen.getByLabelText('Cari doa')).toHaveFocus()
+    expect(judulTampil()).toHaveLength(6)
+  })
+
+  it('keeps focus in the field while typing', async () => {
+    const user = userEvent.setup()
+    tampil('/doa?kelompok=doa', ENAM)
+    await user.type(screen.getByLabelText('Cari doa'), 'tid')
+    expect(screen.getByLabelText('Cari doa')).toHaveFocus()
+  })
+
+  it('clears the search when the tab changes', async () => {
+    const user = userEvent.setup()
+    const sholawat = ENAM.map((b) => ({ ...b, id: `s-${b.id}`, kelompok: 'sholawat' as const, kategori: null }))
+    tampil('/doa?kelompok=doa', [...ENAM, ...sholawat])
+    await user.type(screen.getByLabelText('Cari doa'), 'tidur')
+    await user.click(screen.getByRole('link', { name: 'Sholawat' }))
+    expect(screen.getByLabelText('Cari sholawat')).toHaveValue('')
+    await user.click(screen.getByRole('link', { name: 'Doa' }))
+    expect(screen.getByLabelText('Cari doa')).toHaveValue('')
+  })
+})
+
 describe('the doa of the app data', () => {
   it('opens on the Doa group, listed under the four category headings of the saved pages', () => {
     tampil('/doa', semuaBacaan)

@@ -1,6 +1,7 @@
-import { useEffect, useId, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { sederhanakan } from '../lib/cari'
 import type { Lokasi } from '../lib/lokasi'
+import { KolomCari } from './KolomCari'
 
 type Kota = Lokasi & { provinsi: string }
 type Muatan = { tahap: 'memuat' } | { tahap: 'gagal' } | { tahap: 'siap'; daftar: Kota[] }
@@ -9,7 +10,6 @@ export function PilihKota({ onPilih }: { onPilih(l: Lokasi): void }) {
   const [muatan, setMuatan] = useState<Muatan>({ tahap: 'memuat' })
   const [percobaan, setPercobaan] = useState(0)
   const [cari, setCari] = useState('')
-  const idCari = useId()
 
   // Loaded on demand: the 55 kB list is not needed until someone opens the picker.
   useEffect(() => {
@@ -40,20 +40,8 @@ export function PilihKota({ onPilih }: { onPilih(l: Lokasi): void }) {
   }
 
   return (
-    <div className="kolom-cari">
-      <label htmlFor={idCari}>Cari kota atau kabupaten</label>
-      <input
-        id={idCari}
-        type="search"
-        value={cari}
-        onChange={(e) => setCari(e.target.value)}
-        autoComplete="off"
-        spellCheck={false}
-        aria-describedby={`${idCari}-bantu`}
-      />
-      <p id={`${idCari}-bantu`} className="bantuan">
-        Nama kota, kabupaten, atau provinsi
-      </p>
+    <div>
+      <KolomCari label="Cari kota atau kabupaten" nilai={cari} onUbah={setCari} bantuan="Nama kota, kabupaten, atau provinsi" />
       {muatan.tahap === 'memuat' && <p role="status">Memuat daftar kota…</p>}
       {muatan.tahap === 'gagal' && (
         <div>

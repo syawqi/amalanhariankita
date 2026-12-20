@@ -119,3 +119,11 @@
   min-height: var(--target-sentuh);
   margin-top: var(--jarak-4);
 }
+
+.doa-hapus-cari {
+  margin-top: var(--jarak-3);
+}
+
+.doa .kolom-cari {
+  margin-top: var(--jarak-4);
+}

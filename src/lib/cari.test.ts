@@ -8,3 +8,7 @@ it.each([
 ])('reduces %s to %s', (masuk, keluar) => {
   expect(sederhanakan(masuk)).toBe(keluar)
 })
+
+it('drops zero-width characters copied from web pages', () => {
+  expect(sederhanakan('Alla\u200bhumma\u200d \ufeffsholli')).toBe('allahummasholli')
+})

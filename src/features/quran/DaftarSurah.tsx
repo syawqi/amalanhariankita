@@ -1,8 +1,9 @@
-import { useEffect, useId, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { sederhanakan } from '../../lib/cari'
 import { KREDIT_TEKS_KEMENAG } from '../../lib/kredit'
 import { Ikon } from '../../ui/Ikon'
+import { KolomCari } from '../../ui/KolomCari'
 import { daftarSurah, JUMLAH_SURAH, jumlahTersimpan, unduhSemua, UKURAN_UNDUHAN } from './data'
 import { LanjutkanMembaca } from './LanjutkanMembaca'
 import { daftarBookmark } from './penanda'
@@ -123,7 +124,6 @@ function Bookmark() {
 
 export function DaftarSurah() {
   const [cari, setCari] = useState('')
-  const idCari = useId()
   const hasil = useMemo(() => {
     const kunci = sederhanakan(cari)
     if (!kunci) return daftarSurah
@@ -138,21 +138,7 @@ export function DaftarSurah() {
       <LanjutkanMembaca className="lanjutkan-membaca" />
       <UnduhLuring />
       <Bookmark />
-      <div className="kolom-cari">
-        <label htmlFor={idCari}>Cari surah</label>
-        <input
-          id={idCari}
-          type="search"
-          value={cari}
-          onChange={(e) => setCari(e.target.value)}
-          autoComplete="off"
-          spellCheck={false}
-          aria-describedby={`${idCari}-bantu`}
-        />
-        <p id={`${idCari}-bantu`} className="bantuan">
-          Nama, arti, atau nomor surah
-        </p>
-      </div>
+      <KolomCari label="Cari surah" nilai={cari} onUbah={setCari} bantuan="Nama, arti, atau nomor surah" />
       {hasil.length === 0 ? (
         <p className="kosong">Tidak ada surah yang cocok dengan “{cari.trim()}”.</p>
       ) : (
