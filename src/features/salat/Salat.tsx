@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { jadwalHari, namaHari, singkatanZona } from './hari'
 import { formatJam, type Jadwal } from './hitung'
-import { useLokasi, type HasilGps, type Lokasi } from './lokasi'
-import { PilihKota } from './PilihKota'
+import { useLokasi, type Lokasi } from './lokasi'
+import { useFokusJudul } from './fokus'
+import { PilihLokasi } from './PilihLokasi'
 import { Ikon } from '../../ui/Ikon'
 import './salat.css'
 
@@ -17,11 +18,6 @@ const BARIS: { kunci: keyof Jadwal; nama: string }[] = [
   { kunci: 'isya', nama: 'Isya' },
 ]
 const NAMA_SALAT: Record<string, string> = Object.fromEntries(BARIS.map((b) => [b.kunci, b.nama]))
-
-const PESAN_GPS: Record<Exclude<HasilGps, 'ok'>, string> = {
-  ditolak: 'Izin lokasi ditolak. Pilih kota di bawah, atau izinkan lokasi di pengaturan peramban lalu coba lagi.',
-  'tidak-ada': 'Lokasi perangkat tidak bisa ditemukan. Pilih kota di bawah.',
-}
 
 // A hidden tab throttles timers, so visibilitychange is what catches midnight after the app sat in the background.
 function useSekarang(): Date {
@@ -100,52 +96,11 @@ function WaktuSalat({ lokasi, onUbah }: { lokasi: Lokasi; onUbah(): void }) {
   )
 }
 
-function PilihLokasi({ mintaGps, onSelesai }: { mintaGps(): Promise<HasilGps>; onSelesai(): void }) {
-  const [gps, setGps] = useState<'diam' | 'mencari' | HasilGps>('diam')
-  const adaGps = typeof navigator !== 'undefined' && 'geolocation' in navigator
-
-  async function pakaiGps() {
-    setGps('mencari')
-    const hasil = await mintaGps()
-    if (hasil === 'ok') onSelesai()
-    else setGps(hasil)
-  }
-
-  return (
-    <>
-      <p className="pengantar">Waktu salat dihitung untuk lokasi yang dipilih. Lokasi hanya disimpan di perangkat ini.</p>
-      {adaGps ? (
-        <div className="gps">
-          <button type="button" className="tombol-utama" onClick={pakaiGps} disabled={gps === 'mencari'}>
-            <Ikon nama="lokasi" ukuran={20} />
-            Gunakan lokasi saya
-          </button>
-          {gps === 'mencari' && <p role="status">Mencari lokasi…</p>}
-          {(gps === 'ditolak' || gps === 'tidak-ada') && <p role="status">{PESAN_GPS[gps]}</p>}
-        </div>
-      ) : (
-        <p role="status">Perangkat ini tidak punya GPS. Pilih kota di bawah.</p>
-      )}
-      <h2>Pilih kota</h2>
-    </>
-  )
-}
-
 export function Salat() {
   const { lokasi, mintaGps, pilih } = useLokasi()
   const [mengubah, setMengubah] = useState(false)
-  const judulRef = useRef<HTMLHeadingElement>(null)
-  const awal = useRef(true)
   const tampilPilihan = lokasi === null || mengubah
-
-  // Without this, focus is lost when the picker or the schedule disappears.
-  useEffect(() => {
-    if (awal.current) {
-      awal.current = false
-      return
-    }
-    judulRef.current?.focus()
-  }, [tampilPilihan])
+  const judulRef = useFokusJudul(tampilPilihan)
 
   return (
     <div className="salat">
@@ -159,12 +114,11 @@ export function Salat() {
               Batal
             </button>
           )}
-          <PilihLokasi mintaGps={mintaGps} onSelesai={() => setMengubah(false)} />
-          <PilihKota
-            onPilih={(l) => {
-              pilih(l)
-              setMengubah(false)
-            }}
+          <PilihLokasi
+            pengantar="Waktu salat dihitung untuk lokasi yang dipilih. Lokasi hanya disimpan di perangkat ini."
+            mintaGps={mintaGps}
+            pilih={pilih}
+            onSelesai={() => setMengubah(false)}
           />
         </>
       ) : (

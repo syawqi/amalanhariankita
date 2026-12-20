@@ -1,0 +1,81 @@
+.kiblat h2 {
+  margin: var(--jarak-4) 0 var(--jarak-2);
+  font-size: 1.125rem;
+}
+
+.kiblat h1:focus,
+.kiblat h2:focus {
+  outline: none;
+}
+
+.kiblat > .batal {
+  margin-bottom: var(--jarak-4);
+}
+
+.kiblat p {
+  margin: 0 0 var(--jarak-2);
+}
+
+.sudut-kiblat {
+  margin: var(--jarak-5) 0 var(--jarak-4);
+  padding: var(--jarak-4) 0;
+  border-block: 1px solid var(--warna-garis);
+  text-align: center;
+}
+
+.sudut-kiblat h2 {
+  margin-top: 0;
+  color: var(--warna-teks-redup);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.kiblat .sudut-angka {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.kiblat .sudut-mata-angin {
+  color: var(--warna-aksen-teks);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.kompas {
+  text-align: center;
+}
+
+.piringan {
+  display: block;
+  width: min(100%, 16rem);
+  margin: var(--jarak-3) auto;
+  color: var(--warna-teks-redup);
+}
+
+.piringan-cincin {
+  transform-origin: 100px 100px;
+}
+
+/* Smoothing only when the person has not asked for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .piringan-cincin {
+    transition: transform 150ms linear;
+  }
+}
+
+.piringan-kiblat,
+.piringan-penunjuk {
+  color: var(--warna-aksen-teks);
+}
+
+.kiblat .petunjuk {
+  min-height: 1.5em;
+  font-weight: 600;
+}
+
+.catatan-kalibrasi {
+  color: var(--warna-teks-redup);
+}
