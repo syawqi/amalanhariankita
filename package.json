@@ -12,7 +12,8 @@
     "test:scripts": "node --test \"scripts/**/*.test.mjs\"",
     "data:quran": "node scripts/build-quran.mjs",
     "data:konten": "node scripts/build-konten.mjs",
-    "data:doa": "node scripts/build-doa.mjs"
+    "data:doa": "node scripts/build-doa.mjs",
+    "data:kota": "node scripts/build-kota.mjs"
   },
   "dependencies": {
     "adhan": "^4.4.6",

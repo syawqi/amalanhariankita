@@ -1,5 +1,5 @@
-import { useState, type MouseEvent } from 'react'
-import { createHashRouter, NavLink, Outlet, RouterProvider } from 'react-router-dom'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
+import { createHashRouter, NavLink, Outlet, RouterProvider, useLocation } from 'react-router-dom'
 import { pageRoutes } from './routes'
 
 const navItems = [
@@ -17,6 +17,17 @@ function lewatiKeIsi(event: MouseEvent<HTMLAnchorElement>) {
 }
 
 function Layout() {
+  const { pathname, search } = useLocation()
+
+  // A new page starts at the top. A link that names an ayah (?ayat=) is left to the reader, which scrolls to it.
+  const jalurTerakhir = useRef(pathname)
+  useEffect(() => {
+    if (jalurTerakhir.current === pathname) return
+    jalurTerakhir.current = pathname
+    if (new URLSearchParams(search).has('ayat')) return
+    document.documentElement.scrollTop = 0
+  }, [pathname, search])
+
   return (
     <>
       <a href="#isi" className="lewati-ke-isi" onClick={lewatiKeIsi}>

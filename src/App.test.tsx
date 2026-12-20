@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import App from './App'
 
@@ -20,4 +20,41 @@ it('skip link moves focus to the main content without changing the route', async
   await userEvent.click(screen.getByRole('link', { name: 'Lewati ke isi' }))
   expect(screen.getByRole('main')).toHaveFocus()
   expect(screen.getByRole('link', { name: 'Tasbih' })).toHaveAttribute('aria-current', 'page')
+})
+
+describe('scroll position on route change', () => {
+  let posisi = 0
+  const asli = Object.getOwnPropertyDescriptor(Element.prototype, 'scrollTop')
+
+  beforeEach(() => {
+    posisi = 0
+    Object.defineProperty(document.documentElement, 'scrollTop', {
+      configurable: true,
+      get: () => posisi,
+      set: (v: number) => {
+        posisi = v
+      },
+    })
+  })
+
+  afterEach(() => {
+    Reflect.deleteProperty(document.documentElement, 'scrollTop')
+    if (asli) Object.defineProperty(Element.prototype, 'scrollTop', asli)
+  })
+
+  it('returns to the top when another section opens', async () => {
+    render(<App />)
+    posisi = 640
+    await userEvent.click(screen.getByRole('link', { name: 'Tasbih' }))
+    expect(posisi).toBe(0)
+  })
+
+  it('leaves the position alone when the link names an ayah, so the reader can scroll to it', async () => {
+    render(<App />)
+    await userEvent.click(screen.getByRole('link', { name: 'Tasbih' }))
+    posisi = 640
+    window.location.hash = '#/quran/2?ayat=7'
+    await waitFor(() => expect(screen.getByRole('link', { name: "Qur'an" })).toHaveAttribute('aria-current', 'page'))
+    expect(posisi).toBe(640)
+  })
 })

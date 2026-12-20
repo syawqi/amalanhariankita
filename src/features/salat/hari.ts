@@ -1,0 +1,38 @@
+import { hitungJadwal, waktuBerikutnya, type Jadwal } from './hitung'
+import type { Lokasi } from './lokasi'
+
+const SINGKATAN: Record<string, string> = {
+  'Asia/Jakarta': 'WIB',
+  'Asia/Pontianak': 'WIB',
+  'Asia/Makassar': 'WITA',
+  'Asia/Jayapura': 'WIT',
+}
+
+export function singkatanZona(zona: string): string | null {
+  return SINGKATAN[zona] ?? null
+}
+
+/**
+ * The calendar date `kini` has in `zona`, as a local Date at noon (hitungJadwal reads the local
+ * year, month and day; noon keeps a daylight-saving shift on the device from moving the day).
+ */
+export function kalenderDiZona(kini: Date, zona: string): Date {
+  const bagian = new Intl.DateTimeFormat('en-CA', { timeZone: zona, year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(kini)
+  const ambil = (jenis: string) => Number(bagian.find((p) => p.type === jenis)?.value)
+  return new Date(ambil('year'), ambil('month') - 1, ambil('day'), 12)
+}
+
+export function namaHari(kini: Date, zona: string): string {
+  return new Intl.DateTimeFormat('id-ID', { timeZone: zona, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(kini)
+}
+
+export type Berikut = { nama: keyof Jadwal; waktu: Date; besok: boolean }
+
+export function jadwalHari(lokasi: Lokasi, kini: Date): { jadwal: Jadwal; berikut: Berikut } {
+  const hari = kalenderDiZona(kini, lokasi.zona)
+  const jadwal = hitungJadwal(lokasi.lat, lokasi.lon, hari)
+  const hariIni = waktuBerikutnya(jadwal, kini)
+  if (hariIni) return { jadwal, berikut: { ...hariIni, besok: false } }
+  const besok = hitungJadwal(lokasi.lat, lokasi.lon, new Date(hari.getFullYear(), hari.getMonth(), hari.getDate() + 1, 12))
+  return { jadwal, berikut: { nama: 'subuh', waktu: besok.subuh, besok: true } }
+}
