@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type MouseEvent } from 'react'
 import { createHashRouter, NavLink, Outlet, RouterProvider } from 'react-router-dom'
 import { pageRoutes } from './routes'
 
@@ -10,13 +10,22 @@ const navItems = [
   { to: '/doa', label: 'Doa', end: false },
 ]
 
+// The router owns the URL hash, so the skip link moves focus itself instead of navigating to #isi.
+function lewatiKeIsi(event: MouseEvent<HTMLAnchorElement>) {
+  event.preventDefault()
+  document.getElementById('isi')?.focus()
+}
+
 function Layout() {
   return (
     <>
-      <main>
+      <a href="#isi" className="lewati-ke-isi" onClick={lewatiKeIsi}>
+        Lewati ke isi
+      </a>
+      <main id="isi" className="isi" tabIndex={-1}>
         <Outlet />
       </main>
-      <nav aria-label="Navigasi utama">
+      <nav className="bilah-bawah" aria-label="Navigasi utama">
         {navItems.map(item => (
           <NavLink key={item.to} to={item.to} end={item.end}>
             {item.label}

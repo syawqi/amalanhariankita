@@ -13,3 +13,11 @@ it('marks the current section', async () => {
   await userEvent.click(screen.getByRole('link', { name: 'Tasbih' }))
   expect(screen.getByRole('link', { name: 'Tasbih' })).toHaveAttribute('aria-current', 'page')
 })
+
+it('skip link moves focus to the main content without changing the route', async () => {
+  render(<App />)
+  await userEvent.click(screen.getByRole('link', { name: 'Tasbih' }))
+  await userEvent.click(screen.getByRole('link', { name: 'Lewati ke isi' }))
+  expect(screen.getByRole('main')).toHaveFocus()
+  expect(screen.getByRole('link', { name: 'Tasbih' })).toHaveAttribute('aria-current', 'page')
+})

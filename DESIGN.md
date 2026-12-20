@@ -1,0 +1,120 @@
+# DESIGN.md: arah tampilan Ayat Ayat Motivasi
+
+Berkas ini menyalin jawaban pemilik (20 Desember 2026) dan rancangan §5.1 (`docs/superpowers/specs/2026-12-20-ayatmotivasi-pwa-design.md`). Pemilik adalah penulis arah ini. Hal yang tidak dijawab pemilik ditulis "belum ditentukan pemilik", atau dicatat di bagian "Pilihan pembangun, belum dikonfirmasi pemilik" di bawah supaya bisa dikoreksi.
+
+Aturan antislop dipakai **selama membangun** (pilihan pemilik untuk sesi ini). Nilai pastinya ada di `src/styles/tokens.css`.
+
+## Identitas
+
+- Nama: **Ayat Ayat Motivasi**. Rumah akun Instagram @ayatayat_motivasi (syiar Islam dan motivasi harian).
+- Pengguna: pengikut akun itu.
+- Isi selalu membawa rasa syukur, menghindari perdebatan, dan tidak menjanjikan hasil.
+
+## Suasana dan kepribadian
+
+**Tenang dan lapang.** Banyak ruang kosong, sedikit hiasan, dan teks Arab menjadi pusat perhatian, seperti membuka mushaf.
+
+## Warna
+
+Mengikuti kartu Instagram akun ini: latar terang yang hangat, teks gelap, transliterasi berwarna toska.
+
+| Peran | Token | Terang | Gelap | Dipakai untuk |
+|---|---|---|---|---|
+| Latar | `--warna-latar` | `#f6f3ea` | `#1a1916` | Latar halaman |
+| Permukaan | `--warna-permukaan` | `#fffdf8` | `#24231f` | Bilah bawah, bidang yang perlu sedikit terangkat |
+| Teks | `--warna-teks` | `#222222` | `#ece8de` | Teks Arab, judul, isi |
+| Teks redup | `--warna-teks-redup` | `#5c5a55` | `#b3ada0` | Terjemahan, keterangan sumber, menu yang tidak aktif, batas kontrol |
+| Aksen | `--warna-aksen` | `#1f9aa6` | `#1f9aa6` | Bidang dan garis saja (bukan teks di mode terang) |
+| Aksen untuk teks | `--warna-aksen-teks` | `#17727b` | `#5cc3cc` | Tautan, transliterasi, menu aktif, cincin fokus, isi tombol utama |
+| Aksen lembut | `--warna-aksen-lembut` | `#dcefef` | `#1d3a3d` | Latar menu yang sedang dibuka |
+| Teks di atas aksen | `--warna-teks-di-aksen` | `#fffdf8` | `#1a1916` | Tulisan di tombol berlatar `--warna-aksen-teks` |
+| Zaitun | `--warna-zaitun` | `#8a8f3c` | `#8a8f3c` | Bukan warna teks di mode terang |
+| Emas | `--warna-emas` | `#e0a82e` | `#e0a82e` | Hanya bidang dengan teks `#222222` di atasnya, atau hiasan yang tidak membawa informasi |
+| Garis | `--warna-garis` | `#d9d4c7` | `#3a3832` | Pemisah saja |
+
+Warna inti dari pemilik: toska `#1f9aa6`, zaitun `#8a8f3c`, emas `#e0a82e`, teks gelap `#222`. Mode gelap mengikuti setelan perangkat (`prefers-color-scheme`), tanpa tombol ganti tema.
+
+**Kenapa ada `--warna-aksen-teks`:** toska `#1f9aa6` hanya 3,04:1 di atas latar terang, di bawah batas 4,5:1 untuk teks biasa. Di kartu Instagram toska dipakai untuk huruf tebal yang besar, jadi lolos; di aplikasi ukuran teks lebih kecil. Maka teks berwarna toska memakai toska yang lebih tua (`#17727b`, 5,08:1), dan `#1f9aa6` tetap dipakai untuk bidang dan garis.
+
+### Kontras (dihitung dengan `.claude/skills/antislop-human/contrast-check.py`)
+
+| Pasangan | Terang | Gelap |
+|---|---|---|
+| Teks di atas latar | 14,34 | 14,37 |
+| Teks di atas permukaan | 15,65 | 12,85 |
+| Teks redup di atas latar | 6,21 | 7,87 |
+| Teks redup di atas permukaan | 6,78 | 7,04 |
+| Aksen-teks di atas latar | 5,08 | 8,48 |
+| Aksen-teks di atas permukaan | 5,54 | 7,59 |
+| Aksen-teks di atas aksen lembut (menu aktif) | 4,73 | 5,87 |
+| Teks-di-aksen di atas aksen-teks (tombol utama) | 5,54 | 8,48 |
+| `#222222` di atas emas | 7,43 | 7,43 |
+| Aksen `#1f9aa6` di atas latar (bukan teks, batas 3:1) | 3,04 | 5,22 |
+| Zaitun di atas latar (bukan teks, batas 3:1) | 3,12 | 5,09 |
+
+Emas di atas latar terang hanya 1,93:1, jadi emas tidak boleh menjadi satu-satunya penanda sebuah keadaan.
+
+## Huruf
+
+- **Latin: Karla** (keputusan pemilik), sama dengan kartu dan reel. Berkas `public/fonts/Karla-wght.ttf` (variable, berat 200 sampai 800), dari repositori GitHub Google Fonts `google/fonts`, `ofl/karla/Karla[wght].ttf`, komit `ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9`. Lisensi SIL OFL 1.1, salinannya `public/fonts/OFL-Karla.txt`.
+- **Arab: Scheherazade New** (pemilik menyerahkan pilihan ke pembangun dengan aturan di rencana Task 2 langkah 2). Berkas `public/fonts/ScheherazadeNew-Regular.ttf`, dari `google/fonts`, `ofl/scheherazadenew/`, komit yang sama. Lisensi SIL OFL 1.1, salinannya `public/fonts/OFL-ScheherazadeNew.txt`.
+- Semua huruf dihos sendiri. Tidak ada permintaan ke Google Fonts saat aplikasi dipakai.
+- Ukuran teks Arab memakai `--ukuran-arab` (awal `2rem`) supaya bisa diatur pengguna; tinggi baris `2.1` memberi ruang untuk harakat dan tanda waqaf.
+
+### Kenapa bukan LPMQ Isep Misbah
+
+Huruf yang paling cocok untuk teks Mushaf Standar Indonesia adalah LPMQ Isep Misbah. Rencana mengizinkannya hanya bila boleh dibagikan ulang di dalam aplikasi. Yang diperiksa pada 20 Desember 2026:
+
+- `lajnah.kemenag.go.id`: halaman depan hanya berisi "Layanan Terintegrasi LPMQ" dan chatbot; tidak ada halaman unduhan huruf atau syarat pemakaian. Alamat unduhan lama (`/unduhan/...`) dan PDF "Galeri inovasi LPMQ" menjawab 404.
+- `quran.kemenag.go.id`: tidak ada tautan unduh huruf atau pernyataan lisensi di halaman yang bisa dibaca.
+- Pencarian web: huruf ini diterbitkan LPMQ pada Maret 2018 dan tersedia untuk dipasang, tetapi tidak ditemukan pernyataan resmi yang mengizinkan huruf itu disertakan di aplikasi lain.
+
+Karena tidak ada pernyataan izin yang jelas, aplikasi memakai Scheherazade New (OFL, boleh disertakan). Bila pemilik kelak mendapat izin tertulis dari LPMQ, cukup ganti berkas dan nilai `--huruf-arab`.
+
+### Cakupan huruf Arab
+
+`node scripts/cek-huruf.mjs public/fonts/ScheherazadeNew-Regular.ttf` mengumpulkan setiap titik kode di teks Arab 114 surah (`public/quran-kemenag/*.json`) lalu mencocokkannya dengan tabel cmap huruf. Hasil: 73 titik kode, 0 yang tidak ada di Scheherazade New, termasuk tanda waqaf U+06D6 sampai U+06DC, U+06E2 sampai U+06EC, dan U+08D6.
+
+## Jarak dan bentuk
+
+- Skala jarak `--jarak-1` sampai `--jarak-6`: 0,25 / 0,5 / 1 / 1,5 / 2,5 / 4 rem. Jarak besar (`--jarak-5`, `--jarak-6`) memisahkan bagian; jarak kecil mengikat butir yang berkaitan.
+- Lebar baca paling lebar `--lebar-baca` 40rem, di tengah layar.
+- Sudut: `--sudut-kecil` 6px, `--sudut-sedang` 12px, `--sudut-pil` untuk bentuk kapsul.
+
+## Kerangka (dari §5.1)
+
+- Bilah bawah lima tujuan: Beranda, Qur'an, Salat, Tasbih, Doa. Kiblat dibuka dari Salat; Tentang & Sumber dari Beranda.
+- Tujuan yang sedang dibuka ditandai dengan tiga hal sekaligus: latar kapsul `--warna-aksen-lembut`, huruf tebal, dan warna `--warna-aksen-teks`. Jadi tidak bergantung pada warna saja.
+- Tautan "Lewati ke isi" muncul saat difokus dengan papan ketik dan memindahkan fokus ke isi halaman.
+- Setiap kontrol punya cincin fokus 3px `--warna-aksen-teks`.
+
+## Dial
+
+`Dial: ENERGY 1 / RHYTHM 1 / MOTION 1` (lihat pilihan pembangun di bawah).
+
+Design Read: aplikasi ibadah harian untuk pengikut @ayatayat_motivasi, dengan bahasa visual kartu Instagram akun itu (latar hangat, teks Arab besar di tengah ruang kosong), dial ENERGY 1 / RHYTHM 1 / MOTION 1.
+
+## Belum ditentukan pemilik
+
+- Logo dan ikon aplikasi. Sampai ada keputusan, nama aplikasi ditulis sebagai teks; ikon PWA menunggu pemilik.
+- Apakah tampilan memakai ilustrasi atau gambar dari reel.
+
+## Pilihan pembangun, belum dikonfirmasi pemilik
+
+1. **Dial ENERGY 1 / RHYTHM 1 / MOTION 1.** Nilai paling tenang, sesuai "tenang dan lapang". Gerak hanya untuk umpan balik (hover, fokus), dan dimatikan bila perangkat meminta gerak dikurangi.
+2. **Nilai latar terang `#f6f3ea`.** Pemilik menyebut "krem hangat"; kartu sendiri hampir putih dan reel memakai `#e6e4df`. Dipilih krem muda di antara keduanya.
+3. **Seluruh warna mode gelap** (latar `#1a1916`, permukaan `#24231f`, teks `#ece8de`, teks redup `#b3ada0`, aksen-teks `#5cc3cc`). Pemilik hanya memutuskan mode gelap ikut perangkat.
+4. **Toska tua `#17727b` untuk teks berwarna aksen** di mode terang, karena alasan kontras di atas.
+5. **Teks redup `#5c5a55`** untuk terjemahan dan sumber; kartu memakai abu-abu `#555`/`#9c9c9c`, yang terakhir tidak lolos kontras.
+6. **Motif identitas:** bentuk kapsul bertepi dari tanda @ayatayat_motivasi di reel dipakai untuk penanda menu aktif. Bentuk kapsul tidak dipakai untuk kartu atau kolom isian.
+7. **Hanya berat Regular untuk Scheherazade New** dan **tanpa Karla miring.** Transliterasi di kartu ditulis tegak dan tebal, jadi miring tidak dibutuhkan; menambah berkas berarti aplikasi lebih berat untuk diunduh.
+8. **Ukuran awal teks Arab 2rem** dan tinggi baris 2.1.
+9. **Emas sebagai bidang** (mis. tanda target tasbih tercapai) dengan teks `#222222` di atasnya, bukan sebagai warna teks.
+
+## Alasan singkat tiap keputusan (R-31)
+
+- Warna: dari kartu Instagram akun, supaya aplikasi terasa satu rumah dengan akunnya.
+- Huruf Latin Karla: sama dengan kartu dan reel.
+- Huruf Arab Scheherazade New: lisensi jelas (OFL), mencakup semua tanda di teks Kemenag.
+- Ruang kosong lebar dan satu kolom baca: suasana "lapang", teks Arab menjadi titik fokus.
+- Satu aksen (toska) dipakai di saat penting saja: menu aktif, tautan, fokus.

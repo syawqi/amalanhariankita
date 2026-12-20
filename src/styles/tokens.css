@@ -1,0 +1,72 @@
+/* Values and their reasons live in DESIGN.md, with the contrast ratio of every text pair. */
+
+@font-face {
+  font-family: 'Karla';
+  src: url('/fonts/Karla-wght.ttf') format('truetype');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Scheherazade New';
+  src: url('/fonts/ScheherazadeNew-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --warna-latar: #f6f3ea;
+  --warna-permukaan: #fffdf8;
+  --warna-teks: #222222;
+  --warna-teks-redup: #5c5a55;
+  /* #1f9aa6 is 3.04:1 on the light background: fills and lines only. Accent-coloured text uses --warna-aksen-teks. */
+  --warna-aksen: #1f9aa6;
+  --warna-aksen-teks: #17727b;
+  --warna-aksen-lembut: #dcefef;
+  /* Text on a --warna-aksen-teks fill. */
+  --warna-teks-di-aksen: #fffdf8;
+  /* Olive and gold fall below 4.5:1 on the light background, so they are never text colours. */
+  --warna-zaitun: #8a8f3c;
+  --warna-emas: #e0a82e;
+  /* Dividers only (below 3:1); control borders use --warna-teks-redup. */
+  --warna-garis: #d9d4c7;
+
+  --huruf-latin: 'Karla', 'Helvetica Neue', Arial, sans-serif;
+  --huruf-arab: 'Scheherazade New', 'Geeza Pro', serif;
+  --ukuran-arab: 2rem;
+  --tinggi-baris-arab: 2.1;
+
+  --jarak-1: 0.25rem;
+  --jarak-2: 0.5rem;
+  --jarak-3: 1rem;
+  --jarak-4: 1.5rem;
+  --jarak-5: 2.5rem;
+  --jarak-6: 4rem;
+
+  --sudut-kecil: 6px;
+  --sudut-sedang: 12px;
+  --sudut-pil: 999px;
+
+  --lebar-baca: 40rem;
+  --tinggi-bilah-bawah: 3.75rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --warna-latar: #1a1916;
+    --warna-permukaan: #24231f;
+    --warna-teks: #ece8de;
+    --warna-teks-redup: #b3ada0;
+    --warna-aksen: #1f9aa6;
+    --warna-aksen-teks: #5cc3cc;
+    --warna-aksen-lembut: #1d3a3d;
+    --warna-teks-di-aksen: #1a1916;
+    --warna-zaitun: #8a8f3c;
+    --warna-emas: #e0a82e;
+    --warna-garis: #3a3832;
+  }
+}
