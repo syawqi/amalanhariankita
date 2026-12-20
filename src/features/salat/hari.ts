@@ -1,6 +1,17 @@
 import { hitungJadwal, waktuBerikutnya, type Jadwal } from './hitung'
 import type { Lokasi } from './lokasi'
 
+/** Display names in the order the day runs. */
+export const NAMA_WAKTU: Record<keyof Jadwal, string> = {
+  imsak: 'Imsak',
+  subuh: 'Subuh',
+  terbit: 'Terbit',
+  zuhur: 'Zuhur',
+  asar: 'Asar',
+  magrib: 'Magrib',
+  isya: 'Isya',
+}
+
 const SINGKATAN: Record<string, string> = {
   'Asia/Jakarta': 'WIB',
   'Asia/Pontianak': 'WIB',

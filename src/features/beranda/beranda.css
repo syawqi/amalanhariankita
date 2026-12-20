@@ -1,0 +1,178 @@
+/* The day's item: the Arabic is the focal point, centred like the account's cards; everything after it is quieter. */
+
+.beranda h1 {
+  margin-bottom: var(--jarak-1);
+}
+
+.beranda-keterangan {
+  margin: 0;
+  color: var(--warna-teks-redup);
+}
+
+.konten {
+  margin-top: var(--jarak-5);
+}
+
+.konten-jenis {
+  margin: 0;
+  color: var(--warna-teks-redup);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.konten .konten-arab {
+  margin: var(--jarak-4) 0;
+  text-align: center;
+}
+
+.konten .konten-arab-pendek {
+  font-size: calc(var(--ukuran-arab) * 1.25);
+}
+
+.konten-latin {
+  margin: 0 0 var(--jarak-3);
+  color: var(--warna-aksen-teks);
+  font-weight: 600;
+}
+
+.konten-terjemah {
+  margin: 0;
+}
+
+.sumber.konten-sumber {
+  margin-top: var(--jarak-4);
+}
+
+.konten-sumber a {
+  min-height: 44px;
+  vertical-align: middle;
+}
+
+.bagikan {
+  margin-top: var(--jarak-3);
+}
+
+.bagikan-status {
+  margin: var(--jarak-2) 0 0;
+}
+
+.bagikan-status:empty {
+  margin: 0;
+}
+
+.bagikan-manual {
+  margin-top: var(--jarak-3);
+}
+
+.bagikan-manual label {
+  display: block;
+  margin-bottom: var(--jarak-2);
+  font-weight: 600;
+}
+
+.bagikan-manual textarea {
+  width: 100%;
+  padding: var(--jarak-2) var(--jarak-3);
+  border: 1px solid var(--warna-teks-redup);
+  border-radius: var(--sudut-kecil);
+  background: var(--warna-permukaan);
+  color: var(--warna-teks);
+  font: inherit;
+  resize: vertical;
+}
+
+/* Secondary rows: plain lines between them, the same row treatment as the surah list. */
+
+.pintasan {
+  margin-top: var(--jarak-6);
+  border-top: 1px solid var(--warna-garis);
+}
+
+.pintasan a {
+  display: flex;
+  min-height: 44px;
+  padding: var(--jarak-3) var(--jarak-1);
+  border-bottom: 1px solid var(--warna-garis);
+  color: var(--warna-teks);
+  text-decoration: none;
+}
+
+.pintasan a:hover {
+  background: var(--warna-permukaan);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.pintasan a:active {
+  background: var(--warna-aksen-lembut);
+}
+
+.beranda-instagram {
+  margin: var(--jarak-4) 0 0;
+}
+
+.beranda-instagram a,
+.beranda-kosong a,
+.kembali-arsip {
+  min-height: 44px;
+}
+
+.beranda-kosong {
+  margin-top: var(--jarak-5);
+}
+
+.beranda-kosong p {
+  margin: 0 0 var(--jarak-2);
+  color: var(--warna-teks-redup);
+}
+
+/* Archive */
+
+.arsip h2 {
+  margin: var(--jarak-5) 0 var(--jarak-2);
+  font-size: 1.125rem;
+}
+
+.arsip-daftar {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--warna-garis);
+}
+
+.arsip-daftar li {
+  border-bottom: 1px solid var(--warna-garis);
+}
+
+.arsip-daftar a {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jarak-1);
+  min-height: 44px;
+  padding: var(--jarak-3) var(--jarak-1);
+  color: var(--warna-teks);
+  text-decoration: none;
+}
+
+.arsip-daftar a:hover {
+  background: var(--warna-permukaan);
+}
+
+.arsip-daftar a:hover .arsip-cuplikan {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.arsip-daftar a:active {
+  background: var(--warna-aksen-lembut);
+}
+
+.arsip-ket {
+  color: var(--warna-teks-redup);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.arsip .kembali-arsip {
+  margin-top: var(--jarak-5);
+}

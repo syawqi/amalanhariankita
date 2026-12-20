@@ -1,5 +1,5 @@
 import type { RouteObject } from 'react-router-dom'
-import { Arsip } from './features/beranda/Arsip'
+import { Arsip, ArsipKonten } from './features/beranda/Arsip'
 import { Beranda } from './features/beranda/Beranda'
 import { Doa } from './features/doa/Doa'
 import { Kiblat } from './features/kiblat/Kiblat'
@@ -18,5 +18,6 @@ export const pageRoutes: RouteObject[] = [
   { path: 'tasbih', element: <Tasbih /> },
   { path: 'doa', element: <Doa /> },
   { path: 'arsip', element: <Arsip /> },
+  { path: 'arsip/:tanggal', element: <ArsipKonten /> },
   { path: 'tentang', element: <Tentang /> },
 ]

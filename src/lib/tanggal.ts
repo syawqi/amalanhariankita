@@ -21,3 +21,18 @@ export function useHariIni(): string {
   }, [])
   return hari
 }
+
+// Same reason as above: visibilitychange catches midnight after the app sat in the background.
+export function useSekarang(): Date {
+  const [kini, setKini] = useState(() => new Date())
+  useEffect(() => {
+    const perbarui = () => setKini(new Date())
+    const timer = setInterval(perbarui, 1000)
+    document.addEventListener('visibilitychange', perbarui)
+    return () => {
+      clearInterval(timer)
+      document.removeEventListener('visibilitychange', perbarui)
+    }
+  }, [])
+  return kini
+}

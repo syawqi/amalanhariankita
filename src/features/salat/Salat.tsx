@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { jadwalHari, namaHari, singkatanZona } from './hari'
+import { useSekarang } from '../../lib/tanggal'
+import { jadwalHari, NAMA_WAKTU, namaHari, singkatanZona } from './hari'
 import { formatJam, type Jadwal } from './hitung'
 import { useLokasi, type Lokasi } from './lokasi'
 import { useFokusJudul } from './fokus'
@@ -8,31 +9,7 @@ import { PilihLokasi } from './PilihLokasi'
 import { Ikon } from '../../ui/Ikon'
 import './salat.css'
 
-const BARIS: { kunci: keyof Jadwal; nama: string }[] = [
-  { kunci: 'imsak', nama: 'Imsak' },
-  { kunci: 'subuh', nama: 'Subuh' },
-  { kunci: 'terbit', nama: 'Terbit' },
-  { kunci: 'zuhur', nama: 'Zuhur' },
-  { kunci: 'asar', nama: 'Asar' },
-  { kunci: 'magrib', nama: 'Magrib' },
-  { kunci: 'isya', nama: 'Isya' },
-]
-const NAMA_SALAT: Record<string, string> = Object.fromEntries(BARIS.map((b) => [b.kunci, b.nama]))
-
-// A hidden tab throttles timers, so visibilitychange is what catches midnight after the app sat in the background.
-function useSekarang(): Date {
-  const [kini, setKini] = useState(() => new Date())
-  useEffect(() => {
-    const perbarui = () => setKini(new Date())
-    const timer = setInterval(perbarui, 1000)
-    document.addEventListener('visibilitychange', perbarui)
-    return () => {
-      clearInterval(timer)
-      document.removeEventListener('visibilitychange', perbarui)
-    }
-  }, [])
-  return kini
-}
+const BARIS = (Object.keys(NAMA_WAKTU) as (keyof Jadwal)[]).map((kunci) => ({ kunci, nama: NAMA_WAKTU[kunci] }))
 
 const dua = (n: number) => String(n).padStart(2, '0')
 
@@ -45,7 +22,7 @@ function WaktuSalat({ lokasi, onUbah }: { lokasi: Lokasi; onUbah(): void }) {
   const kini = useSekarang()
   const { jadwal, berikut } = jadwalHari(lokasi, kini)
   const zona = singkatanZona(lokasi.zona)
-  const namaBerikut = NAMA_SALAT[berikut.nama] + (berikut.besok ? ' besok' : '')
+  const namaBerikut = NAMA_WAKTU[berikut.nama] + (berikut.besok ? ' besok' : '')
 
   return (
     <>
