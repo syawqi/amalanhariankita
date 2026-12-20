@@ -18,9 +18,9 @@ Dibuat oleh `scripts/build-konten.mjs` dari proyek konten akun @ayatayat_motivas
 ## Membuat ulang
 
 ```
-npm run data:konten
+KONTEN=<folder proyek konten> npm run data:konten
 ```
 
-Folder bawaan: `/Users/asw-g-08-barbatos/Library/CloudStorage/OneDrive-Personal/Pictures/Persona-Content/AyatMotivasi`. Folder lain: `npm run data:konten -- <folder>` atau `KONTEN=<folder> npm run data:konten`. Bila folder tidak ada, skrip berhenti dengan pesan yang menyebut jalurnya. Setelah itu jalankan `npm run test:scripts` dan rilis ulang aplikasi.
+Folder proyek konten wajib disebut: lewat `KONTEN=<folder>` seperti di atas, atau `npm run data:konten -- <folder>`. Tidak ada folder bawaan. Bila folder tidak ada, skrip berhenti dengan pesan yang menyebut jalurnya. Setelah itu jalankan `npm run test:scripts` dan rilis ulang aplikasi.
 
 Dibuat terakhir: 20 Desember 2026, 47 butir (40 kartu, 7 reel), 13 November sampai 31 Desember 2026.

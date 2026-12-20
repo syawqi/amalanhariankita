@@ -20,7 +20,7 @@
 - No result promises in copy, no leaderboards or streaks, no khilafiyah/political content.
 - All UI, user-facing copy, and code comments follow the antislop skills in `.claude/skills/` (see `CLAUDE.md`). Resolve the antislop usage mode with the owner before the first UI edit. `DESIGN.md` must exist before UI is built (Task 2). Each UI task ends with the antislop PASS/FAIL report in its commit body or task report.
 - `localStorage` keys are prefixed `aam:`. Location never leaves the device.
-- Content project (read-only input): `/Users/asw-g-08-barbatos/Library/CloudStorage/OneDrive-Personal/Pictures/Persona-Content/AyatMotivasi` — referred to below as `$KONTEN`. Never write there.
+- Content project (read-only input): `<folder proyek konten di komputer pemilik>` — referred to below as `$KONTEN`. Never write there.
 - Commits are local only. Do not add a remote or push.
 
 ## Review Focus
