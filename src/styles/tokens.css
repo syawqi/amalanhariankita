@@ -19,21 +19,29 @@
 :root {
   color-scheme: light dark;
 
-  --warna-latar: #f6f3ea;
-  --warna-permukaan: #fffdf8;
-  --warna-teks: #222222;
-  --warna-teks-redup: #5c5a55;
+  /*
+   * Theme switches. A colour token is written `var(--terang, <light>) var(--gelap, <dark>)`: the switch
+   * set to `initial` lets its value through, the empty one drops its value. Each palette is then written
+   * once, and the switches below decide which one shows.
+   */
+  --terang: initial;
+  --gelap: ;
+
+  --warna-latar: var(--terang, #f6f3ea) var(--gelap, #1a1916);
+  --warna-permukaan: var(--terang, #fffdf8) var(--gelap, #24231f);
+  --warna-teks: var(--terang, #222222) var(--gelap, #ece8de);
+  --warna-teks-redup: var(--terang, #5c5a55) var(--gelap, #b3ada0);
   /* #1f9aa6 is 3.04:1 on the light background: fills and lines only. Accent-coloured text uses --warna-aksen-teks. */
   --warna-aksen: #1f9aa6;
-  --warna-aksen-teks: #17727b;
-  --warna-aksen-lembut: #dcefef;
+  --warna-aksen-teks: var(--terang, #17727b) var(--gelap, #5cc3cc);
+  --warna-aksen-lembut: var(--terang, #dcefef) var(--gelap, #1d3a3d);
   /* Text on a --warna-aksen-teks fill. */
-  --warna-teks-di-aksen: #fffdf8;
+  --warna-teks-di-aksen: var(--terang, #fffdf8) var(--gelap, #1a1916);
   /* Olive and gold fall below 4.5:1 on the light background, so they are never text colours. */
   --warna-zaitun: #8a8f3c;
   --warna-emas: #e0a82e;
   /* Dividers only (below 3:1); control borders use --warna-teks-redup. */
-  --warna-garis: #d9d4c7;
+  --warna-garis: var(--terang, #d9d4c7) var(--gelap, #3a3832);
 
   --huruf-latin: 'Karla', 'Helvetica Neue', Arial, sans-serif;
   --huruf-arab: 'Scheherazade New', 'Geeza Pro', serif;
@@ -63,18 +71,20 @@
   --bayangan-panel: 0 6px 20px rgb(0 0 0 / 0.12);
 }
 
+/* Dark follows the device until the owner picks a theme in the header (data-tema, set by src/lib/tema.ts). */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --warna-latar: #1a1916;
-    --warna-permukaan: #24231f;
-    --warna-teks: #ece8de;
-    --warna-teks-redup: #b3ada0;
-    --warna-aksen: #1f9aa6;
-    --warna-aksen-teks: #5cc3cc;
-    --warna-aksen-lembut: #1d3a3d;
-    --warna-teks-di-aksen: #1a1916;
-    --warna-zaitun: #8a8f3c;
-    --warna-emas: #e0a82e;
-    --warna-garis: #3a3832;
+  :root:not([data-tema='terang']) {
+    --terang: ;
+    --gelap: initial;
   }
+}
+
+:root[data-tema='gelap'] {
+  color-scheme: dark;
+  --terang: ;
+  --gelap: initial;
+}
+
+:root[data-tema='terang'] {
+  color-scheme: light;
 }

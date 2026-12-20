@@ -32,7 +32,7 @@ Mengikuti kartu Instagram akun ini (jawaban pemilik): latar krem hangat, aksen t
 | Emas | `--warna-emas` | `#e0a82e` | `#e0a82e` | Hanya bidang dengan teks `#222222` di atasnya, atau hiasan yang tidak membawa informasi |
 | Garis | `--warna-garis` | `#d9d4c7` | `#3a3832` | Pemisah saja |
 
-Warna inti dari pemilik: toska `#1f9aa6`, zaitun `#8a8f3c`, emas `#e0a82e`, teks gelap `#222`. Mode gelap mengikuti setelan perangkat (`prefers-color-scheme`), tanpa tombol ganti tema.
+Warna inti dari pemilik: toska `#1f9aa6`, zaitun `#8a8f3c`, emas `#e0a82e`, teks gelap `#222`. Mode gelap mengikuti setelan perangkat (`prefers-color-scheme`) sampai pengguna memilih sendiri dengan tombol Tema di kanan atas (permintaan pemilik, 20 Desember 2026; lihat butir 18 di bawah).
 
 **Kenapa ada `--warna-aksen-teks`:** toska `#1f9aa6` hanya 3,04:1 di atas latar terang, di bawah batas 4,5:1 untuk teks biasa. Di kartu Instagram toska dipakai untuk huruf tebal yang besar, jadi lolos; di aplikasi ukuran teks lebih kecil. Maka teks berwarna toska memakai toska yang lebih tua (`#17727b`, 5,08:1), dan `#1f9aa6` tetap dipakai untuk bidang dan garis.
 
@@ -96,6 +96,7 @@ Pemilik meminta ikon pada 20 Desember 2026 ("perkaya dengan icon dong"). Gaya ga
 - **Isian yang dipakai:** manik tasbih dan bookmark yang sudah ditandai diisi penuh; Ka'bah diberi satu isian lembut (30%) supaya terbaca sebagai kain kiswah dengan sabuknya, bukan kardus.
 - **Berkas:** `src/ui/ikon-data.ts` (data garis, satu daftar bertipe) dan `src/ui/Ikon.tsx` (`<Ikon nama="…" ukuran={20} />`). Tidak memakai pustaka ikon.
 - **Tempat:** ikon hanya di kontrol, selalu sebelum labelnya, dan disembunyikan dari pembaca layar karena labelnya sudah dibaca. Ukuran 24 di bilah bawah, 20 di dalam tombol dan tautan teks (termasuk tautan Sumber). Tidak ada ikon di judul, di setiap baris daftar, atau sebagai hiasan.
+- **Tombol Tema:** di kanan atas, tepat sebelum tautan Sumber, dengan ukuran dan gaya yang sama. Ikonnya matahari saat tampilan terang dan bulan sabit saat gelap.
 - **Tautan Sumber:** di kanan atas setiap halaman, ikon rak buku dengan kata "Sumber" (keputusan pemilik). Pembaca layar membacanya "Kredit dan Sumber" (kata "Kredit dan" disembunyikan dari layar, bukan dari pembaca layar). Tinggi target 44px, dan ditandai seperti menu aktif saat halamannya dibuka.
 - **Kontrol yang hanya berupa ikon:** hanya dua tombol tutup, di ajakan memasang aplikasi dan di pemberitahuan versi baru, karena ruangnya sempit di 360px. Keduanya punya `aria-label` ("Tutup ajakan memasang", "Tutup pemberitahuan") dan target 44×44px.
 - **Logo aplikasi:** basmalah dalam huruf Kufi, dipilih pemilik pada 20 Desember 2026. Untuk menggantinya, ganti tiga PNG di `public/icons/` dan `public/favicon.svg`.
@@ -130,6 +131,7 @@ Design Read: aplikasi ibadah harian untuk pengikut @ayatayat_motivasi, dengan ba
 15. **Token ukuran yang ditambah 20 Desember 2026:** `--target-sentuh` 44px (tinggi paling kecil setiap kontrol yang diketuk), `--geser-garis-bawah` 4px (jarak garis bawah saat hover), dan `--bayangan-panel` (satu-satunya bayangan, di panel Tampilan Qur'an yang menutupi teks).
 16. **Daftar bacaan di Tasbih:** "Hitung bebas" (tanpa teks, target, atau sumber) di urutan pertama, lalu bacaan berkelompok zikir dari data: Istighfar, Tasbih, Tahmid, Takbir, dan Tahlil dari Wirid Bakda Shalat Fardhu, lalu Sayyidul Istighfar dari Wirdul Lathif pagi, masing-masing dengan teks Arab, Latin, terjemah, dan sumbernya. Target hanya bila halaman sumber menyebut jumlah ulangan (33 untuk Tasbih, Tahmid, Takbir; 3 untuk Tahlil); Istighfar dan Sayyidul Istighfar tanpa target. Hitungan bawaan yang hanya berupa nama (20 Desember 2026) diganti oleh bacaan ini. Keputusan pemilik (20 Desember 2026): Tasbih untuk zikir saja, jadi sholawat tidak ada di daftar; sholawat dengan tombol "Hitung dengan tasbih" di menu Doa tetap membuka penghitung dengan teks dan sumbernya.
 17. **Judul kategori di tab Doa** (Keseharian, Rezeki, Kesehatan, Pernikahan & rumah tangga): sekitar 40 doa dibagi menurut halaman kategori asalnya, masing-masing di bawah `h2` dengan ukuran dan jarak yang sama seperti judul bulan di Arsip. Tab tanpa kategori (Zikir, Sholawat, Ayat pilihan) tetap satu daftar tanpa judul.
+18. **Tombol Tema di kepala halaman** (pemilik meminta tombol ganti terang dan gelap di samping Sumber, 20 Desember 2026): kata "Tema" dengan ikon tema yang sedang tampil (matahari atau bulan sabit). Sekali tekan berganti ke tema lain, dan pilihan itu disimpan di perangkat serta mengalahkan setelan perangkat. Tidak ada pilihan ketiga "otomatis" di kepala halaman: sebelum tombol pertama kali ditekan, aplikasi mengikuti perangkat. Pembaca layar membacanya "Tema: terang. Ganti ke gelap." (atau sebaliknya). Pilihan dipasang sebagai `data-tema` di `<html>` oleh skrip kecil di `index.html` sebelum halaman tergambar, supaya tidak berkedip; nilai warna tidak berubah.
 
 ## Alasan singkat tiap keputusan (R-31)
 

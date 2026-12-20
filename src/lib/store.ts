@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react'
 
-const AWALAN = 'aam:'
+// Exported for the theme script in index.html, which reads its key before the app loads.
+export const AWALAN = 'aam:'
 
 // getItem/setItem can throw (blocked storage, quota, private mode), and a
 // stored string can be corrupt, so every access falls back instead of failing.

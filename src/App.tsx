@@ -5,6 +5,7 @@ import { VersiBaru } from './features/pwa/VersiBaru'
 import { pageRoutes } from './routes'
 import { GalatHalaman } from './ui/GalatHalaman'
 import { Ikon, type NamaIkon } from './ui/Ikon'
+import { TombolTema } from './ui/TombolTema'
 
 const navItems: { to: string; label: string; ikon: NamaIkon; end: boolean }[] = [
   { to: '/', label: 'Beranda', ikon: 'beranda', end: true },
@@ -51,7 +52,8 @@ function Layout() {
       </a>
       <VersiBaru />
       <header className="kepala-aplikasi">
-        <NavLink to="/tentang" className="tautan-sumber">
+        <TombolTema />
+        <NavLink to="/tentang" className="kontrol-kepala tautan-sumber">
           <Ikon nama="sumber" ukuran={20} />
           <span>
             <span className="hanya-pembaca-layar">Kredit dan</span> Sumber

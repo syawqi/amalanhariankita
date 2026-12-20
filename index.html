@@ -5,8 +5,15 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Ayat, hadis, dan doa harian dari @ayatayat_motivasi, Al-Qur'an Kemenag, jadwal salat, arah kiblat, dan tasbih. Bisa dipakai tanpa internet." />
-    <meta name="theme-color" content="#f6f3ea" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1a1916" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f3ea" media="(prefers-color-scheme: light)" data-untuk="terang" />
+    <meta name="theme-color" content="#1a1916" media="(prefers-color-scheme: dark)" data-untuk="gelap" />
+    <!-- Applies the theme chosen in the app (src/lib/tema.ts) before first paint; with no choice, the device decides. -->
+    <script>
+      try {
+        const tema = JSON.parse(localStorage.getItem('aam:tema'))
+        if (tema === 'terang' || tema === 'gelap') document.documentElement.dataset.tema = tema
+      } catch (e) {}
+    </script>
     <link rel="apple-touch-icon" href="/icons/icon-192.png" />
     <title>Ayat Ayat Motivasi</title>
   </head>

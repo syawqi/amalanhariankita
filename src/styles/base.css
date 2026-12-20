@@ -350,34 +350,43 @@ a.tombol-kecil {
 .kepala-aplikasi {
   display: flex;
   justify-content: flex-end;
+  gap: var(--jarak-1);
   max-width: var(--lebar-baca);
   margin: 0 auto;
   padding: var(--jarak-2) var(--jarak-3) 0;
 }
 
-/* The negative margin cancels the inline padding so the label lines up with the text column. */
-.tautan-sumber {
+/* The theme button and the credits link: same quiet label, same size. */
+.kontrol-kepala {
   display: inline-flex;
   align-items: center;
   gap: var(--jarak-1);
   min-height: var(--target-sentuh);
   padding: 0 var(--jarak-2);
-  margin-right: calc(-1 * var(--jarak-2));
+  border: 0;
   border-radius: var(--sudut-pil);
+  background: none;
   color: var(--warna-teks-redup);
+  font: inherit;
   font-size: 0.9375rem;
   text-decoration: none;
+  white-space: nowrap;
 }
 
-.tautan-sumber:hover {
+.kontrol-kepala:hover {
   color: var(--warna-teks);
   background: var(--warna-permukaan);
   text-decoration: underline;
   text-underline-offset: var(--geser-garis-bawah);
 }
 
-.tautan-sumber:active {
+.kontrol-kepala:active {
   background: var(--warna-aksen-lembut);
+}
+
+/* The negative margin cancels the inline padding so the last label lines up with the text column. */
+.tautan-sumber {
+  margin-right: calc(-1 * var(--jarak-2));
 }
 
 .tautan-sumber[aria-current='page'] {

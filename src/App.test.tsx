@@ -34,6 +34,14 @@ describe('credits and sources link', () => {
   })
 })
 
+it('puts the theme switch in the header, right before the credits link', () => {
+  render(<App />)
+  const kepala = screen.getByRole('banner')
+  const kontrol = [...kepala.querySelectorAll('a, button')]
+  expect(kontrol.map((k) => k.textContent?.trim())).toEqual(['Tema', 'Kredit dan Sumber'])
+  expect(within(kepala).getByRole('button', { name: /^Tema: (terang|gelap)\. Ganti ke (gelap|terang)\.$/ })).toBe(kontrol[0])
+})
+
 describe('scroll position on route change', () => {
   let posisi = 0
   const asli = Object.getOwnPropertyDescriptor(Element.prototype, 'scrollTop')
