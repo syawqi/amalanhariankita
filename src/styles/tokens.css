@@ -52,7 +52,7 @@
   --sudut-pil: 999px;
 
   --lebar-baca: 40rem;
-  --tinggi-bilah-bawah: 3.75rem;
+  --tinggi-bilah-bawah: 4rem;
 }
 
 @media (prefers-color-scheme: dark) {

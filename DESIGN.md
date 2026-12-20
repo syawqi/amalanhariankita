@@ -95,8 +95,8 @@ Pemilik meminta ikon pada 20 Desember 2026 ("perkaya dengan icon dong"). Gaya ga
 - **Gaya:** garis seperti seni garis di reel akun ini (`reel/seni.js`): ujung dan sambungan bulat, bentuk geometris sederhana. Satu kisi 24×24, satu tebal garis 1,75, warna `currentColor`, tanpa isian kecuali isian itu membawa arti. Tanpa cahaya, gradien, atau kotak berwarna di belakang ikon.
 - **Isian yang dipakai:** manik tasbih dan bookmark yang sudah ditandai diisi penuh; Ka'bah diberi satu isian lembut (30%) supaya terbaca sebagai kain kiswah dengan sabuknya, bukan kardus.
 - **Berkas:** `src/ui/ikon-data.ts` (data garis, satu daftar bertipe) dan `src/ui/Ikon.tsx` (`<Ikon nama="…" ukuran={20} />`). Tidak memakai pustaka ikon.
-- **Tempat:** ikon hanya di kontrol, selalu sebelum labelnya, dan disembunyikan dari pembaca layar karena labelnya sudah dibaca. Ukuran 24 di bilah bawah dan tautan Kredit dan sumber, 20 di dalam tombol dan tautan teks. Tidak ada ikon di judul, di setiap baris daftar, atau sebagai hiasan.
-- **Satu-satunya kontrol tanpa teks:** tautan "Kredit dan sumber" di kanan atas setiap halaman (permintaan pemilik: satu ikon untuk kredit dan sumber). Nama aksesibelnya "Kredit dan sumber", targetnya 44px, dan ditandai seperti menu aktif saat halamannya dibuka.
+- **Tempat:** ikon hanya di kontrol, selalu sebelum labelnya, dan disembunyikan dari pembaca layar karena labelnya sudah dibaca. Ukuran 24 di bilah bawah, 20 di dalam tombol dan tautan teks (termasuk tautan Sumber). Tidak ada ikon di judul, di setiap baris daftar, atau sebagai hiasan.
+- **Tautan Sumber:** di kanan atas setiap halaman, ikon rak buku dengan kata "Sumber" (keputusan pemilik). Pembaca layar membacanya "Kredit dan Sumber" (kata "Kredit dan" disembunyikan dari layar, bukan dari pembaca layar). Tinggi target 44px, dan ditandai seperti menu aktif saat halamannya dibuka. Tidak ada kontrol yang hanya berupa ikon.
 - **Logo pihak lain tidak digambar.** Tautan Instagram dan Facebook ditulis sebagai teks dengan ikon `tautan-luar`.
 
 ## Dial
@@ -121,8 +121,8 @@ Design Read: aplikasi ibadah harian untuk pengikut @ayatayat_motivasi, dengan ba
 7. **Hanya berat Regular untuk Scheherazade New** dan **tanpa Karla miring.** Transliterasi di kartu ditulis tegak dan tebal, jadi miring tidak dibutuhkan; menambah berkas berarti aplikasi lebih berat untuk diunduh.
 8. **Ukuran awal teks Arab 2rem** dan tinggi baris 2.1.
 9. **Emas sebagai bidang** (mis. tanda target tasbih tercapai) dengan teks `#222222` di atasnya, bukan sebagai warna teks.
-10. **Gaya dan gambar ikon** (bagian "Ikon"): tebal garis 1,75; matahari terbit di atas garis tanah untuk Beranda (motif reel); mushaf terbuka di atas rehal untuk Qur'an; kubah masjid berbulan sabit untuk Salat (lebih terbaca di 24px daripada sajadah); rak buku untuk Kredit dan sumber.
-11. **Label bilah bawah 0,875rem** dengan ikon di atasnya (sebelumnya 0,9375rem tanpa ikon), supaya tinggi bilah tetap `--tinggi-bilah-bawah`.
+10. **Gaya dan gambar ikon** (bagian "Ikon"): tebal garis 1,75; matahari terbit di atas garis tanah untuk Beranda (motif reel); mushaf terbuka di atas rehal untuk Qur'an; kubah masjid berbulan sabit untuk Salat (lebih terbaca di 24px daripada sajadah); rak buku (dua buku tegak dan satu bersandar) untuk Sumber; dua telapak tangan terbuka dengan jari besar untuk Doa.
+11. **Label bilah bawah 0,875rem** dengan ikon di atasnya (sebelumnya 0,9375rem tanpa ikon). `--tinggi-bilah-bawah` naik dari 3,75rem ke 4rem supaya ikon, jarak `--jarak-1`, dan label muat.
 12. **Baris kepala tipis di atas isi** yang hanya memuat tautan Kredit dan sumber; jarak atas isi menjadi `--jarak-3` karena baris itu sudah memberi ruang.
 
 ## Alasan singkat tiap keputusan (R-31)

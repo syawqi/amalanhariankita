@@ -35,8 +35,11 @@ function Layout() {
         Lewati ke isi
       </a>
       <header className="kepala-aplikasi">
-        <NavLink to="/tentang" className="tautan-sumber" aria-label="Kredit dan sumber">
-          <Ikon nama="sumber" />
+        <NavLink to="/tentang" className="tautan-sumber">
+          <Ikon nama="sumber" ukuran={20} />
+          <span>
+            <span className="hanya-pembaca-layar">Kredit dan</span> Sumber
+          </span>
         </NavLink>
       </header>
       <main id="isi" className="isi" tabIndex={-1}>
