@@ -9,7 +9,7 @@ Teks dan terjemahan: Qur'an Kemenag (LPMQ).
 
 ## Status lisensi
 
-Repositori sumber tidak mencantumkan lisensi. Isinya menyalin data dari quran.kemenag.go.id. Izin tertulis dari LPMQ belum ada; permohonannya sedang disiapkan.
+Repositori sumber tidak mencantumkan lisensi. Isinya menyalin data dari quran.kemenag.go.id. Izin tertulis dari LPMQ belum ada.
 
 ## Cara mengganti sumber
 

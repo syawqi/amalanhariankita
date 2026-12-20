@@ -98,6 +98,7 @@ Pemilik meminta ikon pada 20 Desember 2026 ("perkaya dengan icon dong"). Gaya ga
 - **Tempat:** ikon hanya di kontrol, selalu sebelum labelnya, dan disembunyikan dari pembaca layar karena labelnya sudah dibaca. Ukuran 24 di bilah bawah, 20 di dalam tombol dan tautan teks (termasuk tautan Sumber). Tidak ada ikon di judul, di setiap baris daftar, atau sebagai hiasan.
 - **Tautan Sumber:** di kanan atas setiap halaman, ikon rak buku dengan kata "Sumber" (keputusan pemilik). Pembaca layar membacanya "Kredit dan Sumber" (kata "Kredit dan" disembunyikan dari layar, bukan dari pembaca layar). Tinggi target 44px, dan ditandai seperti menu aktif saat halamannya dibuka.
 - **Kontrol yang hanya berupa ikon:** hanya dua tombol tutup, di ajakan memasang aplikasi dan di pemberitahuan versi baru, karena ruangnya sempit di 360px. Keduanya punya `aria-label` ("Tutup ajakan memasang", "Tutup pemberitahuan") dan target 44×44px.
+- **Logo aplikasi:** basmalah dalam huruf Kufi, dipilih pemilik pada 20 Desember 2026. Untuk menggantinya, ganti tiga PNG di `public/icons/` dan `public/favicon.svg`.
 - **Logo pihak lain tidak digambar.** Tautan Instagram ditulis sebagai teks dengan ikon `tautan-luar` di depannya, seperti setiap tautan ke situs lain. Akun ini tidak punya halaman Facebook, jadi tidak ada tautan Facebook.
 
 ## Dial
@@ -108,7 +109,6 @@ Design Read: aplikasi ibadah harian untuk pengikut @ayatayat_motivasi, dengan ba
 
 ## Belum ditentukan pemilik
 
-- Logo dan ikon aplikasi. Sampai ada keputusan, nama aplikasi ditulis sebagai teks; ikon PWA menunggu pemilik.
 - Apakah tampilan memakai ilustrasi atau gambar dari reel.
 
 ## Pilihan pembangun, belum dikonfirmasi pemilik

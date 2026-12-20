@@ -25,7 +25,7 @@ export function Tentang() {
         Data diambil dari salinan di repositori pihak ketiga,{' '}
         <TautanLuar href="https://github.com/dyazincahya/quran-json-kemenag">dyazincahya/quran-json-kemenag</TautanLuar>
         , yang menyalinnya dari <TautanLuar href="https://quran.kemenag.go.id/">quran.kemenag.go.id</TautanLuar>. Repositori itu
-        tidak mencantumkan lisensi. Izin tertulis dari LPMQ belum ada; permohonannya sedang disiapkan.
+        tidak mencantumkan lisensi. Izin tertulis dari LPMQ belum ada.
       </p>
       <p>
         Teks tidak diubah: disalin oleh skrip tanpa pengetikan atau penyuntingan. Saat ditampilkan, aplikasi hanya membuang

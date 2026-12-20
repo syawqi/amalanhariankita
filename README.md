@@ -35,8 +35,9 @@ Sebelum commit: `npm test`, `npm run test:scripts`, `npm run lint`, dan `npm run
 - `src/styles`: `tokens.css` (warna, huruf, jarak) dan `base.css` (gaya bersama).
 - `src/ui`: komponen yang dipakai lintas fitur (ikon, tautan ke situs lain, pemilih lokasi, halaman tidak ditemukan dan halaman galat).
 - `src/data`: data JSON yang dibuat skrip, dengan `SUMBER-*.md` yang menjelaskan asalnya. Jangan disunting tangan.
+- `public/icons`, `public/favicon.svg`: logo aplikasi, basmalah dalam huruf Kufi, dipilih pemilik pada 20 Desember 2026. Untuk menggantinya, ganti tiga PNG di `public/icons/` dan `public/favicon.svg`.
 - `public/quran-kemenag`: 114 berkas surah (dimuat saat dibuka, tidak di-precache), `SUMBER.md`.
-- `scripts`: skrip pembuat data dan ujinya; `buat-ikon.py` (ikon sementara), `cek-huruf.mjs` (cek huruf Arab di font).
+- `scripts`: skrip pembuat data dan ujinya; `cek-huruf.mjs` (cek huruf Arab di font).
 - `docs`: rancangan, rencana, dan hasil uji luring (`docs/uji-luring.md`).
 
 ## Menambah konten harian
@@ -108,5 +109,4 @@ Header cache di `firebase.json`: `index.html`, `sw.js`, `workbox-*.js`, dan `man
 
 - Izin tertulis LPMQ untuk teks dan terjemahan Qur'an Kemenag.
 - Penggunaan teks NU Online (39 doa, 10 sholawat, dan 6 zikir; lihat `src/data/SUMBER-doa.md`).
-- Ikon dan logo aplikasi. Ikon sekarang hanya pengganti sementara ("AAM").
 - Uji di ponsel sungguhan: pasang di iPhone dan Android, kompas, izin lokasi. Daftarnya di `docs/uji-luring.md`.
