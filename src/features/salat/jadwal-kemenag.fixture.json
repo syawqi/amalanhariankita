@@ -1,10 +1,64 @@
 {
   "sumber": "Kemenag Bimas Islam, Jadwal Sholat (data SIHAT)",
   "halaman": "https://bimasislam.kemenag.go.id/jadwal-sholat",
-  "dataUrl": "https://bimasislam.kemenag.go.id/api/sihat/jadwal?prov=<id provinsi>&kabko=<id kota>&thn=2026&bln=12",
+  "dataUrl": "https://bimasislam.kemenag.go.id/api/sihat/jadwal?prov=<id provinsi>&kabko=<id kota>&thn=2026&bln=<bulan>",
   "diambilPada": "2026-12-20",
   "catatan": "Halaman memuat jadwal dari endpoint /api/sihat milik situs yang sama. Koordinat dari kolom lintang/bujur di respons itu (titik acuan resmi kota). Daftar resmi tidak memuat 'Jakarta Pusat'; entri DKI Jakarta bernama 'KOTA JAKARTA'.",
   "kota": [
+    {
+      "nama": "KOTA JAKARTA",
+      "provinsi": "DKI JAKARTA",
+      "tanggal": "2026-03-21",
+      "zona": "Asia/Jakarta",
+      "lintang": -6.170089,
+      "bujur": 106.83105,
+      "koordinatAsli": "6° 10' 12.32\" S, 106° 49' 51.78\" E",
+      "waktu": {
+        "imsak": "04:32",
+        "subuh": "04:42",
+        "terbit": "05:54",
+        "zuhur": "12:04",
+        "asar": "15:14",
+        "magrib": "18:07",
+        "isya": "19:15"
+      }
+    },
+    {
+      "nama": "KOTA JAKARTA",
+      "provinsi": "DKI JAKARTA",
+      "tanggal": "2026-06-21",
+      "zona": "Asia/Jakarta",
+      "lintang": -6.170089,
+      "bujur": 106.83105,
+      "koordinatAsli": "6° 10' 12.32\" S, 106° 49' 51.78\" E",
+      "waktu": {
+        "imsak": "04:30",
+        "subuh": "04:40",
+        "terbit": "05:58",
+        "zuhur": "11:58",
+        "asar": "15:19",
+        "magrib": "17:51",
+        "isya": "19:05"
+      }
+    },
+    {
+      "nama": "KOTA JAKARTA",
+      "provinsi": "DKI JAKARTA",
+      "tanggal": "2026-09-22",
+      "zona": "Asia/Jakarta",
+      "lintang": -6.170089,
+      "bujur": 106.83105,
+      "koordinatAsli": "6° 10' 12.32\" S, 106° 49' 51.78\" E",
+      "waktu": {
+        "imsak": "04:18",
+        "subuh": "04:28",
+        "terbit": "05:39",
+        "zuhur": "11:49",
+        "asar": "14:59",
+        "magrib": "17:52",
+        "isya": "19:00"
+      }
+    },
     {
       "nama": "KOTA JAKARTA",
       "provinsi": "DKI JAKARTA",
@@ -21,6 +75,60 @@
         "asar": "15:20",
         "magrib": "18:08",
         "isya": "19:23"
+      }
+    },
+    {
+      "nama": "KOTA MAKASSAR",
+      "provinsi": "SULAWESI SELATAN",
+      "tanggal": "2026-03-21",
+      "zona": "Asia/Makassar",
+      "lintang": -5.130419,
+      "bujur": 119.419731,
+      "koordinatAsli": "5° 7' 49.51\" S, 119° 25' 11.03\" E",
+      "waktu": {
+        "imsak": "04:42",
+        "subuh": "04:52",
+        "terbit": "06:03",
+        "zuhur": "12:13",
+        "asar": "15:22",
+        "magrib": "18:16",
+        "isya": "19:25"
+      }
+    },
+    {
+      "nama": "KOTA MAKASSAR",
+      "provinsi": "SULAWESI SELATAN",
+      "tanggal": "2026-06-21",
+      "zona": "Asia/Makassar",
+      "lintang": -5.130419,
+      "bujur": 119.419731,
+      "koordinatAsli": "5° 7' 49.51\" S, 119° 25' 11.03\" E",
+      "waktu": {
+        "imsak": "04:38",
+        "subuh": "04:48",
+        "terbit": "06:06",
+        "zuhur": "12:08",
+        "asar": "15:29",
+        "magrib": "18:02",
+        "isya": "19:16"
+      }
+    },
+    {
+      "nama": "KOTA MAKASSAR",
+      "provinsi": "SULAWESI SELATAN",
+      "tanggal": "2026-09-22",
+      "zona": "Asia/Makassar",
+      "lintang": -5.130419,
+      "bujur": 119.419731,
+      "koordinatAsli": "5° 7' 49.51\" S, 119° 25' 11.03\" E",
+      "waktu": {
+        "imsak": "04:28",
+        "subuh": "04:38",
+        "terbit": "05:49",
+        "zuhur": "11:59",
+        "asar": "15:07",
+        "magrib": "18:02",
+        "isya": "19:10"
       }
     },
     {
@@ -44,6 +152,60 @@
     {
       "nama": "KOTA BANDA ACEH",
       "provinsi": "ACEH",
+      "tanggal": "2026-03-21",
+      "zona": "Asia/Jakarta",
+      "lintang": 5.553589,
+      "bujur": 95.317153,
+      "koordinatAsli": "5° 33' 12.92\" N, 95° 19' 1.75\" E",
+      "waktu": {
+        "imsak": "05:19",
+        "subuh": "05:29",
+        "terbit": "06:40",
+        "zuhur": "12:50",
+        "asar": "15:58",
+        "magrib": "18:53",
+        "isya": "20:01"
+      }
+    },
+    {
+      "nama": "KOTA BANDA ACEH",
+      "provinsi": "ACEH",
+      "tanggal": "2026-06-21",
+      "zona": "Asia/Jakarta",
+      "lintang": 5.553589,
+      "bujur": 95.317153,
+      "koordinatAsli": "5° 33' 12.92\" N, 95° 19' 1.75\" E",
+      "waktu": {
+        "imsak": "04:54",
+        "subuh": "05:04",
+        "terbit": "06:24",
+        "zuhur": "12:44",
+        "asar": "16:10",
+        "magrib": "18:57",
+        "isya": "20:13"
+      }
+    },
+    {
+      "nama": "KOTA BANDA ACEH",
+      "provinsi": "ACEH",
+      "tanggal": "2026-09-22",
+      "zona": "Asia/Jakarta",
+      "lintang": 5.553589,
+      "bujur": 95.317153,
+      "koordinatAsli": "5° 33' 12.92\" N, 95° 19' 1.75\" E",
+      "waktu": {
+        "imsak": "05:04",
+        "subuh": "05:14",
+        "terbit": "06:25",
+        "zuhur": "12:35",
+        "asar": "15:43",
+        "magrib": "18:38",
+        "isya": "19:46"
+      }
+    },
+    {
+      "nama": "KOTA BANDA ACEH",
+      "provinsi": "ACEH",
       "tanggal": "2026-12-20",
       "zona": "Asia/Jakarta",
       "lintang": 5.553589,
@@ -57,6 +219,60 @@
         "asar": "16:01",
         "magrib": "18:34",
         "isya": "19:48"
+      }
+    },
+    {
+      "nama": "KOTA JAYAPURA",
+      "provinsi": "PAPUA",
+      "tanggal": "2026-03-21",
+      "zona": "Asia/Jayapura",
+      "lintang": -2.544719,
+      "bujur": 140.699122,
+      "koordinatAsli": "2° 32' 40.99\" S, 140° 41' 56.84\" E",
+      "waktu": {
+        "imsak": "04:17",
+        "subuh": "04:27",
+        "terbit": "05:38",
+        "zuhur": "11:48",
+        "asar": "14:52",
+        "magrib": "17:51",
+        "isya": "18:59"
+      }
+    },
+    {
+      "nama": "KOTA JAYAPURA",
+      "provinsi": "PAPUA",
+      "tanggal": "2026-06-21",
+      "zona": "Asia/Jayapura",
+      "lintang": -2.544719,
+      "bujur": 140.699122,
+      "koordinatAsli": "2° 32' 40.99\" S, 140° 41' 56.84\" E",
+      "waktu": {
+        "imsak": "04:08",
+        "subuh": "04:18",
+        "terbit": "05:36",
+        "zuhur": "11:42",
+        "asar": "15:06",
+        "magrib": "17:41",
+        "isya": "18:56"
+      }
+    },
+    {
+      "nama": "KOTA JAYAPURA",
+      "provinsi": "PAPUA",
+      "tanggal": "2026-09-22",
+      "zona": "Asia/Jayapura",
+      "lintang": -2.544719,
+      "bujur": 140.699122,
+      "koordinatAsli": "2° 32' 40.99\" S, 140° 41' 56.84\" E",
+      "waktu": {
+        "imsak": "04:03",
+        "subuh": "04:13",
+        "terbit": "05:24",
+        "zuhur": "11:34",
+        "asar": "14:38",
+        "magrib": "17:36",
+        "isya": "18:44"
       }
     },
     {
@@ -77,5 +293,11 @@
         "isya": "19:01"
       }
     }
+  ],
+  "tanggalDiambil": [
+    "2026-03-21",
+    "2026-06-21",
+    "2026-09-22",
+    "2026-12-20"
   ]
 }

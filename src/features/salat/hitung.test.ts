@@ -24,7 +24,7 @@ function instanWaktuSetempat(tanggal: string, jam: string, zona: string): number
 }
 
 describe('hitungJadwal', () => {
-  it.each(fixture.kota)('matches the Kemenag schedule for $nama within 2 minutes', (k) => {
+  it.each(fixture.kota)('matches the Kemenag schedule for $nama on $tanggal within 2 minutes', (k) => {
     const [y, mo, d] = k.tanggal.split('-').map(Number)
     const j = hitungJadwal(k.lintang, k.bujur, new Date(y, mo - 1, d))
     for (const nama of NAMA_WAKTU) {
