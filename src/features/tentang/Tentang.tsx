@@ -38,17 +38,19 @@ export function Tentang() {
 
       <h2>Doa, zikir, dan sholawat</h2>
       <p>
-        Teks doa, zikir, sholawat, dan hadis hanya diambil dari NU Online:{' '}
-        <TautanLuar href="https://quran.nu.or.id/">quran.nu.or.id</TautanLuar> dan{' '}
-        <TautanLuar href="https://hadits.nu.or.id/">hadits.nu.or.id</TautanLuar>. Setiap entri menautkan halaman
-        sumbernya sendiri.
+        Sholawat di menu Doa disalin dari NU Online,{' '}
+        <TautanLuar href="https://quran.nu.or.id/">quran.nu.or.id</TautanLuar>. Setiap bacaan menautkan halaman sumbernya
+        sendiri dan menyebut asal teks yang ditulis di halaman itu. Teks disalin oleh skrip, tidak diketik ulang.
       </p>
+      <p>Ayat pilihan di menu Doa diambil dari data Qur'an Kemenag di atas.</p>
 
       <h2>Konten harian</h2>
       <p>
         Ayat, hadis, dan doa di Beranda dan Arsip berasal dari kartu dan reel akun Instagram{' '}
-        <TautanLuar href={URL_INSTAGRAM}>{AKUN_INSTAGRAM}</TautanLuar>. Teks pada kartu disalin dari NU Online; teks pada
-        reel disalin dari data Qur'an Kemenag di atas.
+        <TautanLuar href={URL_INSTAGRAM}>{AKUN_INSTAGRAM}</TautanLuar>. Teks pada kartu disalin dari NU Online (
+        <TautanLuar href="https://quran.nu.or.id/">quran.nu.or.id</TautanLuar> dan{' '}
+        <TautanLuar href="https://hadits.nu.or.id/">hadits.nu.or.id</TautanLuar>); teks pada reel disalin dari data
+        Qur'an Kemenag di atas.
       </p>
 
       <h2>Jadwal salat dan kiblat</h2>

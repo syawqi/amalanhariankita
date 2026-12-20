@@ -1,0 +1,64 @@
+import doaJson from '../../data/doa.json'
+import { bacaanSah, kelompokAwal, semuaBacaan, type Bacaan } from './bacaan'
+
+const NU: Bacaan = {
+  id: 'contoh',
+  kelompok: 'sholawat',
+  judul: 'Shalawat Contoh',
+  bagian: [{ arab: 'ا', latin: 'a', terjemah: 'satu', catatan: null }],
+  sumber: 'NU Online',
+  asal: 'kitab Contoh',
+  url: 'https://quran.nu.or.id/wirid/shalawat/contoh',
+  quran: null,
+  target: null,
+  tasbih: true,
+}
+
+const AYAT: Bacaan = {
+  ...NU,
+  id: 'ayat-contoh',
+  kelompok: 'ayat',
+  bagian: [{ arab: ' ا ', latin: 'a', terjemah: 'satu1)', catatan: 'catatan', ayat: 255 }],
+  sumber: 'QS Al-Baqarah : 255',
+  asal: '',
+  url: null,
+  quran: { surah: 2, ayat: [255] },
+  tasbih: false,
+}
+
+describe('bacaanSah', () => {
+  it('accepts an NU entry and an ayat entry', () => {
+    expect(bacaanSah(NU)).toBe(true)
+    expect(bacaanSah(AYAT)).toBe(true)
+  })
+
+  it('accepts a part with no Latin or translation', () => {
+    expect(bacaanSah({ ...NU, bagian: [{ arab: 'ا', latin: '', terjemah: '', catatan: null }] })).toBe(true)
+  })
+
+  it.each([
+    ['not an object', 'teks'],
+    ['unknown group', { ...NU, kelompok: 'pagi' }],
+    ['no parts', { ...NU, bagian: [] }],
+    ['blank Arabic', { ...NU, bagian: [{ arab: ' ', latin: '', terjemah: '', catatan: null }] }],
+    ['numeric footnote', { ...NU, bagian: [{ arab: 'ا', latin: '', terjemah: '', catatan: 3 }] }],
+    ['neither url nor surah', { ...NU, url: null }],
+    ['both url and surah', { ...NU, quran: { surah: 2, ayat: [255] } }],
+    ['zero target', { ...NU, target: 0 }],
+    ['string tasbih', { ...NU, tasbih: 'ya' }],
+  ])('rejects %s', (_nama, nilai) => {
+    expect(bacaanSah(nilai)).toBe(false)
+  })
+})
+
+describe('kelompokAwal', () => {
+  it('opens the first group that has entries', () => {
+    expect(kelompokAwal([AYAT, NU])).toBe('sholawat')
+    expect(kelompokAwal([{ ...NU, kelompok: 'doa' }, AYAT])).toBe('doa')
+    expect(kelompokAwal([])).toBe('doa')
+  })
+})
+
+it('every entry in doa.json is valid', () => {
+  expect(semuaBacaan).toHaveLength(doaJson.length)
+})

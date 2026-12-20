@@ -1,6 +1,7 @@
 import type { RouteObject } from 'react-router-dom'
 import { Arsip, ArsipKonten } from './features/beranda/Arsip'
 import { Beranda } from './features/beranda/Beranda'
+import { BacaanDoa } from './features/doa/BacaanDoa'
 import { Doa } from './features/doa/Doa'
 import { Kiblat } from './features/kiblat/Kiblat'
 import { DaftarSurah } from './features/quran/DaftarSurah'
@@ -17,6 +18,7 @@ export const pageRoutes: RouteObject[] = [
   { path: 'kiblat', element: <Kiblat /> },
   { path: 'tasbih', element: <Tasbih /> },
   { path: 'doa', element: <Doa /> },
+  { path: 'doa/:id', element: <BacaanDoa /> },
   { path: 'arsip', element: <Arsip /> },
   { path: 'arsip/:tanggal', element: <ArsipKonten /> },
   { path: 'arsip/:tanggal/:urut', element: <ArsipKonten /> },

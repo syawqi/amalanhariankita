@@ -1,0 +1,145 @@
+/* Group links: the same capsule marker as the active bottom-nav item, so "where am I" reads the same everywhere. */
+
+.doa-kelompok {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--jarak-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.doa-kelompok a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.625rem;
+  border-radius: var(--sudut-pil);
+  color: var(--warna-teks-redup);
+  text-decoration: none;
+}
+
+.doa-kelompok a:hover {
+  color: var(--warna-teks);
+  background: var(--warna-permukaan);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.doa-kelompok a:active {
+  background: var(--warna-aksen-lembut);
+}
+
+.doa-kelompok a[aria-current='page'] {
+  background: var(--warna-aksen-lembut);
+  color: var(--warna-aksen-teks);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Titles only: one reading opens at a time, the same row treatment as the surah list. */
+
+.doa-daftar {
+  margin: var(--jarak-4) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--warna-garis);
+}
+
+.doa-daftar li {
+  border-bottom: 1px solid var(--warna-garis);
+}
+
+.doa-daftar a {
+  display: flex;
+  flex-direction: column;
+  min-height: 44px;
+  padding: var(--jarak-3) var(--jarak-1);
+  color: var(--warna-teks);
+  text-decoration: none;
+}
+
+.doa-daftar a:hover {
+  background: var(--warna-permukaan);
+}
+
+.doa-daftar a:hover .doa-daftar-judul {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.doa-daftar a:active {
+  background: var(--warna-aksen-lembut);
+}
+
+.doa-daftar-judul {
+  font-weight: 700;
+}
+
+.doa-daftar-ket {
+  color: var(--warna-teks-redup);
+  font-size: 0.9375rem;
+}
+
+/* Reading: the Arabic is the focal point, centred like the account's cards; everything after it is quieter. */
+
+.doa-jenis {
+  margin: 0 0 var(--jarak-1);
+  color: var(--warna-teks-redup);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.doa-bagian + .doa-bagian {
+  margin-top: var(--jarak-4);
+  padding-top: var(--jarak-4);
+  border-top: 1px solid var(--warna-garis);
+}
+
+.doa-bagian p {
+  margin: 0;
+}
+
+.doa-bagian-ayat {
+  color: var(--warna-teks-redup);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.doa-bagian .doa-arab {
+  margin: var(--jarak-2) 0 var(--jarak-3);
+  text-align: center;
+}
+
+.doa-latin {
+  color: var(--warna-aksen-teks);
+  font-weight: 600;
+}
+
+.doa-bagian .doa-terjemah {
+  margin-top: var(--jarak-2);
+}
+
+.doa-tampilkan,
+.doa-tasbih {
+  margin-top: var(--jarak-4);
+}
+
+.doa-tasbih {
+  margin-bottom: 0;
+}
+
+/* A link drawn as a button: no underline at rest, the shared button underline on hover. */
+.doa-tasbih .tombol-garis:not(:hover) {
+  text-decoration: none;
+}
+
+.doa-sumber a {
+  min-height: 44px;
+  vertical-align: middle;
+}
+
+.doa-kembali {
+  min-height: 44px;
+  margin-top: var(--jarak-4);
+}

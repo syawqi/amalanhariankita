@@ -5,8 +5,8 @@ import { Tasbih } from './Tasbih'
 import type { Zikir } from './zikir'
 
 const DAFTAR: Zikir[] = [
-  { id: 'uji-seratus', arab: '[arab seratus]', latin: 'Uji seratus', arti: 'arti seratus', sumber: 'Sumber seratus', url: 'https://contoh.test/seratus', target: 100 },
-  { id: 'uji-tanpa-target', arab: '[arab bebas]', latin: 'Uji bebas', arti: 'arti bebas', sumber: 'Sumber bebas', url: 'https://contoh.test/bebas', target: null },
+  { id: 'uji-seratus', judul: 'Uji seratus', arab: '[arab seratus]', latin: 'latin seratus', arti: 'arti seratus', sumber: 'Sumber seratus', url: 'https://contoh.test/seratus', target: 100 },
+  { id: 'uji-tanpa-target', judul: 'Uji bebas', arab: '[arab bebas]', latin: 'latin bebas', arti: 'arti bebas', sumber: 'Sumber bebas', url: 'https://contoh.test/bebas', target: null },
 ]
 
 function tampil(awal = '/tasbih', daftar = DAFTAR) {
@@ -62,6 +62,11 @@ describe('choosing the reading', () => {
   it('falls back to the first entry with no link and nothing saved', () => {
     tampil()
     expect(screen.getByRole('combobox', { name: 'Bacaan' })).toHaveValue('uji-seratus')
+  })
+
+  it('names each reading by its title in the list', () => {
+    tampil()
+    expect(screen.getByRole('option', { name: 'Uji bebas' })).toHaveValue('uji-tanpa-target')
   })
 
   it('keeps each reading its own count for today', async () => {
@@ -215,5 +220,34 @@ describe('Ulang', () => {
     await user.click(screen.getByRole('button', { name: 'Batal' }))
     expect(within(tombolHitung()).getByText('1')).toBeInTheDocument()
     expect(tombolHitung()).toHaveFocus()
+  })
+})
+
+describe('a long reading above the counter', () => {
+  const PANJANG: Zikir = { ...DAFTAR[1], id: 'uji-panjang', arab: 'ب'.repeat(300), latin: 'latin panjang', arti: 'arti panjang' }
+
+  it('starts shortened, with its Latin and translation behind a toggle', async () => {
+    const user = userEvent.setup()
+    tampil('/tasbih', [PANJANG])
+    const tombol = screen.getByRole('button', { name: 'Tampilkan seluruhnya' })
+    expect(tombol).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByText('latin panjang')).not.toBeInTheDocument()
+    await user.click(tombol)
+    expect(screen.getByText('latin panjang')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Ringkas' })).toHaveAttribute('aria-expanded', 'true')
+  })
+
+  it('shows only the newly chosen reading after switching', async () => {
+    const user = userEvent.setup()
+    tampil('/tasbih', [PANJANG, DAFTAR[0]])
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Bacaan' }), 'uji-seratus')
+    expect(screen.getAllByRole('article')).toHaveLength(1)
+    expect(screen.queryByText('ب'.repeat(300))).not.toBeInTheDocument()
+  })
+
+  it('shows a short reading whole, with no toggle', () => {
+    tampil()
+    expect(screen.getByText('latin seratus')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Tampilkan seluruhnya' })).not.toBeInTheDocument()
   })
 })

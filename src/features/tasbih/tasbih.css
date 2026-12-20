@@ -23,6 +23,26 @@
   margin: 0;
 }
 
+/* A reading of several parts arrives one part per line. */
+.zikir-teks .zikir-arab,
+.zikir-latin,
+.zikir-arti {
+  white-space: pre-line;
+}
+
+/* Two lines of a long reading, so the counter stays on the first screen. */
+.zikir-teks .zikir-arab-ringkas {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.zikir-buka {
+  margin-top: var(--jarak-2);
+}
+
 .zikir-latin {
   margin-top: var(--jarak-2);
   color: var(--warna-aksen-teks);
@@ -34,8 +54,9 @@
   color: var(--warna-teks-redup);
 }
 
-.zikir-teks .sumber {
-  margin-top: var(--jarak-3);
+.sumber.zikir-sumber {
+  margin-top: var(--jarak-4);
+  text-align: center;
 }
 
 .penghitung {

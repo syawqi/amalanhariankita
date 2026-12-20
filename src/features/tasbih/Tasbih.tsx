@@ -4,7 +4,7 @@ import { useTersimpan } from '../../lib/store'
 import { useHariIni } from '../../lib/tanggal'
 import { hitunganHariIni, type Hitungan, idTersimpan, petaDariTersimpan, pilihZikir, tambah, ulang, type PetaHitungan } from './hitung'
 import { Penghitung } from './Penghitung'
-import { TeksZikir } from './TeksZikir'
+import { SumberZikir, TeksZikir } from './TeksZikir'
 import { semuaZikir, type Zikir } from './zikir'
 import './tasbih.css'
 
@@ -63,18 +63,19 @@ export function Tasbih({ daftar = semuaZikir }: { daftar?: Zikir[] }) {
       <select id={idPilihan} className="pilihan" value={zikir.id} onChange={(e) => ganti(e.target.value)}>
         {daftar.map((z) => (
           <option key={z.id} value={z.id}>
-            {z.latin}
+            {z.judul}
           </option>
         ))}
       </select>
-      <TeksZikir key={zikir.id} zikir={zikir} />
+      <TeksZikir key={`teks-${zikir.id}`} zikir={zikir} />
       <Penghitung
-        key={zikir.id}
+        key={`hitung-${zikir.id}`}
         zikir={zikir}
         jumlah={hitungan.jumlah}
         onTambah={onTambah}
         onUlang={() => simpanHitungan(ulang(hitungan, hariIni))}
       />
+      <SumberZikir zikir={zikir} />
     </div>
   )
 }

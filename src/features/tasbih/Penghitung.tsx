@@ -55,7 +55,7 @@ export function Penghitung({ zikir, jumlah, onTambah, onUlang }: Props) {
     <section className="penghitung" aria-label="Penghitung">
       <div className="cincin-bingkai">
         <Cincin jumlah={jumlah} target={target} />
-        <button ref={tombolHitung} type="button" className="tombol-hitung" aria-label={`Hitung, ${zikir.latin}`} onClick={onTambah}>
+        <button ref={tombolHitung} type="button" className="tombol-hitung" aria-label={`Hitung, ${zikir.judul}`} onClick={onTambah}>
           <span className="angka" aria-hidden="true">
             {jumlah}
           </span>

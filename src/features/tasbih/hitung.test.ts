@@ -4,7 +4,7 @@ import type { Zikir } from './zikir'
 const HARI = '2026-12-20'
 
 function zikir(id: string): Zikir {
-  return { id, arab: '[arab]', latin: id, arti: 'arti', sumber: 'sumber', url: 'https://contoh.test', target: null }
+  return { id, judul: id, arab: '[arab]', latin: id, arti: 'arti', sumber: 'sumber', url: 'https://contoh.test', target: null }
 }
 
 describe('tambah', () => {
