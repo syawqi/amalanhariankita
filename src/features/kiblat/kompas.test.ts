@@ -65,6 +65,7 @@ describe('iOS (permission needed)', () => {
     pasangSensor({ izin: () => Promise.resolve('granted') })
     const { result } = renderHook(() => useKompas())
     await act(() => result.current.mintaIzin())
+    expect(result.current.status).toBe('menunggu')
     act(() => {
       vi.advanceTimersByTime(3100)
     })
@@ -90,6 +91,7 @@ describe('Android and other browsers', () => {
   it('falls back when no reading arrives within 3 seconds, and recovers if one comes later', () => {
     pasangSensor({ mutlak: true })
     const { result } = renderHook(() => useKompas())
+    expect(result.current.status).toBe('menunggu')
     act(() => {
       vi.advanceTimersByTime(3100)
     })

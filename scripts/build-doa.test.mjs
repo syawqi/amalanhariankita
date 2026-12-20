@@ -103,12 +103,12 @@ test('ayat entries copy the Kemenag strings unchanged, with their footnotes', ()
   assert.throws(() => bacaanQuran({ ...entri, quran: { surah: 2, ayat: [287] } }, surah, daftarSurah), /tidak ada/);
 });
 
-test('a zikir joins the parts of a reading line by line', () => {
+test('a tasbih entry keeps its group and joins the parts of a reading line by line', () => {
   const bacaan = {
     id: 'x', kelompok: 'sholawat', judul: 'Shalawat X', sumber: 'NU Online', url: 'https://quran.nu.or.id/x', target: null,
     bagian: [{ arab: '1', latin: 'a', terjemah: 'satu', catatan: null }, { arab: '2', latin: 'b', terjemah: 'dua', catatan: null }],
   };
-  assert.deepEqual(keZikir(bacaan), { id: 'x', judul: 'Shalawat X', arab: '1\n2', latin: 'a\nb', arti: 'satu\ndua', sumber: 'NU Online', url: 'https://quran.nu.or.id/x', target: null });
+  assert.deepEqual(keZikir(bacaan), { id: 'x', kelompok: 'sholawat', judul: 'Shalawat X', arab: '1\n2', latin: 'a\nb', arti: 'satu\ndua', sumber: 'NU Online', url: 'https://quran.nu.or.id/x', target: null });
 });
 
 test('the read-back check fails the build when a stored string is not on its page', async () => {

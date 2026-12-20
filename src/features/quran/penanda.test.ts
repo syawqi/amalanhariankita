@@ -31,6 +31,16 @@ it('toggles bookmarks and lists them in mushaf order', () => {
   expect(daftarBookmark()).toEqual([{ surah: 1, ayat: 5 }])
 })
 
+it('lists a bookmark stored twice only once, and removes it with one toggle', () => {
+  localStorage.setItem('aam:quran:bookmark', JSON.stringify([{ surah: 2, ayat: 255 }, { surah: 1, ayat: 5 }, { surah: 2, ayat: 255 }]))
+  expect(daftarBookmark()).toEqual([
+    { surah: 1, ayat: 5 },
+    { surah: 2, ayat: 255 },
+  ])
+  ubahBookmark(2, 255)
+  expect(daftarBookmark()).toEqual([{ surah: 1, ayat: 5 }])
+})
+
 it('drops invalid bookmark entries instead of failing', () => {
   localStorage.setItem('aam:quran:bookmark', JSON.stringify([{ surah: 1, ayat: 2 }, { surah: 999, ayat: 1 }, 'x', null]))
   expect(daftarBookmark()).toEqual([{ surah: 1, ayat: 2 }])

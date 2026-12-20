@@ -16,7 +16,7 @@ Aturan antislop dipakai **selama membangun** (pilihan pemilik untuk sesi ini). N
 
 ## Warna
 
-Mengikuti kartu Instagram akun ini: latar terang yang hangat, teks gelap, transliterasi berwarna toska.
+Mengikuti kartu Instagram akun ini (jawaban pemilik): latar krem hangat, aksen toska `#1f9aa6`, zaitun `#8a8f3c`, emas `#e0a82e`, dan teks gelap `#222`. Peran setiap warna di tabel ini, termasuk transliterasi berwarna toska, adalah pilihan pembangun (butir 13 di bawah).
 
 | Peran | Token | Terang | Gelap | Dipakai untuk |
 |---|---|---|---|---|
@@ -96,8 +96,9 @@ Pemilik meminta ikon pada 20 Desember 2026 ("perkaya dengan icon dong"). Gaya ga
 - **Isian yang dipakai:** manik tasbih dan bookmark yang sudah ditandai diisi penuh; Ka'bah diberi satu isian lembut (30%) supaya terbaca sebagai kain kiswah dengan sabuknya, bukan kardus.
 - **Berkas:** `src/ui/ikon-data.ts` (data garis, satu daftar bertipe) dan `src/ui/Ikon.tsx` (`<Ikon nama="…" ukuran={20} />`). Tidak memakai pustaka ikon.
 - **Tempat:** ikon hanya di kontrol, selalu sebelum labelnya, dan disembunyikan dari pembaca layar karena labelnya sudah dibaca. Ukuran 24 di bilah bawah, 20 di dalam tombol dan tautan teks (termasuk tautan Sumber). Tidak ada ikon di judul, di setiap baris daftar, atau sebagai hiasan.
-- **Tautan Sumber:** di kanan atas setiap halaman, ikon rak buku dengan kata "Sumber" (keputusan pemilik). Pembaca layar membacanya "Kredit dan Sumber" (kata "Kredit dan" disembunyikan dari layar, bukan dari pembaca layar). Tinggi target 44px, dan ditandai seperti menu aktif saat halamannya dibuka. Tidak ada kontrol yang hanya berupa ikon.
-- **Logo pihak lain tidak digambar.** Tautan Instagram dan Facebook ditulis sebagai teks dengan ikon `tautan-luar`.
+- **Tautan Sumber:** di kanan atas setiap halaman, ikon rak buku dengan kata "Sumber" (keputusan pemilik). Pembaca layar membacanya "Kredit dan Sumber" (kata "Kredit dan" disembunyikan dari layar, bukan dari pembaca layar). Tinggi target 44px, dan ditandai seperti menu aktif saat halamannya dibuka.
+- **Kontrol yang hanya berupa ikon:** hanya dua tombol tutup, di ajakan memasang aplikasi dan di pemberitahuan versi baru, karena ruangnya sempit di 360px. Keduanya punya `aria-label` ("Tutup ajakan memasang", "Tutup pemberitahuan") dan target 44×44px.
+- **Logo pihak lain tidak digambar.** Tautan Instagram ditulis sebagai teks dengan ikon `tautan-luar` di depannya, seperti setiap tautan ke situs lain. Akun ini tidak punya halaman Facebook, jadi tidak ada tautan Facebook.
 
 ## Dial
 
@@ -124,6 +125,10 @@ Design Read: aplikasi ibadah harian untuk pengikut @ayatayat_motivasi, dengan ba
 10. **Gaya dan gambar ikon** (bagian "Ikon"): tebal garis 1,75; matahari terbit di atas garis tanah untuk Beranda (motif reel); mushaf terbuka di atas rehal untuk Qur'an; kubah masjid berbulan sabit untuk Salat (lebih terbaca di 24px daripada sajadah); rak buku (dua buku tegak dan satu bersandar) untuk Sumber; dua telapak tangan terbuka dengan jari besar untuk Doa.
 11. **Label bilah bawah 0,875rem** dengan ikon di atasnya (sebelumnya 0,9375rem tanpa ikon). `--tinggi-bilah-bawah` naik dari 3,75rem ke 4rem supaya ikon, jarak `--jarak-1`, dan label muat.
 12. **Baris kepala tipis di atas isi** yang hanya memuat tautan Kredit dan sumber; jarak atas isi menjadi `--jarak-3` karena baris itu sudah memberi ruang.
+13. **Peran warna:** transliterasi, tautan, dan menu aktif memakai toska (`--warna-aksen-teks`); pemilik memberi warna intinya, bukan perannya.
+14. **Nilai yang tidak berasal dari pemilik:** `--warna-aksen-lembut`, `--warna-garis`, `--warna-permukaan`, `--warna-teks-di-aksen`, skala jarak `--jarak-1` sampai `--jarak-6`, sudut `--sudut-kecil`/`--sudut-sedang`/`--sudut-pil`, `--lebar-baca` 40rem, dan cincin fokus 3px (`--cincin-fokus`).
+15. **Token ukuran yang ditambah 20 Desember 2026:** `--target-sentuh` 44px (tinggi paling kecil setiap kontrol yang diketuk), `--geser-garis-bawah` 4px (jarak garis bawah saat hover), dan `--bayangan-panel` (satu-satunya bayangan, di panel Tampilan Qur'an yang menutupi teks).
+16. **Daftar bacaan di Tasbih:** "Hitung bebas" (tanpa teks, target, atau sumber) di urutan pertama, lalu bacaan berkelompok zikir dari data, lalu hitungan bawaan Tasbih, Tahmid, dan Takbir (33) serta Tahlil dan Istighfar (100), yang hanya berupa nama dan target, tanpa teks. Keputusan pemilik (20 Desember 2026): Tasbih untuk zikir saja, jadi sholawat tidak ada di daftar; sholawat dengan tombol "Hitung dengan tasbih" di menu Doa tetap membuka penghitung dengan teks dan sumbernya.
 
 ## Alasan singkat tiap keputusan (R-31)
 

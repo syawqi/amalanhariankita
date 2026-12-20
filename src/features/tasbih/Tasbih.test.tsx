@@ -5,8 +5,8 @@ import { Tasbih } from './Tasbih'
 import type { Zikir } from './zikir'
 
 const DAFTAR: Zikir[] = [
-  { id: 'uji-seratus', judul: 'Uji seratus', arab: '[arab seratus]', latin: 'latin seratus', arti: 'arti seratus', sumber: 'Sumber seratus', url: 'https://contoh.test/seratus', target: 100 },
-  { id: 'uji-tanpa-target', judul: 'Uji bebas', arab: '[arab bebas]', latin: 'latin bebas', arti: 'arti bebas', sumber: 'Sumber bebas', url: 'https://contoh.test/bebas', target: null },
+  { id: 'uji-seratus', kelompok: 'zikir', judul: 'Uji seratus', arab: '[arab seratus]', latin: 'latin seratus', arti: 'arti seratus', sumber: 'Sumber seratus', url: 'https://contoh.test/seratus', target: 100 },
+  { id: 'uji-tanpa-target', kelompok: 'zikir', judul: 'Uji bebas', arab: '[arab bebas]', latin: 'latin bebas', arti: 'arti bebas', sumber: 'Sumber bebas', url: 'https://contoh.test/bebas', target: null },
 ]
 
 function tampil(awal = '/tasbih', daftar = DAFTAR) {
@@ -36,12 +36,100 @@ afterEach(() => {
   localStorage.clear()
 })
 
-describe('empty list', () => {
-  it('shows a plain message and no counter', () => {
+const SHOLAWAT: Zikir = {
+  id: 'uji-sholawat', kelompok: 'sholawat', judul: 'Uji sholawat', arab: '[arab sholawat]', latin: 'latin sholawat', arti: 'arti sholawat', sumber: 'Sumber sholawat', url: 'https://contoh.test/sholawat', target: null,
+}
+
+describe('zikir only in the picker', () => {
+  const pilihan = () => screen.getAllByRole('option').filter((o) => !(o as HTMLOptionElement).hidden).map((o) => o.textContent)
+
+  it('lists free counting, the zikir readings and the built-in counts, never a sholawat', () => {
+    tampil('/tasbih', [...DAFTAR, SHOLAWAT])
+    expect(pilihan()).toEqual(['Hitung bebas', 'Uji seratus', 'Uji bebas', 'Tasbih', 'Tahmid', 'Takbir', 'Tahlil', 'Istighfar'])
+  })
+
+  it('offers free counting and the built-in counts when the data has no zikir', () => {
+    tampil('/tasbih', [SHOLAWAT])
+    expect(pilihan()).toEqual(['Hitung bebas', 'Tasbih', 'Tahmid', 'Takbir', 'Tahlil', 'Istighfar'])
+    expect(screen.getByRole('combobox', { name: 'Bacaan' })).toHaveDisplayValue('Hitung bebas')
+  })
+
+  it('still counts a sholawat opened from its link, with its text and source, and leads back to free counting', async () => {
+    tampil('/tasbih?bacaan=uji-sholawat', [...DAFTAR, SHOLAWAT])
+    expect(screen.getByText('[arab sholawat]')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Sumber sholawat (membuka tab baru)' })).toBeInTheDocument()
+    expect(pilihan()).not.toContain('Uji sholawat')
+    pencet(2)
+    expect(tombolHitung()).toHaveAccessibleName('Hitung, Uji sholawat')
+    expect(tombolHitung()).toHaveTextContent('2')
+    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Bacaan' }), 'Hitung bebas')
+    expect(screen.queryByText('[arab sholawat]')).not.toBeInTheDocument()
+  })
+
+  it.each([
+    ['Tasbih', 33],
+    ['Tahlil', 100],
+  ])('counts the built-in %s to its target of %i, with no text or source', async (judul, target) => {
+    tampil('/tasbih', [])
+    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Bacaan' }), judul)
+    expect(screen.getByText(`Target: ${target} kali`)).toBeInTheDocument()
+    expect(document.querySelector('[lang="ar"]')).toBeNull()
+    expect(screen.queryByText(/Sumber:/)).not.toBeInTheDocument()
+    pencet(target)
+    expect(document.querySelector('.target')).toHaveTextContent(`Sudah ${target} dari ${target}`)
+  })
+
+  it('opens on free counting, without failing, when the saved choice and counts belong to readings no longer listed', () => {
+    localStorage.setItem('aam:tasbih-terakhir', JSON.stringify('shalawat-badar'))
+    localStorage.setItem('aam:tasbih', JSON.stringify({ 'shalawat-badar': { zikir: 'shalawat-badar', jumlah: 12, tanggal: '2026-12-20' } }))
+    tampil('/tasbih', [SHOLAWAT])
+    expect(screen.getByRole('combobox', { name: 'Bacaan' })).toHaveDisplayValue('Hitung bebas')
+    expect(tombolHitung()).toHaveTextContent('0')
+  })
+})
+
+describe('counting freely', () => {
+  it('counts freely when there are no readings', () => {
     tampil('/tasbih', [])
     expect(screen.getByRole('heading', { level: 1, name: 'Tasbih' })).toBeInTheDocument()
-    expect(screen.getByText('Bacaan zikir belum tersedia.')).toBeInTheDocument()
-    expect(screen.queryByRole('button')).not.toBeInTheDocument()
+    expect(screen.getByRole('combobox', { name: 'Bacaan' })).toHaveDisplayValue('Hitung bebas')
+    pencet(3)
+    expect(tombolHitung()).toHaveAccessibleName('Hitung, Hitung bebas')
+    expect(tombolHitung()).toHaveTextContent('3')
+  })
+
+  it('is the first choice in the picker', () => {
+    tampil()
+    expect(screen.getAllByRole('option')[0]).toHaveTextContent('Hitung bebas')
+  })
+
+  it('shows no text, no target and no source line', async () => {
+    tampil()
+    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Bacaan' }), 'Hitung bebas')
+    expect(document.querySelector('[lang="ar"]')).toBeNull()
+    expect(screen.queryByText(/Target dari sumber/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/Sumber:/)).not.toBeInTheDocument()
+    pencet(2)
+    expect(tombolHitung()).toHaveTextContent('2')
+  })
+
+  it('keeps its own count apart from the readings', async () => {
+    tampil()
+    pencet(4)
+    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Bacaan' }), 'Hitung bebas')
+    expect(tombolHitung()).toHaveTextContent('0')
+    pencet(1)
+    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Bacaan' }), 'Uji seratus')
+    expect(tombolHitung()).toHaveTextContent('4')
+  })
+
+  it('is remembered as the last choice', async () => {
+    const { unmount } = tampil()
+    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Bacaan' }), 'Hitung bebas')
+    pencet(1)
+    unmount()
+    tampil()
+    expect(screen.getByRole('combobox', { name: 'Bacaan' })).toHaveDisplayValue('Hitung bebas')
   })
 })
 
@@ -59,7 +147,7 @@ describe('choosing the reading', () => {
     expect(screen.getByRole('combobox', { name: 'Bacaan' })).toHaveValue('uji-tanpa-target')
   })
 
-  it('falls back to the first entry with no link and nothing saved', () => {
+  it('falls back to the first zikir with no link and nothing saved', () => {
     tampil()
     expect(screen.getByRole('combobox', { name: 'Bacaan' })).toHaveValue('uji-seratus')
   })

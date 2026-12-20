@@ -53,6 +53,16 @@ describe('with a saved location', () => {
     expect(screen.queryByRole('button', { name: 'Aktifkan kompas' })).not.toBeInTheDocument()
   })
 
+  it('waits quietly for the first reading instead of saying the compass is missing', async () => {
+    pasangSensor(() => Promise.resolve('granted'))
+    render(<Kiblat />)
+    await userEvent.click(screen.getByRole('button', { name: 'Aktifkan kompas' }))
+    expect(screen.getByText('Menunggu arah dari sensor ponsel…')).toBeInTheDocument()
+    expect(screen.queryByText(/tidak tersedia/)).not.toBeInTheDocument()
+    kirimArah(255)
+    expect(screen.queryByText(/Menunggu arah/)).not.toBeInTheDocument()
+  })
+
   it('mentions calibration once', () => {
     render(<Kiblat />)
     expect(screen.getAllByText(/angka delapan/)).toHaveLength(1)

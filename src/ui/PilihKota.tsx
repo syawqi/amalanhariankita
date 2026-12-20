@@ -34,6 +34,11 @@ export function PilihKota({ onPilih }: { onPilih(l: Lokasi): void }) {
     return muatan.daftar.filter((_, i) => indeks[i].includes(kunci))
   }, [muatan, indeks, cari])
 
+  function cobaLagi() {
+    setMuatan({ tahap: 'memuat' })
+    setPercobaan((n) => n + 1)
+  }
+
   return (
     <div className="kolom-cari">
       <label htmlFor={idCari}>Cari kota atau kabupaten</label>
@@ -53,10 +58,7 @@ export function PilihKota({ onPilih }: { onPilih(l: Lokasi): void }) {
       {muatan.tahap === 'gagal' && (
         <div>
           <p role="alert">Daftar kota gagal dimuat.</p>
-          <button type="button" className="tombol-garis" onClick={() => {
-              setMuatan({ tahap: 'memuat' })
-              setPercobaan((n) => n + 1)
-            }}>
+          <button type="button" className="tombol-garis" onClick={cobaLagi}>
             Coba lagi
           </button>
         </div>

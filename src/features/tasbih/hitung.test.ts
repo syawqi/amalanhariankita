@@ -1,10 +1,10 @@
-import { hitunganHariIni, idTersimpan, petaDariTersimpan, pilihZikir, tambah, ulang } from './hitung'
+import { HITUNG_BEBAS, hitunganHariIni, idTersimpan, petaDariTersimpan, pilihZikir, tambah, ulang } from './hitung'
 import type { Zikir } from './zikir'
 
 const HARI = '2026-12-20'
 
 function zikir(id: string): Zikir {
-  return { id, judul: id, arab: '[arab]', latin: id, arti: 'arti', sumber: 'sumber', url: 'https://contoh.test', target: null }
+  return { id, kelompok: 'zikir', judul: id, arab: '[arab]', latin: id, arti: 'arti', sumber: 'sumber', url: 'https://contoh.test', target: null }
 }
 
 describe('tambah', () => {
@@ -50,12 +50,27 @@ describe('pilihZikir', () => {
   const daftar = [zikir('satu'), zikir('dua'), zikir('tiga')]
 
   it('prefers the id from the link, then the last used, then the first', () => {
-    expect(pilihZikir(daftar, 'tiga', 'dua')?.id).toBe('tiga')
-    expect(pilihZikir(daftar, 'tidak-ada', 'dua')?.id).toBe('dua')
-    expect(pilihZikir(daftar, null, 'tidak-ada')?.id).toBe('satu')
+    expect(pilihZikir(daftar, 'tiga', 'dua').id).toBe('tiga')
+    expect(pilihZikir(daftar, 'tidak-ada', 'dua').id).toBe('dua')
+    expect(pilihZikir(daftar, null, 'tidak-ada').id).toBe('satu')
   })
 
-  it('returns null for an empty list', () => {
-    expect(pilihZikir([], 'a', 'b')).toBeNull()
+  it('opens any reading from the link, but takes the last used only if the picker offers it', () => {
+    const sholawat = { ...zikir('empat'), kelompok: 'sholawat' as const }
+    expect(pilihZikir([...daftar, sholawat], 'empat', null)).toBe(sholawat)
+    expect(pilihZikir([...daftar, sholawat], null, 'empat').id).toBe('satu')
+  })
+
+  it('finds free counting by its id, from the link or as the last used', () => {
+    expect(pilihZikir(daftar, HITUNG_BEBAS.id, 'dua')).toBe(HITUNG_BEBAS)
+    expect(pilihZikir(daftar, null, HITUNG_BEBAS.id)).toBe(HITUNG_BEBAS)
+  })
+
+  it('counts freely when the list is empty', () => {
+    expect(pilihZikir([], 'a', 'b')).toBe(HITUNG_BEBAS)
+  })
+
+  it('keeps the free-counting id out of the data id format, so no reading can take it', () => {
+    expect(HITUNG_BEBAS.id).not.toMatch(/^[a-z0-9-]+$/)
   })
 })

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 
-export type StatusKompas = 'perlu-izin' | 'aktif' | 'ditolak' | 'tidak-ada'
+type StatusKompas = 'perlu-izin' | 'menunggu' | 'aktif' | 'ditolak' | 'tidak-ada'
 
 const BATAS_TANPA_DATA_MS = 3000
 
@@ -21,12 +21,13 @@ function bacaArah(e: PeristiwaArah): number | null {
 
 function statusAwal(): StatusKompas {
   if (!adaSensor()) return 'tidak-ada'
-  return izinIos() ? 'perlu-izin' : 'tidak-ada'
+  return izinIos() ? 'perlu-izin' : 'menunggu'
 }
 
 /**
- * iOS needs a tap before it sends any heading, so it starts at 'perlu-izin'. Elsewhere listening starts at once and the status
- * stays 'tidak-ada' until the first reading arrives, which is also where it returns to if readings stop coming.
+ * iOS needs a tap before it sends any heading, so it starts at 'perlu-izin'. Elsewhere listening starts at once. While
+ * listening the status is 'menunggu' until the first reading, or 'tidak-ada' if none comes within 3 seconds (a later
+ * reading still makes it 'aktif'). Once active it stays active with the last heading, even if readings stop.
  */
 export function useKompas(): { status: StatusKompas; arah: number | null; mintaIzin(): Promise<void> } {
   const [status, setStatus] = useState<StatusKompas>(statusAwal)
@@ -57,7 +58,7 @@ export function useKompas(): { status: StatusKompas; arah: number | null; mintaI
     try {
       const jawaban = await minta.call(window.DeviceOrientationEvent)
       if (jawaban === 'granted') {
-        setStatus('tidak-ada')
+        setStatus('menunggu')
         setMendengar(true)
       } else setStatus('ditolak')
     } catch {

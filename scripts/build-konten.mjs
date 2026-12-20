@@ -7,8 +7,6 @@ import { dirname, join, resolve } from 'node:path';
 const akar = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const berkasKeluar = join(akar, 'src/data/konten.json');
 
-export const FOLDER_BAWAAN =
-  '/Users/asw-g-08-barbatos/Library/CloudStorage/OneDrive-Personal/Pictures/Persona-Content/AyatMotivasi';
 const BERKAS_KARTU = ['kartu.json', 'kartu-desember.json', 'kartu-desember2.json'];
 const POLA_TANGGAL = /^(\d{4}-\d{2}-\d{2})-/;
 const POLA_AUDIO = /(\d{3})(\d{3})\.mp3$/;
@@ -110,7 +108,9 @@ function bangun(folder) {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
-    bangun(resolve(process.argv[2] || process.env.KONTEN || FOLDER_BAWAAN));
+    const folder = process.argv[2] || process.env.KONTEN;
+    if (!folder) throw new Error('Folder konten belum diberikan. Jalankan: npm run data:konten -- <folder konten>, atau KONTEN=<folder konten> npm run data:konten.');
+    bangun(resolve(folder));
   } catch (galat) {
     console.error(galat.message);
     process.exit(1);

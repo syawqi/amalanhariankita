@@ -3,11 +3,6 @@
   font-size: 1.125rem;
 }
 
-.salat h1:focus,
-.salat h2:focus {
-  outline: none;
-}
-
 /* Location and date */
 
 .lokasi-hari {
@@ -111,5 +106,5 @@
 .tautan-kiblat a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--target-sentuh);
 }

@@ -4,6 +4,7 @@ import { sederhanakan } from '../../lib/cari'
 import { KREDIT_TEKS_KEMENAG } from '../../lib/kredit'
 import { Ikon } from '../../ui/Ikon'
 import { daftarSurah, JUMLAH_SURAH, jumlahTersimpan, unduhSemua, UKURAN_UNDUHAN } from './data'
+import { LanjutkanMembaca } from './LanjutkanMembaca'
 import { daftarBookmark } from './penanda'
 import './quran.css'
 
@@ -134,6 +135,7 @@ export function DaftarSurah() {
   return (
     <div className="daftar-surah">
       <h1>Baca Al-Qur'an</h1>
+      <LanjutkanMembaca className="lanjutkan-membaca" />
       <UnduhLuring />
       <Bookmark />
       <div className="kolom-cari">

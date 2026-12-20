@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { baca, tulis } from '../../lib/store'
 import { Ikon } from '../../ui/Ikon'
-import { kondisiIos, sudahTerpasang } from './lingkungan'
+import { kondisiIos, sudahTerpasang, type KondisiIos } from './lingkungan'
 import './pwa.css'
 
 const KUNCI_TUTUP = 'pasang:tutup'
@@ -12,7 +12,7 @@ function sudahDitutup(): boolean {
   return baca<unknown>(KUNCI_TUTUP, false) === true
 }
 
-function LangkahIos({ kondisi }: { kondisi: 'safari' | 'dalam-aplikasi' }) {
+function LangkahIos({ kondisi }: { kondisi: KondisiIos }) {
   if (kondisi === 'dalam-aplikasi') {
     return <p>Untuk memasang aplikasi ini, buka halaman ini di Safari dulu.</p>
   }

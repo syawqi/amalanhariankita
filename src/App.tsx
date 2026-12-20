@@ -20,16 +20,28 @@ function lewatiKeIsi(event: MouseEvent<HTMLAnchorElement>) {
   document.getElementById('isi')?.focus()
 }
 
+const NAMA_APLIKASI = 'Ayat Ayat Motivasi'
+
 function Layout() {
   const { pathname, search } = useLocation()
 
-  // A new page starts at the top. A link that names an ayah (?ayat=) is left to the reader, which scrolls to it.
-  const jalurTerakhir = useRef(pathname)
+  // Every page has one h1, so the shell names the tab after it. On a route change (not the first
+  // load) a new page starts at the top and focus moves to its h1, so a screen reader hears the new
+  // page. A link that names an ayah (?ayat=) is left to the reader, which scrolls and focuses itself.
+  const jalurTerakhir = useRef<string | null>(null)
   useEffect(() => {
+    const judul = document.querySelector<HTMLHeadingElement>('#isi h1')
+    document.title = judul?.textContent ? `${judul.textContent} · ${NAMA_APLIKASI}` : NAMA_APLIKASI
+    const awal = jalurTerakhir.current === null
     if (jalurTerakhir.current === pathname) return
     jalurTerakhir.current = pathname
-    if (new URLSearchParams(search).has('ayat')) return
+    if (awal || new URLSearchParams(search).has('ayat')) return
     document.documentElement.scrollTop = 0
+    if (judul) {
+      // Headings are not focusable by default; -1 keeps it out of the Tab order.
+      if (!judul.hasAttribute('tabindex')) judul.tabIndex = -1
+      judul.focus({ preventScroll: true })
+    }
   }, [pathname, search])
 
   return (

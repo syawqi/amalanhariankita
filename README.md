@@ -31,9 +31,9 @@ Sebelum commit: `npm test`, `npm run test:scripts`, `npm run lint`, dan `npm run
 ## Peta folder
 
 - `src/features/*`: satu folder per layar (beranda, quran, salat, kiblat, tasbih, doa, tentang, pwa), berisi komponen, logika, CSS, dan ujinya.
-- `src/lib`: yang dipakai lintas fitur (penyimpanan `localStorage`, tanggal).
+- `src/lib`: logika dan teks yang dipakai lintas fitur (penyimpanan `localStorage`, tanggal, lokasi, baris kredit).
 - `src/styles`: `tokens.css` (warna, huruf, jarak) dan `base.css` (gaya bersama).
-- `src/ui`: ikon.
+- `src/ui`: komponen yang dipakai lintas fitur (ikon, tautan ke situs lain, pemilih lokasi, halaman tidak ditemukan dan halaman galat).
 - `src/data`: data JSON yang dibuat skrip, dengan `SUMBER-*.md` yang menjelaskan asalnya. Jangan disunting tangan.
 - `public/quran-kemenag`: 114 berkas surah (dimuat saat dibuka, tidak di-precache), `SUMBER.md`.
 - `scripts`: skrip pembuat data dan ujinya; `buat-ikon.py` (ikon sementara), `cek-huruf.mjs` (cek huruf Arab di font).
@@ -41,15 +41,27 @@ Sebelum commit: `npm test`, `npm run test:scripts`, `npm run lint`, dan `npm run
 
 ## Menambah konten harian
 
-Konten Beranda dan Arsip diambil dari folder konten akun (kartu dan reel). Setelah kartu atau reel baru ada di folder itu:
+Konten Beranda dan Arsip diambil dari folder konten akun (kartu dan reel). Folder itu ada di komputer pemilik, tidak di repositori ini, jadi jalurnya selalu diberikan. Setelah kartu atau reel baru ada di folder itu:
 
 ```
-npm run data:konten
-npm run test:scripts
+npm run data:konten -- <folder konten>        # atau: KONTEN=<folder konten> npm run data:konten
+KONTEN=<folder konten> npm run test:scripts   # tanpa KONTEN, uji yang membaca folder itu dilewati
 npm run build
 ```
 
 Lalu unggah ulang. Butir bertanggal depan ikut dibundel tetapi baru tampil pada tanggalnya. Aturan lengkap: `src/data/SUMBER-konten.md`.
+
+## Data Al-Qur'an
+
+`public/quran-kemenag/` dibuat dari repositori https://github.com/dyazincahya/quran-json-kemenag pada commit `0176651f1aa4d0ee26199cb301bc6c09a7ec5e4a` (tercatat di `public/quran-kemenag/SUMBER.md`). Folder sumbernya, `data-src/`, tidak masuk git. Untuk membuat ulang data, seseorang mengambil repositori itu sendiri:
+
+```
+git clone https://github.com/dyazincahya/quran-json-kemenag data-src/quran-json-kemenag
+git -C data-src/quran-json-kemenag checkout 0176651f1aa4d0ee26199cb301bc6c09a7ec5e4a
+npm run data:quran
+```
+
+Tanpa folder itu, uji skrip yang membandingkan dengan sumber dilewati dengan pesan.
 
 ## Menambah doa, zikir, atau sholawat
 
@@ -59,7 +71,7 @@ Teks doa, zikir, dan sholawat hanya dari quran.nu.or.id, hadits.nu.or.id, atau q
 
 1. Buka halaman di peramban, lalu simpan HTML-nya ke `data-src/nu/` dengan nama alamatnya tanpa `https://`, setiap `/` diganti `_`, ditambah `.html`. Contoh: `quran.nu.or.id_wirid_shalawat_shalawat-badar.html`.
 2. `npm run data:doa -- --usul <alamat>` mencetak draf entri dengan penanda awal dan akhir yang disalin dari halaman. (`--tinjau <alamat>` menampilkan blok bernomor halaman itu.)
-3. Periksa draf, isi `id`, `kelompok` (`doa`, `zikir`, atau `sholawat`), `tasbih`, dan `target`, lalu tambahkan ke `scripts/doa-sumber.json`. Ayat pilihan (`kelompok` `ayat`) ditulis dengan `quran` (nomor surah dan ayat), bukan `url`.
+3. Periksa draf, isi `id`, `kelompok` (`doa`, `zikir`, atau `sholawat`), `tasbih`, dan `target`, lalu tambahkan ke `scripts/doa-sumber.json`. Ayat pilihan (`kelompok` `ayat`) ditulis dengan `quran` (nomor surah dan ayat), bukan `url`. `tasbih: true` memberi bacaan itu tombol "Hitung dengan tasbih"; daftar pilihan di menu Tasbih hanya memuat kelompok `zikir`.
 4. `npm run data:doa`, lalu `npm run test:scripts` dan `npm run build`.
 
 Skrip membaca halaman dari `data-src/nu/` dan berhenti dengan pesan "halaman belum tersimpan di data-src/nu/<nama>" bila halaman belum disimpan. Pilihan `--ambil` (misalnya `npm run data:doa -- --ambil --usul <alamat>`) membuat skrip mengambil sendiri halaman yang belum tersimpan; pilihan itu hanya untuk dijalankan oleh orang, tidak oleh asisten AI. Skrip juga gagal bila teks hasil tidak sama persis dengan halaman. Rincian: `src/data/SUMBER-doa.md`.

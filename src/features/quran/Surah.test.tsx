@@ -107,6 +107,19 @@ it('shows "Surah tidak ditemukan" for an id outside 1 to 114', async () => {
   expect(ambilMock).not.toHaveBeenCalled()
 })
 
+it.each([
+  ['not JSON', '{rusak'],
+  ['a string', '"besar"'],
+  ['wrong field types', JSON.stringify({ latin: 'ya', terjemah: 0, ukuranArab: 7 })],
+])('falls back to the default display when the stored setting is %s', async (_judul, isi) => {
+  localStorage.setItem('aam:quran:tampilan', isi)
+  tampilkan('/quran/1')
+  await screen.findAllByRole('article')
+  expect(screen.getByText(fatihah.l[0].trim())).toBeInTheDocument()
+  expect(screen.getByText(fatihah.t[0].trim())).toBeInTheDocument()
+  expect(screen.getByRole('list', { name: 'Ayat' })).toHaveStyle({ '--ukuran-arab': '2rem' })
+})
+
 it('hides latin when the reader turns it off and remembers it', async () => {
   const { unmount } = tampilkan('/quran/1')
   await screen.findAllByRole('article')
@@ -167,6 +180,26 @@ it('records the last-read ayah when an ayah scrolls into view', async () => {
   tulis.mockRestore()
 })
 
+it('does not replace the place read before while the first ayah is still on top', async () => {
+  localStorage.setItem('aam:quran:terakhir', JSON.stringify({ surah: 18, ayat: 40 }))
+  vi.stubGlobal('IntersectionObserver', IntersectionObserverPalsu)
+  vi.useFakeTimers({ shouldAdvanceTime: true })
+  tampilkan('/quran/2')
+  await screen.findAllByRole('article')
+  const ayat = (n: number) => screen.getByRole('article', { name: `Ayat ${n}` })
+
+  act(() => {
+    terlihat(ayat(1), true)
+    terlihat(ayat(2), true)
+  })
+  act(() => vi.advanceTimersByTime(5000))
+  expect(JSON.parse(localStorage.getItem('aam:quran:terakhir')!)).toEqual({ surah: 18, ayat: 40 })
+
+  act(() => terlihat(ayat(1), false))
+  act(() => vi.advanceTimersByTime(1100))
+  expect(JSON.parse(localStorage.getItem('aam:quran:terakhir')!)).toEqual({ surah: 2, ayat: 2 })
+})
+
 it('scrolls to and focuses the ayah named in the link', async () => {
   const gulir = vi.fn()
   const asli = Element.prototype.scrollIntoView
@@ -224,5 +257,26 @@ it('hides the play button after an audio error', async () => {
   expect(screen.getAllByRole('button', { name: /^Putar ayat/ })).toHaveLength(7)
   fireEvent.error(container.querySelector('audio')!)
   expect(screen.queryAllByRole('button', { name: /^Putar ayat/ })).toHaveLength(0)
-  expect(screen.getAllByText(/Audio butuh internet/)).toHaveLength(1)
+  expect(screen.getAllByText(/Audio tidak bisa dimuat saat ini\./)).toHaveLength(1)
+  expect(screen.queryByText(/internet/)).not.toBeInTheDocument()
+})
+
+it('offers play again when another surah is opened after an audio error', async () => {
+  const { container } = tampilkan('/quran/1')
+  await screen.findAllByRole('article')
+  fireEvent.error(container.querySelector('audio')!)
+  expect(screen.queryAllByRole('button', { name: /^Putar ayat/ })).toHaveLength(0)
+  await userEvent.click(screen.getByRole('link', { name: /Al-Baqarah/ }))
+  expect(await screen.findByRole('button', { name: 'Putar ayat 1' })).toBeInTheDocument()
+  expect(screen.queryByText(/Audio tidak bisa dimuat/)).not.toBeInTheDocument()
+})
+
+it('offers play again when the device comes back online', async () => {
+  const { container } = tampilkan('/quran/1')
+  await screen.findAllByRole('article')
+  fireEvent.error(container.querySelector('audio')!)
+  act(() => {
+    window.dispatchEvent(new Event('online'))
+  })
+  expect(screen.getAllByRole('button', { name: /^Putar ayat/ })).toHaveLength(7)
 })

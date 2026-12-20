@@ -1,12 +1,10 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AKUN_INSTAGRAM, URL_INSTAGRAM } from '../../lib/instagram'
 import { useLokasi, type Lokasi } from '../../lib/lokasi'
 import { useHariIni, useSekarang } from '../../lib/tanggal'
 import { Ikon } from '../../ui/Ikon'
 import { TautanLuar } from '../../ui/TautanLuar'
-import { daftarSurah } from '../quran/data'
-import { terakhirDibaca } from '../quran/penanda'
+import { LanjutkanMembaca } from '../quran/LanjutkanMembaca'
 import { jadwalHari, NAMA_WAKTU, singkatanZona } from '../salat/hari'
 import { formatJam } from '../salat/hitung'
 import { formatTanggal, kontenHariIni, semuaKonten } from './konten'
@@ -42,7 +40,6 @@ function SalatBerikutnya({ lokasi }: { lokasi: Lokasi }) {
 
 function Pintasan() {
   const { lokasi } = useLokasi()
-  const [terakhir] = useState(terakhirDibaca)
   return (
     <div className="pintasan">
       {lokasi ? (
@@ -53,12 +50,7 @@ function Pintasan() {
           Atur lokasi untuk jadwal salat
         </Link>
       )}
-      {terakhir && (
-        <Link to={`/quran/${terakhir.surah}?ayat=${terakhir.ayat}`} className="dengan-ikon">
-          <Ikon nama="quran" ukuran={20} />
-          Lanjutkan membaca {daftarSurah[terakhir.surah - 1].nama}, ayat {terakhir.ayat}
-        </Link>
-      )}
+      <LanjutkanMembaca />
       <Link to="/arsip" className="dengan-ikon">
         <Ikon nama="arsip" ukuran={20} />
         Arsip konten

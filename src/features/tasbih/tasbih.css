@@ -6,7 +6,7 @@
 
 .pilihan {
   width: 100%;
-  min-height: 44px;
+  min-height: var(--target-sentuh);
   padding: var(--jarak-2) var(--jarak-3);
   border: 1px solid var(--warna-teks-redup);
   border-radius: var(--sudut-kecil);

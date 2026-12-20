@@ -4,7 +4,10 @@ export type Jadwal = Record<'imsak' | 'subuh' | 'terbit' | 'zuhur' | 'asar' | 'm
 
 const MENIT = 60_000
 const IMSAK_SEBELUM_SUBUH_MENIT = 10
-/** Ihtiyat: Kemenag adds a safety margin to every prayer and subtracts it from sunrise. */
+/**
+ * Ihtiyat (safety margin), added to every prayer and subtracted from sunrise. 3 minutes is the value
+ * fitted to the official Kemenag schedule in jadwal-kemenag.fixture.json (4 cities, 4 dates, within 1 minute).
+ */
 const IHTIYAT_MENIT = 3
 
 const DAFTAR_SALAT = ['subuh', 'zuhur', 'asar', 'magrib', 'isya'] as const

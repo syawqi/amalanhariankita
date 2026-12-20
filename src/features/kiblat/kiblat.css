@@ -3,11 +3,6 @@
   font-size: 1.125rem;
 }
 
-.kiblat h1:focus,
-.kiblat h2:focus {
-  outline: none;
-}
-
 .kiblat p {
   margin: 0 0 var(--jarak-2);
 }

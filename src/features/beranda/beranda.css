@@ -44,7 +44,7 @@
 }
 
 .konten-sumber a {
-  min-height: 44px;
+  min-height: var(--target-sentuh);
   vertical-align: middle;
 }
 
@@ -92,7 +92,7 @@
 .konten-lain a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--target-sentuh);
 }
 
 /* Secondary rows: plain lines between them, the same row treatment as the surah list. */
@@ -104,7 +104,7 @@
 
 .pintasan a {
   display: flex;
-  min-height: 44px;
+  min-height: var(--target-sentuh);
   padding: var(--jarak-3) var(--jarak-1);
   border-bottom: 1px solid var(--warna-garis);
   color: var(--warna-teks);
@@ -114,7 +114,7 @@
 .pintasan a:hover {
   background: var(--warna-permukaan);
   text-decoration: underline;
-  text-underline-offset: 4px;
+  text-underline-offset: var(--geser-garis-bawah);
 }
 
 .pintasan a:active {
@@ -128,7 +128,7 @@
 .beranda-instagram a,
 .beranda-kosong a,
 .kembali-arsip {
-  min-height: 44px;
+  min-height: var(--target-sentuh);
 }
 
 .beranda-kosong {
@@ -158,7 +158,7 @@
 
 .arsip-daftar a:hover .arsip-cuplikan {
   text-decoration: underline;
-  text-underline-offset: 4px;
+  text-underline-offset: var(--geser-garis-bawah);
 }
 
 .arsip-ket {

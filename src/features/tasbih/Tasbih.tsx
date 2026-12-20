@@ -2,7 +2,18 @@ import { useId, useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useTersimpan } from '../../lib/store'
 import { useHariIni } from '../../lib/tanggal'
-import { hitunganHariIni, type Hitungan, idTersimpan, petaDariTersimpan, pilihZikir, tambah, ulang, type PetaHitungan } from './hitung'
+import {
+  adalahZikir,
+  daftarPilihan,
+  hitunganHariIni,
+  type Hitungan,
+  idTersimpan,
+  petaDariTersimpan,
+  pilihZikir,
+  tambah,
+  ulang,
+  type PetaHitungan,
+} from './hitung'
 import { Penghitung } from './Penghitung'
 import { SumberZikir, TeksZikir } from './TeksZikir'
 import { semuaZikir, type Zikir } from './zikir'
@@ -24,15 +35,10 @@ export function Tasbih({ daftar = semuaZikir }: { daftar?: Zikir[] }) {
   const peta = useMemo(() => petaDariTersimpan(mentahPeta), [mentahPeta])
 
   const zikir = pilihZikir(daftar, parameter.get('bacaan'), idTersimpan(mentahTerakhir))
-
-  if (zikir === null) {
-    return (
-      <div className="tasbih">
-        <h1>Tasbih</h1>
-        <p className="kosong">Bacaan zikir belum tersedia.</p>
-      </div>
-    )
-  }
+  const pilihan = daftarPilihan(daftar)
+  // A reading opened from its own page (a sholawat) is not offered here; a hidden option keeps it
+  // showing as the current choice, and picking anything else leaves it.
+  const diLuarDaftar = !pilihan.includes(zikir)
 
   const hitungan = hitunganHariIni(peta, zikir.id, hariIni)
 
@@ -61,13 +67,18 @@ export function Tasbih({ daftar = semuaZikir }: { daftar?: Zikir[] }) {
         Bacaan
       </label>
       <select id={idPilihan} className="pilihan" value={zikir.id} onChange={(e) => ganti(e.target.value)}>
-        {daftar.map((z) => (
+        {diLuarDaftar && (
+          <option value={zikir.id} hidden>
+            {zikir.judul}
+          </option>
+        )}
+        {pilihan.map((z) => (
           <option key={z.id} value={z.id}>
             {z.judul}
           </option>
         ))}
       </select>
-      <TeksZikir key={`teks-${zikir.id}`} zikir={zikir} />
+      {adalahZikir(zikir) && <TeksZikir key={`teks-${zikir.id}`} zikir={zikir} />}
       <Penghitung
         key={`hitung-${zikir.id}`}
         zikir={zikir}
@@ -75,7 +86,7 @@ export function Tasbih({ daftar = semuaZikir }: { daftar?: Zikir[] }) {
         onTambah={onTambah}
         onUlang={() => simpanHitungan(ulang(hitungan, hariIni))}
       />
-      <SumberZikir zikir={zikir} />
+      {adalahZikir(zikir) && <SumberZikir zikir={zikir} />}
     </div>
   )
 }

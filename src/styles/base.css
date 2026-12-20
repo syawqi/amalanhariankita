@@ -59,7 +59,7 @@ input[type='radio']:not(:disabled) {
 }
 
 :focus-visible {
-  outline: 3px solid var(--warna-aksen-teks);
+  outline: var(--cincin-fokus);
   outline-offset: 2px;
   border-radius: var(--sudut-kecil);
 }
@@ -83,7 +83,7 @@ input[type='radio']:not(:disabled) {
   align-items: center;
   justify-content: center;
   gap: var(--jarak-2);
-  min-height: 44px;
+  min-height: var(--target-sentuh);
   padding: var(--jarak-2) var(--jarak-3);
   border-radius: var(--sudut-kecil);
   font: inherit;
@@ -104,7 +104,7 @@ input[type='radio']:not(:disabled) {
 }
 
 .tombol-kecil {
-  min-width: 44px;
+  min-width: var(--target-sentuh);
   padding: var(--jarak-1) var(--jarak-3);
   font-size: 0.9375rem;
 }
@@ -113,7 +113,7 @@ input[type='radio']:not(:disabled) {
 .tombol-garis:hover,
 .tombol-kecil:hover {
   text-decoration: underline;
-  text-underline-offset: 4px;
+  text-underline-offset: var(--geser-garis-bawah);
 }
 
 .tombol-garis:hover,
@@ -161,7 +161,7 @@ input[type='radio']:not(:disabled) {
 
 .daftar-baris :where(a, button) {
   display: flex;
-  min-height: 44px;
+  min-height: var(--target-sentuh);
   padding: var(--jarak-3) var(--jarak-1);
   color: var(--warna-teks);
   text-decoration: none;
@@ -190,7 +190,7 @@ input[type='radio']:not(:disabled) {
 
 .daftar-baris :where(a, button):hover .baris-nama {
   text-decoration: underline;
-  text-underline-offset: 4px;
+  text-underline-offset: var(--geser-garis-bawah);
 }
 
 .baris-ket {
@@ -223,7 +223,7 @@ input[type='radio']:not(:disabled) {
 
 .ayat-catatan summary:hover {
   text-decoration: underline;
-  text-underline-offset: 4px;
+  text-underline-offset: var(--geser-garis-bawah);
 }
 
 .ayat-catatan p {
@@ -243,7 +243,7 @@ input[type='radio']:not(:disabled) {
 
 .kolom-cari input {
   width: 100%;
-  min-height: 44px;
+  min-height: var(--target-sentuh);
   padding: var(--jarak-2) var(--jarak-3);
   border: 1px solid var(--warna-teks-redup);
   border-radius: var(--sudut-kecil);
@@ -302,7 +302,7 @@ input[type='radio']:not(:disabled) {
 }
 
 .tidak-ditemukan a {
-  min-height: 44px;
+  min-height: var(--target-sentuh);
 }
 
 .kosong {
@@ -328,7 +328,7 @@ input[type='radio']:not(:disabled) {
   z-index: 10;
   display: flex;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--target-sentuh);
   padding: var(--jarak-2) var(--jarak-3);
   background: var(--warna-permukaan);
   color: var(--warna-aksen-teks);
@@ -354,7 +354,7 @@ input[type='radio']:not(:disabled) {
   display: inline-flex;
   align-items: center;
   gap: var(--jarak-1);
-  min-height: 44px;
+  min-height: var(--target-sentuh);
   padding: 0 var(--jarak-2);
   margin-right: calc(-1 * var(--jarak-2));
   border-radius: var(--sudut-pil);
@@ -367,7 +367,7 @@ input[type='radio']:not(:disabled) {
   color: var(--warna-teks);
   background: var(--warna-permukaan);
   text-decoration: underline;
-  text-underline-offset: 4px;
+  text-underline-offset: var(--geser-garis-bawah);
 }
 
 .tautan-sumber:active {
@@ -402,7 +402,8 @@ input[type='radio']:not(:disabled) {
   padding: var(--isi-atas) var(--jarak-3) calc(var(--tinggi-bilah-bawah) + env(safe-area-inset-bottom) + var(--jarak-5));
 }
 
-.isi:focus {
+.isi:focus,
+.isi h1:focus {
   outline: none;
 }
 
@@ -420,7 +421,7 @@ input[type='radio']:not(:disabled) {
 .bilah-bawah a {
   flex: 1 1 0;
   max-width: 7rem;
-  min-height: 44px;
+  min-height: var(--target-sentuh);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -438,7 +439,7 @@ input[type='radio']:not(:disabled) {
 .bilah-bawah a:hover {
   color: var(--warna-teks);
   text-decoration: underline;
-  text-underline-offset: 4px;
+  text-underline-offset: var(--geser-garis-bawah);
 }
 
 .bilah-bawah a:active {

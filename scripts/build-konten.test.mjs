@@ -2,12 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FOLDER_BAWAAN, gabungKonten, ubahKartu, ubahReel } from './build-konten.mjs';
+import { gabungKonten, ubahKartu, ubahReel } from './build-konten.mjs';
 
 const konten = JSON.parse(readFileSync('src/data/konten.json', 'utf8'));
-const folderKonten = process.env.KONTEN || FOLDER_BAWAAN;
-const adaFolderKonten = existsSync(folderKonten);
-const tanpaFolder = adaFolderKonten ? false : `folder konten tidak ada: ${folderKonten}`;
+const folderKonten = process.env.KONTEN;
+const tanpaFolder =
+  folderKonten === undefined
+    ? 'KONTEN tidak diisi: beri jalur folder konten akun (KONTEN=<folder> npm run test:scripts) untuk uji ini'
+    : existsSync(folderKonten)
+      ? false
+      : `folder konten tidak ada: ${folderKonten}`;
 const surah = (id) => JSON.parse(readFileSync(`public/quran-kemenag/${id}.json`, 'utf8'));
 
 const kartuContoh = {

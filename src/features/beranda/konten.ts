@@ -69,7 +69,7 @@ export function formatTanggal(tanggal: string, denganHari = false): string {
   }).format(tanggalSetempat(tanggal))
 }
 
-export function formatBulan(tanggal: string): string {
+function formatBulan(tanggal: string): string {
   return new Intl.DateTimeFormat('id-ID', { month: 'long', year: 'numeric' }).format(tanggalSetempat(tanggal))
 }
 

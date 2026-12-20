@@ -53,6 +53,7 @@ function Kompas({ kiblat }: { kiblat: number }) {
           </button>
         </>
       )}
+      {status === 'menunggu' && <p role="status">Menunggu arah dari sensor ponsel…</p>}
       {status === 'aktif' && arah !== null && (
         <>
           <Piringan kiblat={kiblat} arah={arah} />

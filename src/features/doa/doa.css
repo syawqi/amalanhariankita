@@ -12,7 +12,7 @@
 .doa-kelompok a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--target-sentuh);
   padding: 0 0.625rem;
   border-radius: var(--sudut-pil);
   color: var(--warna-teks-redup);
@@ -23,7 +23,7 @@
   color: var(--warna-teks);
   background: var(--warna-permukaan);
   text-decoration: underline;
-  text-underline-offset: 4px;
+  text-underline-offset: var(--geser-garis-bawah);
 }
 
 .doa-kelompok a:active {
@@ -101,11 +101,11 @@
 }
 
 .doa-sumber a {
-  min-height: 44px;
+  min-height: var(--target-sentuh);
   vertical-align: middle;
 }
 
 .doa-kembali {
-  min-height: 44px;
+  min-height: var(--target-sentuh);
   margin-top: var(--jarak-4);
 }

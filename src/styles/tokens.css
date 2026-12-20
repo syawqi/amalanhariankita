@@ -53,6 +53,14 @@
 
   --lebar-baca: 40rem;
   --tinggi-bilah-bawah: 4rem;
+
+  /* Smallest height (and width, for a square control) of anything that is tapped. */
+  --target-sentuh: 44px;
+  /* Gap between text and its hover underline, so the underline clears Latin descenders. */
+  --geser-garis-bawah: 4px;
+  --cincin-fokus: 3px solid var(--warna-aksen-teks);
+  /* The only raised surface: a panel that overlaps the text it adjusts. */
+  --bayangan-panel: 0 6px 20px rgb(0 0 0 / 0.12);
 }
 
 @media (prefers-color-scheme: dark) {

@@ -5,7 +5,7 @@ import { useTersimpan } from '../../lib/store'
 import { Ikon } from '../../ui/Ikon'
 import { TidakDitemukan } from '../../ui/TidakDitemukan'
 import { Ayat } from './Ayat'
-import { alamatAudio, tandaiGagalAudio, useAudioGagal } from './audio'
+import { alamatAudio, lupakanGagalAudio, tandaiGagalAudio, useAudioGagal } from './audio'
 import { ambilSurah, daftarSurah, JUMLAH_SURAH, type SurahFile, type SurahMeta } from './data'
 import { catatTerakhir, daftarBookmark, terakhirDibaca, ubahBookmark } from './penanda'
 import './quran.css'
@@ -70,6 +70,11 @@ function BacaSurah({ meta }: { meta: SurahMeta }) {
     }
   }, [meta.id, percobaan])
 
+  function cobaLagi() {
+    setMuatan({ status: 'memuat' })
+    setPercobaan((n) => n + 1)
+  }
+
   const [tampilanMentah, simpanTampilan] = useTersimpan<unknown>('quran:tampilan', TAMPILAN_AWAL)
   const tampilan = tampilanSah(tampilanMentah)
   const ubahTampilan = (sebagian: Partial<Tampilan>) => simpanTampilan({ ...tampilan, ...sebagian })
@@ -99,6 +104,8 @@ function BacaSurah({ meta }: { meta: SurahMeta }) {
 
   const audio = useRef<HTMLAudioElement>(null)
   const audioGagal = useAudioGagal()
+  // Each surah gets a fresh try: the failure may have been one missing file, not the connection.
+  useEffect(() => lupakanGagalAudio(), [])
   const [diputar, setDiputarState] = useState<number | null>(null)
   const diputarRef = useRef<number | null>(null)
   const setDiputar = useCallback((nomor: number | null) => {
@@ -136,6 +143,7 @@ function BacaSurah({ meta }: { meta: SurahMeta }) {
   }, [muatan.status, ayatSasaran])
 
   // Saves the top-most visible ayah once it has stayed on top for a second, so scrolling past does not write.
+  // Ayah 1 on top is not saved: opening a surah to look at it must not replace the place read before.
   useEffect(() => {
     const wadah = daftarAyat.current
     if (muatan.status !== 'siap' || !wadah || typeof IntersectionObserver === 'undefined') return
@@ -155,7 +163,7 @@ function BacaSurah({ meta }: { meta: SurahMeta }) {
         if (teratas === calon) return
         calon = teratas
         clearTimeout(timer)
-        if (teratas === null || teratas === tercatat) return
+        if (teratas === null || teratas === 1 || teratas === tercatat) return
         timer = setTimeout(() => {
           catatTerakhir(meta.id, teratas)
           tercatat = teratas
@@ -195,7 +203,7 @@ function BacaSurah({ meta }: { meta: SurahMeta }) {
         </div>
         {audioGagal && (
           <p className="catatan-audio" role="status">
-            Audio butuh internet. Tombol putar disembunyikan sampai perangkat tersambung lagi.
+            Audio tidak bisa dimuat saat ini. Tombol putar muncul lagi saat surah lain dibuka atau perangkat tersambung kembali.
           </p>
         )}
         {panelBuka && (
@@ -257,10 +265,7 @@ function BacaSurah({ meta }: { meta: SurahMeta }) {
               ? 'Surah ini belum tersimpan di perangkat. Sambungkan ke internet, lalu coba lagi.'
               : 'Berkas surah ini tidak bisa dibaca.'}
           </p>
-          <button type="button" className="tombol-utama" onClick={() => {
-              setMuatan({ status: 'memuat' })
-              setPercobaan((n) => n + 1)
-            }}>
+          <button type="button" className="tombol-utama" onClick={cobaLagi}>
             Coba lagi
           </button>
         </div>

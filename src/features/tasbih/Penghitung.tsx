@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 import { Ikon } from '../../ui/Ikon'
 import { useSiaranTenang } from './siaran'
-import type { Zikir } from './zikir'
+import { adalahZikir, type PilihanTasbih } from './hitung'
 
 const KELILING_CINCIN = 2 * Math.PI * 46
 
-type Props = { zikir: Zikir; jumlah: number; onTambah(): void; onUlang(): void }
+type Props = { zikir: PilihanTasbih; jumlah: number; onTambah(): void; onUlang(): void }
 
-function kalimatTarget(jumlah: number, target: number): string {
-  return jumlah >= target ? `Sudah ${jumlah} dari ${target}` : `Target dari sumber: ${target} kali`
+// A built-in count has no source, so its target is not credited to one.
+function kalimatTarget(jumlah: number, target: number, dariSumber: boolean): string {
+  if (jumlah >= target) return `Sudah ${jumlah} dari ${target}`
+  return dariSumber ? `Target dari sumber: ${target} kali` : `Target: ${target} kali`
 }
 
 function Cincin({ jumlah, target }: { jumlah: number; target: number | null }) {
@@ -38,7 +40,7 @@ export function Penghitung({ zikir, jumlah, onTambah, onUlang }: Props) {
   const tombolBatal = useRef<HTMLButtonElement>(null)
   const [bertanya, setBertanya] = useState(false)
 
-  const pesan = tercapai ? kalimatTarget(jumlah, target) : `Hitungan ${jumlah}`
+  const pesan = tercapai ? kalimatTarget(jumlah, target, adalahZikir(zikir)) : `Hitungan ${jumlah}`
   const diumumkan = useSiaranTenang(pesan, target !== null && jumlah === target)
 
   useEffect(() => {
@@ -64,7 +66,7 @@ export function Penghitung({ zikir, jumlah, onTambah, onUlang }: Props) {
       <p className="hanya-pembaca-layar" aria-live="polite" aria-atomic="true">
         {diumumkan}
       </p>
-      {target !== null && <p className="target">{kalimatTarget(jumlah, target)}</p>}
+      {target !== null && <p className="target">{kalimatTarget(jumlah, target, adalahZikir(zikir))}</p>}
 
       {bertanya ? (
         <div className="konfirmasi" role="group" aria-label="Ulang hitungan">

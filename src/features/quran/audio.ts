@@ -5,7 +5,7 @@ export function alamatAudio(surah: number, ayat: number): string {
   return `https://verses.quran.com/Alafasy/mp3/${kode}.mp3`
 }
 
-// One failure hides the play buttons on every surah until the device is back online.
+// One failure hides the play buttons until another surah is opened or the device is back online.
 let gagal = false
 const pendengar = new Set<() => void>()
 

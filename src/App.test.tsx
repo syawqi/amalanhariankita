@@ -78,3 +78,35 @@ it('shows a not-found page with the navigation for an unknown address', async ()
   expect(screen.getByRole('navigation', { name: 'Navigasi utama' })).toBeInTheDocument()
   expect(screen.getByRole('link', { name: 'Kembali ke Beranda' })).toHaveAttribute('href', '#/')
 })
+
+describe('route changes for screen readers', () => {
+  it('names the tab after the page heading', async () => {
+    render(<App />)
+    await waitFor(() => expect(document.title).toBe('Hari ini · Ayat Ayat Motivasi'))
+    await userEvent.click(screen.getByRole('link', { name: 'Tasbih' }))
+    expect(document.title).toBe('Tasbih · Ayat Ayat Motivasi')
+    await userEvent.click(screen.getByRole('link', { name: "Qur'an" }))
+    expect(document.title).toBe("Baca Al-Qur'an · Ayat Ayat Motivasi")
+  })
+
+  it('names an unknown address as not found', async () => {
+    window.location.hash = '#/apa-saja'
+    render(<App />)
+    await waitFor(() => expect(document.title).toBe('Halaman tidak ditemukan · Ayat Ayat Motivasi'))
+  })
+
+  it('moves focus to the new page heading, but not on first load', async () => {
+    render(<App />)
+    expect(screen.getByRole('heading', { level: 1 })).not.toHaveFocus()
+    await userEvent.click(screen.getByRole('link', { name: 'Tasbih' }))
+    expect(screen.getByRole('heading', { level: 1, name: 'Tasbih' })).toHaveFocus()
+  })
+
+  it('leaves focus to the reader when the link names an ayah', async () => {
+    render(<App />)
+    await userEvent.click(screen.getByRole('link', { name: 'Tasbih' }))
+    window.location.hash = '#/quran/1?ayat=3'
+    await waitFor(() => expect(screen.getByRole('link', { name: "Qur'an" })).toHaveAttribute('aria-current', 'page'))
+    expect(screen.getByRole('heading', { level: 1 })).not.toHaveFocus()
+  })
+})

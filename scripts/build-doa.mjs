@@ -116,8 +116,10 @@ export function bacaanQuran(entri, ambilSurah, daftarSurah) {
 /** The shape src/features/tasbih/zikir.ts reads. Parts are joined one per line. */
 export function keZikir(bacaan) {
   const gabung = (k) => bacaan.bagian.map((b) => b[k]).join('\n');
+  // The group lets the Tasbih picker list zikir only; other readings open there from their own page.
   return {
     id: bacaan.id,
+    kelompok: bacaan.kelompok,
     judul: bacaan.judul,
     arab: gabung('arab'),
     latin: gabung('latin'),

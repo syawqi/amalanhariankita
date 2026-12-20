@@ -8,6 +8,10 @@ const CHROME_IPHONE =
   'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/126.0.6478.153 Mobile/15E148 Safari/604.1'
 const FIREFOX_IPHONE =
   'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) FxiOS/127.0 Mobile/15E148 Safari/605.1.15'
+const EDGE_IPHONE =
+  'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 EdgiOS/126.2592.86 Mobile/15E148 Safari/605.1.15'
+const OPERA_IPHONE =
+  'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 OPiOS/16.0.15.124050 Mobile/15E148 Safari/9537.53'
 const MAC = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15'
 
 function aturPerangkat(ua: string, sentuhan = 0) {
@@ -31,7 +35,12 @@ describe('kondisiIos', () => {
     expect(kondisiIos()).toBe('dalam-aplikasi')
   })
 
-  it.each([['Chrome', CHROME_IPHONE], ['Firefox', FIREFOX_IPHONE]])('sends %s on iOS to Safari', (_nama, ua) => {
+  it.each([
+    ['Chrome', CHROME_IPHONE],
+    ['Firefox', FIREFOX_IPHONE],
+    ['Edge', EDGE_IPHONE],
+    ['Opera', OPERA_IPHONE],
+  ])('sends %s on iOS to Safari', (_nama, ua) => {
     aturPerangkat(ua)
     expect(kondisiIos()).toBe('dalam-aplikasi')
   })

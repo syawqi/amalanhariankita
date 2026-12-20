@@ -54,8 +54,8 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: var(--target-sentuh);
+  height: var(--target-sentuh);
   margin: calc(-1 * var(--jarak-2)) calc(-1 * var(--jarak-3)) calc(-1 * var(--jarak-2)) 0;
   border: 0;
   border-radius: var(--sudut-pil);

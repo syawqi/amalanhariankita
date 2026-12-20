@@ -114,6 +114,16 @@ it('hides the download button when every surah is already stored', async () => {
   expect(screen.queryByRole('button', { name: 'Unduh untuk luring' })).not.toBeInTheDocument()
 })
 
+it('offers to continue from the last-read ayah, and nothing when there is none', async () => {
+  const pertama = tampilkan()
+  expect(screen.queryByRole('link', { name: /Lanjutkan membaca/ })).not.toBeInTheDocument()
+  pertama.unmount()
+
+  localStorage.setItem('aam:quran:terakhir', JSON.stringify({ surah: 18, ayat: 40 }))
+  tampilkan()
+  expect(screen.getByRole('link', { name: 'Lanjutkan membaca Al-Kahf, ayat 40' })).toHaveAttribute('href', '/quran/18?ayat=40')
+})
+
 it('lists bookmarked ayahs with links to them, and nothing when there are none', async () => {
   const pertama = tampilkan()
   expect(screen.queryByRole('heading', { name: 'Bookmark' })).not.toBeInTheDocument()

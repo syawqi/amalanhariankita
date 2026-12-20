@@ -1,6 +1,6 @@
 // Every icon is drawn on a 24-unit grid and stroked by <Ikon>; a shape that is also filled names its fill in `isi`:
 // 'penuh' for a solid shape (a bead, a set bookmark), 'lembut' for the one soft tint (the Kaaba's cloth).
-export type Goresan = string | { readonly d: string; readonly isi: 'penuh' | 'lembut' }
+type Goresan = string | { readonly d: string; readonly isi: 'penuh' | 'lembut' }
 
 const manik = (x: number, y: number) => ({ d: `M${x - 0.8} ${y}a.8.8 0 1 0 1.6 0a.8.8 0 1 0-1.6 0`, isi: 'penuh' }) as const
 
@@ -43,7 +43,6 @@ export const IKON = {
   'bookmark-terisi': [{ d: 'M6.5 4.5A1.5 1.5 0 0 1 8 3h8a1.5 1.5 0 0 1 1.5 1.5V21L12 16.5 6.5 21z', isi: 'penuh' }],
   unduh: ['M12 3.5v12', 'M7 10.5l5 5 5-5', 'M5 20h14'],
   tampilan: ['M2 19 7 6l5 13', 'M3.7 14.5h6.6', 'M20.5 16.25a2.75 2.75 0 1 1-5.5 0a2.75 2.75 0 1 1 5.5 0', 'M20.5 13v6'],
-  cari: ['M16.5 10.5a6 6 0 1 1-12 0a6 6 0 1 1 12 0', 'M15 15l5.5 5.5'],
   kembali: ['M19.5 12h-15', 'M10.5 6l-6 6 6 6'],
   catatan: ['M4 5h16', 'M4 9h16', 'M4 13h10', 'M16 11.2 17.6 10v4.6', 'M4 17.5h5', 'M4 21h12'],
   lokasi: ['M12 21.5s-7-6-7-11.5a7 7 0 0 1 14 0c0 5.5-7 11.5-7 11.5z', 'M14.5 10a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0'],
@@ -58,7 +57,6 @@ export const IKON = {
     'M5 9v9.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V9',
     'M10 12.5h4',
   ],
-  info: ['M20.5 12a8.5 8.5 0 1 1-17 0a8.5 8.5 0 1 1 17 0', 'M12 11v5.5', 'M12 7.6v.01'],
   pasang: ['M12 3v12', 'M8 11l4 4 4-4', 'M4 12v6.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V12'],
   tutup: ['M6 6l12 12', 'M18 6 6 18'],
   sumber: ['M2.5 20h19', 'M3.5 20V5h4v15', 'M10 20V8h4v12', 'M18 20 15.2 9.6l3.4-.9 2.8 10.4'],

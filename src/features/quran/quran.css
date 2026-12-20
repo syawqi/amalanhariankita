@@ -15,6 +15,11 @@
 
 /* List screen */
 
+.lanjutkan-membaca {
+  min-height: var(--target-sentuh);
+  margin-bottom: var(--jarak-4);
+}
+
 .unduh-luring {
   margin-bottom: var(--jarak-5);
 }
@@ -53,7 +58,7 @@
 .bookmark a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--target-sentuh);
 }
 
 .baris-surah {
@@ -99,7 +104,7 @@
 }
 
 .surah-bilah-baris a {
-  min-height: 44px;
+  min-height: var(--target-sentuh);
 }
 
 /* The panel overlaps the text it adjusts, so it gets the one shadow on this screen to read as raised. */
@@ -109,7 +114,7 @@
   background: var(--warna-permukaan);
   border: 1px solid var(--warna-garis);
   border-radius: var(--sudut-sedang);
-  box-shadow: 0 6px 20px rgb(0 0 0 / 0.12);
+  box-shadow: var(--bayangan-panel);
 }
 
 .panel-tampilan fieldset {
@@ -132,7 +137,7 @@
   display: flex;
   align-items: center;
   gap: var(--jarak-2);
-  min-height: 44px;
+  min-height: var(--target-sentuh);
 }
 
 .panel-tampilan input {
@@ -201,12 +206,8 @@
   padding: var(--jarak-4) 0 var(--jarak-5);
 }
 
-.ayat:focus {
-  outline: none;
-}
-
+/* The shared focus ring, set a little further out around a whole ayah block. */
 .ayat:focus-visible {
-  outline: 3px solid var(--warna-aksen-teks);
   outline-offset: 4px;
 }
 
@@ -248,7 +249,7 @@
 .surah-lain a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--target-sentuh);
 }
 
 .surah-lain a:last-child {

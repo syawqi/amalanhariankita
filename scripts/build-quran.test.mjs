@@ -1,12 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { ubahSurah } from './build-quran.mjs';
 
 const meta = JSON.parse(readFileSync('src/data/surah.json', 'utf8'));
 
-test('keeps Arabic and translation byte-identical', () => {
-  const src = JSON.parse(readFileSync('data-src/quran-json-kemenag/surah/94.json', 'utf8'));
+// data-src/ is not in git: a fresh clone gets it by cloning the source repository (see README).
+const SURAH_SUMBER = 'data-src/quran-json-kemenag/surah/94.json';
+const tanpaSumber = existsSync(SURAH_SUMBER) ? false : `sumber tidak ada: ${SURAH_SUMBER} (lihat README, "Data Al-Qur'an")`;
+
+test('keeps Arabic and translation byte-identical', { skip: tanpaSumber }, () => {
+  const src = JSON.parse(readFileSync(SURAH_SUMBER, 'utf8'));
   const out = ubahSurah(src);
   assert.equal(out.a.length, 8);
   src.forEach((s, i) => { assert.equal(out.a[i], s.arabic); assert.equal(out.t[i], s.translation); assert.equal(out.l[i], s.latin); });

@@ -1,7 +1,7 @@
 import { baca, tulis } from '../../lib/store'
 import { daftarSurah } from './data'
 
-export type Posisi = { surah: number; ayat: number }
+type Posisi = { surah: number; ayat: number }
 
 const KUNCI_TERAKHIR = 'quran:terakhir'
 const KUNCI_BOOKMARK = 'quran:bookmark'
@@ -26,10 +26,9 @@ export function catatTerakhir(surah: number, ayat: number): void {
 export function daftarBookmark(): Posisi[] {
   const nilai = baca<unknown>(KUNCI_BOOKMARK, [])
   if (!Array.isArray(nilai)) return []
-  return nilai
-    .filter(posisiSah)
-    .map(({ surah, ayat }) => ({ surah, ayat }))
-    .sort((a, b) => a.surah - b.surah || a.ayat - b.ayat)
+  const unik = new Map<string, Posisi>()
+  for (const p of nilai.filter(posisiSah)) unik.set(`${p.surah}:${p.ayat}`, { surah: p.surah, ayat: p.ayat })
+  return [...unik.values()].sort((a, b) => a.surah - b.surah || a.ayat - b.ayat)
 }
 
 export function ubahBookmark(surah: number, ayat: number): void {

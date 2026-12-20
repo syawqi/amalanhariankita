@@ -1,6 +1,7 @@
 [
  {
   "id": "shalawat-ibrahimiyah",
+  "kelompok": "sholawat",
   "judul": "Shalawat Ibrahimiyah",
   "arab": "اَللّٰهُمَّ صَلِّ عَلٰى سَيِّدِنَا مُحَمَّدٍ وَعَلٰى اٰلِ سَيِّدِنَا مُحَمَّدٍ كَمَا صَلَّيْتَ عَلٰى سَيِّدِنَا إِبْرَاهِيْمَ وَعَلٰى اٰلِ سَيِّدِنَا إِبْرَاهِيْمَ وَ بَارِكْ عَلٰى سَيِّدِنَا مُحَمَّدٍ وَعَلٰى اٰلِ سَيِّدِنَا مُحَمَّدٍ كَمَا بَارَكْتَ عَلٰى سَيِّدِنَا إِبْرَاهِيْمَ وَعَلٰى اٰلِ سَيِّدِنَا إِبْرَاهِيْمَ فِي الْعَالَمِيْنَ إِنَّكَ حَمِيْدٌ مَجِيْدٌ",
   "latin": "Allâhumma shalli ‘alâ sayyidinâ Muḫammad wa ‘alâ âli sayyidinâ Muḫammad kamâ shallaita ‘alâ sayyidinâ Ibrâhîm wa ‘alâ âli sayyidinâ Ibrâhîm. Wa bârik ‘alâ sayyidinâ Muḫammad wa ‘alâ âli sayyidinâ Muḫammad kamâ bârakta ‘alâ sayyidinâ Ibrâhim wa ‘alâ âli sayyidinâ Ibrâhîm. Fil ‘âlamîna innaka ḫamîdum majîd",
@@ -11,6 +12,7 @@
  },
  {
   "id": "shalawat-badar",
+  "kelompok": "sholawat",
   "judul": "Shalawat Badar",
   "arab": "صَلَاةُ اللهِ سَلَامُ اللهِ ۞ عَلَى طٰـهَ رَسُـوْلِ اللهِ\nصَلَاةُ اللهِ سَلَامُ اللهِ ۞ عَلَى يٰسۤ حَــبِيْبِ اللهِ\nتَوَسَّلْنَــــا بِبِسْــــمِ اللّٰهِ ۞ وَبِالْـهَادِيْ رَسُـوْلِ اللهِ\nوَ كُلِّ مُجَــــــاهِـدٍ لِلّٰهِ ۞ بِأَهْـلِ الْبَـدْرِ يَـــا اَللهُ\nإِلٰهِيْ سَـــلِّمِ الْأُمَّــــةَ ۞ مِنَ الْاٰفَـاتِ وَالنِّـقْـمَةِ\nوَمِنْ هَـمٍّ وَمِنْ غُمَّةٍ ۞ بِأَهْـــلِ الْبَدْرِ يَا اَللهُ\nإِلٰهِيْ نَجِّنَا وَاكْشِفْ ۞ جَـمِيْعَ أَذِيَّــةٍ وَاصْرِفْ\nمَكَائِدَ الْعِدَا وَالْطُـفْ ۞ بِأَهْـــلِ الْبَدْرِ يَا اَللهُ\nإِلٰهِيْ نَـفِّسِ الْـكُـرَبَا ۞ مِنَ الْعَـــاصِيْنَ وَالْعَطْـبَا\nوَكُلِّ بَلِيَّـةٍ وَوَبَـــا ۞ بِأَهْـــلِ الْبَدْرِ يَا اَللهُ\nفَكَمْ مِنْ رَحْمَةٍ حَصَلَتْ ۞ وَكَـمْ مِنْ ذِلَّةٍ فَصَلَتْ\nوَكَـمْ مِنْ نِعْمَةٍ وَصَلَتْ ۞ بِأَهْـــلِ الْبَدْرِ يَا اَللهُ\nوَكَمْ أَغْنَيْتَ ذَالْعُمْرِ ۞ وَكَـمْ أَوْلَيْتَ ذَاالْفَقْــرِ\nوَكَـــمْ عَـافَـيْتَ ذَاالْوِزْرِ ۞ بِأَهْـــلِ الْبَدْرِ يَا اَللهُ\nلَقَدْ ضَــاقَتْ عَلَى الْقَـلْبِ ۞ جَمِيْعَ الْأَرْضِ مَعْ رَحْبِ\nفَانْـجُ مِنَ الْبَلَا الصَّعْبِ ۞ بِأَهْـــلِ الْبَدْرِ يَا اَللهُ\nأَتَيْنَــــــا طَالِبِي الرِّفْقِ ۞ وَجُـلِّ الْخَـيْرِ وَالسَّـعْدِ\nفَوَسِّـعْ مِنْحَــةَ الْأَيْدِيْ ۞ بِأَهْـــلِ الْبَدْرِ يَا اَللهُ\nفَــلَا تَرْدُدْ مَـعَ الْخَـيْبَةِ ۞ بَلِ اجْعَلْنَــا عَلَى الطَّيْبَةِ\nأَيَا ذَاالْعِـــزِّ وَالْهَـيْبَـــةِ ۞ بِأَهْـــلِ الْبَدْرِ يَا اَللهُ\nوَ إِنْ تَرْدُدْ فَمَنْ نَــأْتِيْ ۞ بِنَيـْلِ جَمِيْعِ حَاجَاتِيْ\nأَيَا جَـــالِيْ الْمُلِـمَّاتِ ۞ بِأَهْـــلِ الْبَدْرِ يَا اَللهُ\nإِلٰهِيْ اغْفِــرْ وَأَ كْرِمْنَا ۞ بِـنَيـْلِ مَطَالِبٍ مِنَّا\nوَدَفْـعِ مَسَــــاءَةٍ عَـنَّـــا ۞ بِأَهْـــلِ الْبَدْرِ يَا اَللهُ\nإِلٰهِيْ أَنْتَ ذُوْ لُطْـفٍ ۞ وَذُوْ فَـضْلٍ وَذُوْ عَطْـفٍ\nوَكَمْ مِنْ كُــرْبَةٍ تَنْفِيْ ۞ بِأَهْـــلِ الْبَدْرِ يَا اَللهُ\nوَصَـلِّ عَلَى النَّبِيِّ الْبَرِّ ۞ بِلَا عَـدٍّ وَلَا حَـصْـرٍ\nوَاٰلِ سَـــــــادَةٍ غُـــــــرٍّ ۞ بِأَهْـــلِ الْبَدْرِ يَا اَللهُ",
   "latin": "Shalâtullâh salâmullâh ۞ ‘alâ thâha rasûlillâh\nShalâtullâh salâmullâh ۞ ‘alâ yâsîn habîbillâh\nTawassalnâ bi bismillâh ۞ wabil hâdi rasûlillâh\nWakulli mujâhidin lillâh ۞ bi ahlil badri yâ allâh\nIlâhi sallimil ummah ۞ minal âfâti wan niqmah\nWamin hammin wa min ghummah ۞ bi ahlil badri yâ allâh\nIlâhi najjinâ waksyif ۞ jamî‘a adziyyatin washrif\nMakâ'idal ‘idâ walthuf ۞ bi ahlil badri yâ allâh\nIlâhi naffisil kurbâ ۞ minal ‘âshîna wal athbâ\nWa kulli baliyyatin wa wabâ ۞ bi ahlil badri yâ allâh\nFakam min raḫmatin ḫashalat ۞ wa kam min dzillatin fashalat\nWa kam min ni’matin washalat ۞ bi ahlil badri yâ allâh\nWa kam aghnaita dzal ‘umri ۞ wa kam aulaita dzal faqri\nWa kam ‘âfaita dzil wizri ۞ bi ahlil badri yâ allâh\nLaqad dlâqat ‘alal qalbi ۞ jamî’al ardli ma‘ raḫbi\nFanju minal balâsh sha‘bi ۞ bi ahlil badri yâ allâh\nAtainâ thâlibir rifqi ۞ wajullil khairi was sa‘di\nFawassi’ minḫatal aidî ۞ bi ahlil badri yâ allâh\nFalâ tardud ma‘al khaibah ۞ balij‘alnâ ‘alath thaibah\nAyâ dzal ‘izzi wal haibah ۞ bi ahlil badri yâ allâh\nWa in tardud faman na’tî ۞ bi naili jamî’i hâjâti\nAyâ jâlil mulimmâti ۞ bi ahlil badri yâ allâh\nIlâhi-ghfir wa akrimnâ ۞ bi naili mathâlibin minnâ\nWadaf‘i masâ'atin ‘annâ ۞ bi ahlil badri yâ allâh\nIlâhî anta dzû luthfin ۞ wadzû fadllin wadzû ‘athfin\nWa kam min kurbatin tanfî ۞ bi ahlil badri yâ allâh\nWa shalli ‘alan nabiyyil barri ۞ bilâ ‘addin walâ ḫashrin\nWa âli sâdatin ghurrin ۞ bi ahlil badri yâ allâh",
@@ -21,6 +23,7 @@
  },
  {
   "id": "shalawat-nariyah",
+  "kelompok": "sholawat",
   "judul": "Shalawat Nariyah",
   "arab": "اَللّٰهُمَّ صَلِّ صَلَاةً كَامِلَةً وَسَلِّمْ سَلَامًا تَامًّا عَلىٰ سَيِّدِنَا مُحَــمَّدٍ ࣙالَّذِيْ تَنْحَلُّ بِهِ الْعُقَدُ وَتَنْفَرِجُ بِهِ الْكُرَبُ وَتُقْضٰى بِهِ الْحَوَائِجُ وَتُنَالُ بِهِ الرَّغَائِبُ وَحُسْنُ الْخَوَاتِمِ وَيُسْتَسْقَى الْغَمَامُ بِوَجْهِهِ الْكَرِيْمِ وَعَلى اٰلِهِ وَصَحْبِهِ فِيْ كُلِّ لَمْحَةٍ وَ نَفَسٍ بِعَدَدِ كُلِّ مَعْلُوْمٍ لَكَ",
   "latin": "Allâhumma shalli shalâtan kâmilatan wa sallim salâman tâmman `alâ sayyidinâ Muḫammadinil-ladzi tanḫallu bihil-`uqadu wa tanfariju bihil-kurabu wa tuqdlâ bihil-ḫawâiju wa tunâlu bihir-raghâ’ibu wa ḫusnul-khawâtimi wa yustasqal-ghamâmu biwajhihil-karîmi wa `alâ âlihi wa shaḫbihi fî kulli lamḫatin wa nafasin bi`adadi kulli ma`lûmilak(a).",
@@ -31,6 +34,7 @@
  },
  {
   "id": "shalawat-munjiyat",
+  "kelompok": "sholawat",
   "judul": "Shalawat Munjiyat",
   "arab": "اَللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ صَلَاةً تُنْجِيْنَا بِهَا مِنْ جَمِيْعِ الْأَهْوَالِ وَالْاٰفَاتِ وَتَقْضِيْ لَنَا بِهَا جَمِيعَ الْحَاجَاتِ وَتُطَهِّرُنَا بِهَا مِنْ جَمِيْعِ السَّيِّئَاتِ وَتَرْفَعُنَا بِهَا عِنْدَكَ أَعْلَى الدَّرَجَاتِ وَتُبَلِّغُنَا بِهَـــا أَقْصَى الْغَايَاتِ مِنْ جَمِيْعِ الْخَيْرَاتِ فِى الْحَيَاةِ وَبَعْدَ الْمَمَـــاتِ",
   "latin": "Allâhumma shalli `ala sayyidinâ Muhammadin shalâtan tunjînâ bihâ min jamî`il-ahwâli wal-âfâti wa taqdî lanâ bihâ jamî’al-ḫâjâti wa tuthahhirunâ bihâ min jamî`is-sayyi’ati wa tarfa`unâ bihâ `indaka a`lad-darajâti wa tuballighunâ bihâ aqshal-ghâyâti min jamî`il-khairâti fil-ḫayâti wa ba`dal-mamât(i).",
@@ -41,6 +45,7 @@
  },
  {
   "id": "shalawat-thibbil-qulub",
+  "kelompok": "sholawat",
   "judul": "Shalawat Thibbil Qulub",
   "arab": "اَللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ طِبِّ الْقُلُوْبِ وَدَوَائِهَا وَعَافِيَةِ الْأَبْدَانِ وَشِفَائِهَا وَنُوْرِ الْأَبْصَارِ وَضِيَائِهَا وَقُوْتِ الْأَرْوَاحِ وَغِذَائِهَا وَعَلَى اٰلِهِ وَصَحْبِهِ وَسَلِّمْ",
   "latin": "Allâhumma shalli `alâ sayyidinâ Muḫammadin thibbil qulûbi wa dawâihâ wa `âfiyatil abdâni wa syifâihâ wa nûril abshâri wa dliyâ-ihâ wa qûtil arwâḫi wa ghidzâihâ wa `alâ âlihî wa shaḫbihî wa sallim.",
@@ -51,6 +56,7 @@
  },
  {
   "id": "shalawat-fatih",
+  "kelompok": "sholawat",
   "judul": "Shalawat Fatih",
   "arab": "اَللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ ࣙالْفَاتِحِ لِمَا أُغْلِقَ، وَالْخَاتِمِ لِمَا سَبَقَ، نَاصِرِ الْحَقِّ بِالْحَقِّ، وَالْهَادِيْ إِلَى صِرَاطِكَ الْمُسْتَقِيْمِ، وَعَلَى اٰلِهِ وَصَحْبِهِ حَقَّ قَدْرِهِ وَمِقْدَارِهِ الْعَظِيْمِ",
   "latin": "Allâhumma shalli ‘alâ sayyidinâ Muḫammadinil-fâtiḫi limâ ughliqa, wal-khâtimi limâ sabaqa, nâshiril-ḫaqqi bil-ḫaqqi wal-hâdî ila shirâthikal-mustaqîm(i), wa ‘alâ âlihi wa shaḫbihi ḫaqqa qadrihi wa miqdârihil ‘adhîm(i)",
@@ -61,6 +67,7 @@
  },
  {
   "id": "shalawat-nuril-anwar",
+  "kelompok": "sholawat",
   "judul": "Shalawat Nuril Anwar",
   "arab": "اَللّٰهُمَّ صَلِّ عَلَى نُوْرِ الْأَنْوَارِ وَسِرِّ الْأَسْرَارِ وَتِرْيَاقِ الْأَغْيَارِ وَمِفْتَاحِ بَابِ الْيَسَارِ سَيِّدِنَا وَمَوْلَانَا مُحَمَّدٍ ࣙالْمُخْتَارِ وَاٰلِهِ الْأَطْهَارِ وَأَصْحَابِهِ الْأَخْيَارِ عَدَدَ نِعَمِ اللّٰهِ وَإِفْضَالِهِ",
   "latin": "Allâhumma shalli ‘alâ nûril anwâr wa sirril asrâr wa tiryâqil aghyâr wa miftâḫi bâbil yasâr sayyidinâ wa maulânâ muḫammadin il mukhtâr wa âlihil ath-hâr wa ash-ḫâbihil akhyâr ‘adada ni’amillâhi wa ifdlâlih",
@@ -71,6 +78,7 @@
  },
  {
   "id": "shalawat-asyghil",
+  "kelompok": "sholawat",
   "judul": "Shalawat Asyghil",
   "arab": "اَللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ وَأَشْغِلِ الظَّالِمِيْنَ بِالظَّالِمِيْنَ وَأَخْرِجْنَا مِنْ بَيْنِهِمْ سَالِمِيْنَ وَعَلَى اٰلِهِ وَصَحْبِهِ أَجْمِعِيْنَ",
   "latin": "Allâhumma shalli ‘alâ sayyidinâ Muḫammadin wa asyghilidh dhâlimîn(a) bidh dhâlimîn(a), wa akhrijnâ min bainihim sâlimîn(a) wa ‘alâ âlihi washaḫbihi ajma‘în(a)",
@@ -81,6 +89,7 @@
  },
  {
   "id": "shalawat-tarhim",
+  "kelompok": "sholawat",
   "judul": "Shalawat Tarhim",
   "arab": "الصَّلَاةُ وَالسَّلَامُ عَلَيْكَ ۞ يَا إِمَامَ الْمُجَاهِدِيْنَ ۞ يَا رَسُوْلَ اللهِ\nالصَّلَاةُ وَالسَّلَامُ عَلَيْكَ ۞ يَا نَاصِرَ الْهُدَى ۞ يَا خَيْرَ خَلْقِ اللهِ\nالصَّلَاةُ وَالسَّلَامُ عَلَيْكَ ۞ يَا نَاصِرَ الْحَقِّ يَا رَسُوْلَ اللهِ\nالصَّلَاةُ وَالسَّلَامُ عَلَيْكَ ۞ يَا مَنْ أَسْرَى بِكَ الْمُهَيْمِنُ لَيْلًا\nيَا مَنْ أَسْرَى بِكَ الْمُهَيْمِنُ لَيْلًا نِلْتَ مَا نِلْتَ وَالْأَنَامُ نِيَــــامُ\nوَتَقَدَّمْتَ لِلصَّلَاةِ فَصَلَّى كُلُّ مَنْ فِي السَّمَاءِ وَأَنْتَ الْإِمَامُ\nوَإِلَى الْمُنْتَهَى رُفِعْتَ كَرِيْمًا وَسَمِعْتَ نِدَاءً عَلَيْكَ السَّلَامُ\nيَـا كَرِيْمَ الْأَخْلَاقِ ۞ يَــــــا رَسُوْلَ اللهِ\nصَـلَّى اللهُ عَلَيْكَ ۞ وَعَلَى اٰلِكَ وَأَصْحَابِكَ أَجْمَعِيْنَ",
   "latin": "Ash-shalâtu was-salâmu ‘alâyk, yâ imâmal mujâhidîn yâ Rasûlallâh\nAsh-shalâtu was-salâmu ‘alâyk, yâ nâshiral hudâ yâ khayra khalqillâh\nAsh-shalâtu was-salâmu ‘alâyk, yâ nâshiral haqqi yâ Rasûlallâh\nAsh-shalâtu was-salâmu ‘alâyk, yâ Man asrâ bikal muhayminu laylan\nYâ Man asrâ bikal muhayminu laylan nilta mâ nilta wal-anâmu niyâmu\nWa taqaddamta lish-shalâti fa shallâ kullu man fis-samâ-i wa antal imâmu\nWa ilal muntahâ rufi’ta karîman wa sami‘ta nidâ-an ‘alaykas salâm\nYâ karîmal akhlâq yâ Rasûlallâh\nShallallâhu ‘alayka wa ‘alâ âlika wa ashḫâbika ajma’în",
@@ -91,6 +100,7 @@
  },
  {
   "id": "shalawat-nahdliyah",
+  "kelompok": "sholawat",
   "judul": "Shalawat Nahdliyah",
   "arab": "اَللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ صَلَاةً تُرَغِّبُ وَتُنَشِّطُ\nوَتُحَمِّسُ بِهَا الْجِهَادْ لِإِحْيَاءِ وَإِعْلَاءِ دِيْنِ الْإِسْلَامِ ×٢\nوَإِظْهَارِ شَعَائِرِهِ عَلَى طَرِيْقَةِ جَمْعِيَّةِ نَهْضَةِ الْعُلَمَاءِ ×٢\nوَعَلَى اٰلِهِ وَصَحْبِهِ وَسَلِّم\nاَللّٰهُ اَللّٰهُ اَللّٰهُ اَللّٰهُ\nثَبِّتْ وَانْصُرْ أَهْلَ جَمْعِيَّة\nجَمْعِيَّة نَهْضَةِ الْعُلَمَاءِ، لِإِعْلَاءِ كَلِمَةِ اللّٰهِ ×٢",
   "latin": "Allâhumma shalli ‘alâ sayyidinâ Muḫammad shalâtan turaghghibu wa tunasyithu\nwa tuḫammisu bihal-jihâd li iḫyâ’(i), wa i’lâ-i diinil islâm\nWa idh-hâri sya’âirihi ‘alâ tharîqati jam’iyyah nahdlatil ‘ulamâ’\nWa ‘alâ âlihi wa shaḫbihi wa sallim\nAllâh Allâh Allâhu Allâh\nTsabbit wanshur ahla jam’iyyah\nJam’iyyah nahdlatil ulama, li i‘lâ-i kalimatillâh",
