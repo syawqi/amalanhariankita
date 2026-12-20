@@ -18,6 +18,9 @@ function teksCari(b: Bacaan): string {
   return teks
 }
 
+/** Whether the search narrows the list at all: Arabic letters and punctuation reduce to nothing. */
+export const menyaring = (kata: string) => sederhanakan(kata) !== ''
+
 /** Readings whose title, Latin text or translation contain the search; the Arabic is never searched. */
 export function cariBacaan(daftar: Bacaan[], kata: string): Bacaan[] {
   const kunci = sederhanakan(kata)

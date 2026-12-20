@@ -178,11 +178,24 @@ describe('search', () => {
     tampil('/doa?kelompok=doa', ENAM)
     await user.type(screen.getByLabelText('Cari doa'), 'zzz')
     expect(screen.getByText('Tidak ada bacaan yang cocok dengan “zzz”.')).toHaveClass('kosong')
+    // The visible sentence already says it; the status region stays empty so it is not read twice.
+    expect(screen.getByRole('status')).toBeEmptyDOMElement()
     expect(screen.queryByRole('heading', { level: 2 })).not.toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Hapus pencarian' }))
     expect(screen.getByLabelText('Cari doa')).toHaveValue('')
     expect(screen.getByLabelText('Cari doa')).toHaveFocus()
     expect(judulTampil()).toHaveLength(6)
+  })
+
+  it.each([
+    ['Arabic letters', '\u0627\u0644\u0644\u0647'],
+    ['punctuation', '?!'],
+  ])('shows the whole list and announces nothing for a search of only %s', async (_jenis, kata) => {
+    const user = userEvent.setup()
+    tampil('/doa?kelompok=doa', ENAM)
+    await user.type(screen.getByLabelText('Cari doa'), kata)
+    expect(judulTampil()).toHaveLength(6)
+    expect(screen.getByRole('status')).toBeEmptyDOMElement()
   })
 
   it('keeps focus in the field while typing', async () => {

@@ -1,4 +1,4 @@
-import { AMBANG_CARI, cariBacaan, perluCari } from './cari-bacaan'
+import { AMBANG_CARI, cariBacaan, menyaring, perluCari } from './cari-bacaan'
 import type { Bacaan } from './bacaan'
 
 const bacaan = (id: string, judul: string, latin = '', terjemah = '', arab = '[arab]'): Bacaan => ({
@@ -62,6 +62,21 @@ describe('cariBacaan', () => {
   it('finds text split by zero-width characters', () => {
     const daftar = [bacaan('x', 'Judul', 'Alla\u200bhumma sholli', '')]
     expect(judul(cariBacaan(daftar, 'allahumma'))).toEqual(['Judul'])
+  })
+
+  it('returns every reading for a search of only Arabic letters or only punctuation', () => {
+    expect(cariBacaan(DAFTAR, '\u0627\u0644\u0644\u0647')).toBe(DAFTAR)
+    expect(cariBacaan(DAFTAR, '?! -')).toBe(DAFTAR)
+    expect(menyaring('\u0627\u0644\u0644\u0647')).toBe(false)
+    expect(menyaring('?! -')).toBe(false)
+    expect(menyaring(' tidur ')).toBe(true)
+  })
+
+  it('never filters on Arabic text in a reading, even when the search repeats it', () => {
+    const arab = '\u0628\u0650\u0633\u0652\u0645\u0650'
+    const daftar = [bacaan('x', 'Judul', 'bismi', 'dengan nama', arab), bacaan('y', 'Lain', 'lain', 'lain')]
+    expect(cariBacaan(daftar, arab)).toBe(daftar)
+    expect(cariBacaan(daftar, `${arab} zzz`)).toEqual([])
   })
 
   it('returns nothing when no reading matches', () => {

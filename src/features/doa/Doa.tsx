@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { KolomCari } from '../../ui/KolomCari'
 import { KELOMPOK, kelompokAwal, kelompokDikenal, menurutKategori, semuaBacaan, type Bacaan } from './bacaan'
-import { cariBacaan, perluCari } from './cari-bacaan'
+import { cariBacaan, menyaring, perluCari } from './cari-bacaan'
 import './doa.css'
 
 function DaftarJudul({ isi, label }: { isi: Bacaan[]; label: string }) {
@@ -40,7 +40,7 @@ function DaftarKelompok({ isi, label }: { isi: Bacaan[]; label: string }) {
         <>
           <KolomCari ref={kolom} label={`Cari ${label.toLowerCase()}`} nilai={kata} onUbah={setKata} />
           <p role="status" className="hanya-pembaca-layar">
-            {kata.trim() && `${hasil.length} bacaan ditemukan`}
+            {menyaring(kata) && hasil.length > 0 && `${hasil.length} bacaan ditemukan`}
           </p>
         </>
       )}
