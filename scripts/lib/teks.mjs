@@ -67,6 +67,22 @@ export function blokHalaman(html) {
     .filter((b) => b.teks !== '');
 }
 
+/**
+ * The part of a page holding several wirid that belongs to the one headed `bab`: from that `h2`
+ * to the next `h2`. A page names each wirid in its table of contents too, so the heading element is
+ * matched, not the first mention in the text.
+ */
+export function htmlBab(html, bab) {
+  const isi = tanpaSkrip(html);
+  const judul = [...isi.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)];
+  const cocok = judul.filter(([, teks]) => teksHalaman(teks).trim() === nfc(bab));
+  if (cocok.length === 0) throw new Error(`bagian "${bab}" tidak ada di halaman`);
+  if (cocok.length > 1) throw new Error(`judul bagian "${bab}" ada lebih dari satu di halaman`);
+  const awal = cocok[0].index + cocok[0][0].length;
+  const berikut = judul.find((j) => j.index >= awal);
+  return isi.slice(awal, berikut === undefined ? isi.length : berikut.index);
+}
+
 export function namaCache(url) {
   return url.replace(/^https?:\/\//, '').replace(/[^a-z0-9.-]+/gi, '_') + '.html';
 }

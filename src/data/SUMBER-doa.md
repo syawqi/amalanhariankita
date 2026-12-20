@@ -46,10 +46,35 @@ hanya diambil potongan yang menyebut kitab atau penyusun, disimpan di `asal` den
 `Allow: /`, jadi `/wirid/` dan `/doa/` tidak dilarang, dengan
 `Content-Signal: search=yes,ai-train=no,use=reference`. Berkas yang sama melarang seluruh situs
 (`Disallow: /`) untuk sejumlah perayap dan agen AI yang disebut namanya, antara lain ClaudeBot,
-Claude-User, anthropic-ai, GPTBot, dan ChatGPT-User. Sepuluh halaman di daftar bawah diambil sekali
+Claude-User, anthropic-ai, GPTBot, dan ChatGPT-User. Sepuluh halaman sholawat di daftar bawah diambil sekali
 pada 20 Desember 2026 oleh skrip yang dijalankan Claude (asisten AI) atas permintaan pemilik, sebelum
 aturan ini dipatuhi. Sejak itu pembuatan ulang hanya memakai simpanan itu, dan halaman baru disimpan
 oleh orang dari perambannya.
+
+## Halaman wirid yang disimpan pemilik
+
+`data-src/nu/disimpan-pemilik_wirid_wirid-harian.html` adalah halaman
+https://quran.nu.or.id/wirid/wirid-harian seperti tampil di peramban pemilik, disimpan olehnya pada
+20 Desember 2026. Halaman itu memuat enam wirid, masing-masing di bawah judulnya sendiri. Entri
+dengan `simpanan` di `scripts/doa-sumber.json` dipotong hanya dari satu bagian: dari judul wirid
+yang disebut di `bab` sampai judul wirid berikutnya, dengan langkah 1–5 di atas. Pemeriksaan
+baca-ulang juga memakai teks bagian itu. Zikir di aplikasi diambil dari bagian "Wirid Bakda Shalat
+Fardhu" (Istighfar, Tasbih, Tahmid, Takbir, Tahlil) dan "Wirdul Lathif (Dzikir Pagi)" (Sayyidul
+Istighfar; bacaan yang sama di bagian petang tidak dipakai). Tautan sumber di aplikasi menunjuk
+alamat wirid itu sendiri (misalnya .../wirid-harian/wirid-bakda-shalat-fardhu), hanya untuk
+pembaca; skrip tidak mengambil alamat itu.
+
+Halaman menulis jumlah ulangan di samping bacaan: tanda × dan angka di teks Arab (angka Arab-Indik,
+U+0660 sampai U+0669), "33x" di Latin, dan "(33x)" di terjemah. Tanda itu tidak ikut disimpan:
+potongan berhenti sebelum tanda, dan angka di samping teks Arab diubah menjadi bilangan untuk
+`target`. Selain itu tidak ada perubahan pada teks. Bila jumlah di Latin atau terjemah tidak sama
+dengan yang di Arab, `--usul` berhenti. Tasbih, Tahmid, dan Takbir ditulis halaman sebagai tiga
+bacaan dalam satu paragraf Arab, diikuti satu paragraf Latin dan satu paragraf terjemah; ketiganya
+dipecah menurut tanda jumlah dan dipasangkan menurut urutan. Bacaan yang tidak diberi jumlah oleh
+halaman (Istighfar dan Sayyidul Istighfar) tidak punya target.
+
+Halaman tidak memberi bacaan-bacaan ini judul sendiri. Judul di aplikasi (Istighfar, Tasbih, Tahmid,
+Takbir, Tahlil, Sayyidul Istighfar) adalah label aplikasi, bukan teks halaman.
 
 ## Ayat pilihan
 
@@ -74,3 +99,9 @@ layar memangkasnya saat menampilkan. Ayat ditampilkan utuh, tidak dipotong di te
 | ayat-kursi | ayat | Ayat Kursi | public/quran-kemenag/2.json, ayat 255 | - |
 | akhir-al-baqarah | ayat | Dua ayat terakhir Al-Baqarah | public/quran-kemenag/2.json, ayat 285, 286 | - |
 | at-talaq-2-3 | ayat | At-Talaq 2–3 (dikenal sebagai Ayat Seribu Dinar) | public/quran-kemenag/65.json, ayat 2, 3 | - |
+| istighfar | zikir | Istighfar | https://quran.nu.or.id/wirid/wirid-harian/wirid-bakda-shalat-fardhu (bagian "Wirid Bakda Shalat Fardhu" di `data-src/nu/disimpan-pemilik_wirid_wirid-harian.html`) | 2026-12-20, disimpan pemilik |
+| tasbih | zikir | Tasbih | https://quran.nu.or.id/wirid/wirid-harian/wirid-bakda-shalat-fardhu (bagian "Wirid Bakda Shalat Fardhu" di `data-src/nu/disimpan-pemilik_wirid_wirid-harian.html`) | 2026-12-20, disimpan pemilik |
+| tahmid | zikir | Tahmid | https://quran.nu.or.id/wirid/wirid-harian/wirid-bakda-shalat-fardhu (bagian "Wirid Bakda Shalat Fardhu" di `data-src/nu/disimpan-pemilik_wirid_wirid-harian.html`) | 2026-12-20, disimpan pemilik |
+| takbir | zikir | Takbir | https://quran.nu.or.id/wirid/wirid-harian/wirid-bakda-shalat-fardhu (bagian "Wirid Bakda Shalat Fardhu" di `data-src/nu/disimpan-pemilik_wirid_wirid-harian.html`) | 2026-12-20, disimpan pemilik |
+| tahlil | zikir | Tahlil | https://quran.nu.or.id/wirid/wirid-harian/wirid-bakda-shalat-fardhu (bagian "Wirid Bakda Shalat Fardhu" di `data-src/nu/disimpan-pemilik_wirid_wirid-harian.html`) | 2026-12-20, disimpan pemilik |
+| sayyidul-istighfar | zikir | Sayyidul Istighfar | https://quran.nu.or.id/wirid/wirid-harian/wirdul-lathif-pagi (bagian "Wirdul Lathif (Dzikir Pagi)" di `data-src/nu/disimpan-pemilik_wirid_wirid-harian.html`) | 2026-12-20, disimpan pemilik |

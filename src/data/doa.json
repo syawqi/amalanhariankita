@@ -555,5 +555,119 @@
   },
   "target": null,
   "tasbih": false
+ },
+ {
+  "id": "istighfar",
+  "kelompok": "zikir",
+  "judul": "Istighfar",
+  "bagian": [
+   {
+    "arab": "أَسْتَغْفِرُ اللهَ الْعَظِـيْمَ",
+    "latin": "Astaghfirullâh al-‘adhîm(i)",
+    "terjemah": "Aku memohon ampun kepada Allah yang Mahaagung.",
+    "catatan": null
+   }
+  ],
+  "sumber": "NU Online, Wirid Bakda Shalat Fardhu",
+  "asal": null,
+  "url": "https://quran.nu.or.id/wirid/wirid-harian/wirid-bakda-shalat-fardhu",
+  "quran": null,
+  "target": null,
+  "tasbih": true
+ },
+ {
+  "id": "tasbih",
+  "kelompok": "zikir",
+  "judul": "Tasbih",
+  "bagian": [
+   {
+    "arab": "سُبْحَانَ اللهِ",
+    "latin": "Subhânallâh(i)",
+    "terjemah": "Mahasuci Allah",
+    "catatan": null
+   }
+  ],
+  "sumber": "NU Online, Wirid Bakda Shalat Fardhu",
+  "asal": null,
+  "url": "https://quran.nu.or.id/wirid/wirid-harian/wirid-bakda-shalat-fardhu",
+  "quran": null,
+  "target": 33,
+  "tasbih": true
+ },
+ {
+  "id": "tahmid",
+  "kelompok": "zikir",
+  "judul": "Tahmid",
+  "bagian": [
+   {
+    "arab": "اَلْحَمْدُ لِلّٰهِ",
+    "latin": "Al-hamdulillâh(i)",
+    "terjemah": "Segala puji bagi Allah",
+    "catatan": null
+   }
+  ],
+  "sumber": "NU Online, Wirid Bakda Shalat Fardhu",
+  "asal": null,
+  "url": "https://quran.nu.or.id/wirid/wirid-harian/wirid-bakda-shalat-fardhu",
+  "quran": null,
+  "target": 33,
+  "tasbih": true
+ },
+ {
+  "id": "takbir",
+  "kelompok": "zikir",
+  "judul": "Takbir",
+  "bagian": [
+   {
+    "arab": "اَللهُ أَكْبَرُ",
+    "latin": "Allâhu akbar(u)",
+    "terjemah": "Allah Mahabesar",
+    "catatan": null
+   }
+  ],
+  "sumber": "NU Online, Wirid Bakda Shalat Fardhu",
+  "asal": null,
+  "url": "https://quran.nu.or.id/wirid/wirid-harian/wirid-bakda-shalat-fardhu",
+  "quran": null,
+  "target": 33,
+  "tasbih": true
+ },
+ {
+  "id": "tahlil",
+  "kelompok": "zikir",
+  "judul": "Tahlil",
+  "bagian": [
+   {
+    "arab": "لَاإِلٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِيْ وَيُمِيْتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرٌ",
+    "latin": "Lâ ilâha illallâhu waḫdahu lâ syarîka lah(u), lahul-mulku wa lahul-ḫamdu yuḫyî wayumîtu wa huwa ‘ala kulli syai’in qadîr(un)",
+    "terjemah": "Tiada Tuhan yang haq disembah kecuali Allah semata, tiada sekutu baginya. Hanya milik-Nya segala kerajaan dan hanya milik-Nya segala puji, Dzat yang menghidupkan dan yang mematikan. Dialah Dzat yang kuasa atas segala sesuatu.",
+    "catatan": null
+   }
+  ],
+  "sumber": "NU Online, Wirid Bakda Shalat Fardhu",
+  "asal": null,
+  "url": "https://quran.nu.or.id/wirid/wirid-harian/wirid-bakda-shalat-fardhu",
+  "quran": null,
+  "target": 3,
+  "tasbih": true
+ },
+ {
+  "id": "sayyidul-istighfar",
+  "kelompok": "zikir",
+  "judul": "Sayyidul Istighfar",
+  "bagian": [
+   {
+    "arab": "اَللّٰهُمَّ أَنْتَ رَبِّي لَا إِلٰهَ إِلَّا أَنْتَ خَلَقْتَنِيْ، وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ أَعُوْذُ بِـكَ مِنْ شَرِّ مَـا صَنَعْـتُ، أَبُوْءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوْءُ بِذَنْبِيْ فَاغْفِرْ لِيْ، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوْبَ إِلَّا أَنْتَ",
+    "latin": "Allâhumma anta rabbî lâ ilâha illâ anta khalaqtanî, wa anâ ‘abduka, wa anâ ‘ala ‘ahdika wa wa‘dika mâstatha‘tu a‘ûdzubika min syarri mâ shana‘tu, abû’u laka bi ni‘matika alayya, wa abû’u bi dzanbî faghfirlî, fa innahu lâ yaghfirudz-dzunûba illa anta.",
+    "terjemah": "Ya Allah, Engkaulah Tuhanku, tidak ada Tuhan selain-Mu, Engkau telah menciptakan aku dan aku ini adalah hamba-Mu, dan aku di atas titah dan janji-Mu sekuat kemampuanku. Aku berlindung kepada-Mu dari keburukan apa pun yang aku lakukan, aku mengakui nikmat yang Engkau karuniakan kepadaku, dan aku mengakui dosaku. Maka ampunilah aku, karena tak ada yang dapat mengampuni dosa-dosa selain Engkau.",
+    "catatan": null
+   }
+  ],
+  "sumber": "NU Online, Wirdul Lathif",
+  "asal": null,
+  "url": "https://quran.nu.or.id/wirid/wirid-harian/wirdul-lathif-pagi",
+  "quran": null,
+  "target": null,
+  "tasbih": true
  }
 ]

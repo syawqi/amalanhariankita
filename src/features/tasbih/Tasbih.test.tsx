@@ -2,7 +2,7 @@ import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { Tasbih } from './Tasbih'
-import type { Zikir } from './zikir'
+import { semuaZikir, type Zikir } from './zikir'
 
 const DAFTAR: Zikir[] = [
   { id: 'uji-seratus', kelompok: 'zikir', judul: 'Uji seratus', arab: '[arab seratus]', latin: 'latin seratus', arti: 'arti seratus', sumber: 'Sumber seratus', url: 'https://contoh.test/seratus', target: 100 },
@@ -43,15 +43,27 @@ const SHOLAWAT: Zikir = {
 describe('zikir only in the picker', () => {
   const pilihan = () => screen.getAllByRole('option').filter((o) => !(o as HTMLOptionElement).hidden).map((o) => o.textContent)
 
-  it('lists free counting, the zikir readings and the built-in counts, never a sholawat', () => {
+  it('lists free counting, then the zikir readings, never a sholawat', () => {
     tampil('/tasbih', [...DAFTAR, SHOLAWAT])
-    expect(pilihan()).toEqual(['Hitung bebas', 'Uji seratus', 'Uji bebas', 'Tasbih', 'Tahmid', 'Takbir', 'Tahlil', 'Istighfar'])
+    expect(pilihan()).toEqual(['Hitung bebas', 'Uji seratus', 'Uji bebas'])
   })
 
-  it('offers free counting and the built-in counts when the data has no zikir', () => {
+  it('offers only free counting when the data has no zikir', () => {
     tampil('/tasbih', [SHOLAWAT])
-    expect(pilihan()).toEqual(['Hitung bebas', 'Tasbih', 'Tahmid', 'Takbir', 'Tahlil', 'Istighfar'])
+    expect(pilihan()).toEqual(['Hitung bebas'])
     expect(screen.getByRole('combobox', { name: 'Bacaan' })).toHaveDisplayValue('Hitung bebas')
+  })
+
+  it('lists the zikir of the app data, each with its text, source and the target its page states', async () => {
+    tampil('/tasbih', semuaZikir)
+    expect(pilihan()).toEqual(['Hitung bebas', 'Istighfar', 'Tasbih', 'Tahmid', 'Takbir', 'Tahlil', 'Sayyidul Istighfar'])
+    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Bacaan' }), 'Tasbih')
+    expect(screen.getByText('Subhânallâh(i)')).toBeInTheDocument()
+    expect(screen.getByText('Mahasuci Allah')).toBeInTheDocument()
+    expect(screen.getByText('Target dari sumber: 33 kali')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /NU Online, Wirid Bakda Shalat Fardhu/ })).toHaveAttribute('href', 'https://quran.nu.or.id/wirid/wirid-harian/wirid-bakda-shalat-fardhu')
+    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Bacaan' }), 'Istighfar')
+    expect(screen.queryByText(/Target dari sumber/)).not.toBeInTheDocument()
   })
 
   it('still counts a sholawat opened from its link, with its text and source, and leads back to free counting', async () => {
@@ -66,17 +78,12 @@ describe('zikir only in the picker', () => {
     expect(screen.queryByText('[arab sholawat]')).not.toBeInTheDocument()
   })
 
-  it.each([
-    ['Tasbih', 33],
-    ['Tahlil', 100],
-  ])('counts the built-in %s to its target of %i, with no text or source', async (judul, target) => {
-    tampil('/tasbih', [])
-    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Bacaan' }), judul)
-    expect(screen.getByText(`Target: ${target} kali`)).toBeInTheDocument()
-    expect(document.querySelector('[lang="ar"]')).toBeNull()
-    expect(screen.queryByText(/Sumber:/)).not.toBeInTheDocument()
-    pencet(target)
-    expect(document.querySelector('.target')).toHaveTextContent(`Sudah ${target} dari ${target}`)
+  it('ignores a choice and count saved under a built-in count that no longer exists', () => {
+    localStorage.setItem('aam:tasbih-terakhir', JSON.stringify(':tasbih'))
+    localStorage.setItem('aam:tasbih', JSON.stringify({ ':tasbih': { zikir: ':tasbih', jumlah: 12, tanggal: '2026-12-20' } }))
+    tampil()
+    expect(screen.getByRole('combobox', { name: 'Bacaan' })).toHaveDisplayValue('Uji seratus')
+    expect(tombolHitung()).toHaveTextContent('0')
   })
 
   it('opens on free counting, without failing, when the saved choice and counts belong to readings no longer listed', () => {

@@ -5,12 +5,17 @@
 //   npm run data:doa -- --usul <url> [Label=blok:kata-kata]  draft entry with markers copied from the page;
 //     the optional Kitab=14:5-16 takes words 5 to 16 of block 14 as `asal`, shown as "Kitab: ...".
 //   Review the draft, set id, kelompok and tasbih, add it to doa-sumber.json, run npm run data:doa.
+// A page holding several wirid, saved by a person into data-src/nu/, is read one section at a time:
+//   npm run data:doa -- --tinjau <berkas.html> "<judul bagian>"   blocks of that section and the readings found in it
+//   npm run data:doa -- --usul <berkas.html> "<judul bagian>"     one draft entry per reading, with its target
+//   Pick the drafts wanted, set id, kelompok, judul, url (the wirid's own address, a link for readers),
+//   simpanan.namaWirid and simpanan.tanggal (the day the page was saved).
 // Pages are read from data-src/nu/, saved there by a person from their browser. `--ambil` (anywhere in the
 // arguments) lets the script fetch a missing page itself; it is for a person to run, never an AI agent.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
-import { ambilHalaman, blokHalaman, cariPotongan, nfc, tanggalAmbil, teksHalaman } from './lib/teks.mjs';
+import { ambilHalaman, blokHalaman, cariPotongan, htmlBab, nfc, tanggalAmbil, teksHalaman } from './lib/teks.mjs';
 
 const akar = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const FOLDER_CACHE = join(akar, 'data-src/nu');
@@ -21,6 +26,8 @@ const SITUS_NU = /^https:\/\/(quran|hadits)\.nu\.or\.id\//;
 const SUMBER_NU = 'NU Online';
 const ADA_HURUF_LATIN_ATAU_TAG = /[A-Za-z<>&]/;
 const LABEL_ASAL = ['Kitab', 'Penyusun', 'Rujukan'];
+const NAMA_SIMPANAN = /^[\w.-]+\.html$/;
+const TANGGAL = /^\d{4}-\d{2}-\d{2}$/;
 
 const teksTerisi = (x) => typeof x === 'string' && x.trim() !== '';
 const pasanganPenanda = (x) => Array.isArray(x) && x.length === 2 && x.every(teksTerisi);
@@ -50,6 +57,12 @@ export function periksaEntri(entri) {
     if (!pasanganPenanda(b.arab)) throw salah('setiap bagian butuh penanda arab [awal, akhir]');
     for (const k of ['latin', 'terjemah']) if (b[k] !== undefined && !pasanganPenanda(b[k])) throw salah(`penanda ${k} harus [awal, akhir]`);
   }
+  if (entri.simpanan !== undefined) {
+    const { berkas, bab, namaWirid, tanggal } = entri.simpanan;
+    if (!NAMA_SIMPANAN.test(berkas ?? '') || !teksTerisi(bab) || !teksTerisi(namaWirid) || !TANGGAL.test(tanggal ?? '')) {
+      throw salah('simpanan harus { berkas: nama.html di data-src/nu, bab, namaWirid, tanggal: YYYY-MM-DD }');
+    }
+  }
   if (entri.asal !== undefined && !(LABEL_ASAL.includes(entri.asal.label) && pasanganPenanda(entri.asal.penanda))) {
     throw salah(`asal harus { label: ${LABEL_ASAL.join(' | ')}, penanda: [awal, akhir] }`);
   }
@@ -57,11 +70,13 @@ export function periksaEntri(entri) {
 }
 
 /**
- * Slices an NU entry out of its page text. Parts are taken in page order; a missing Latin or
- * translation marker leaves that field empty rather than filled from anywhere else.
+ * Slices an NU entry out of its page text, or out of its section's text for a saved wirid page.
+ * Parts are taken in page order; a missing Latin or translation marker leaves that field empty
+ * rather than filled from anywhere else. A section's readings have no title of their own on the
+ * page, so only a whole-page entry has its title checked against the page.
  */
 export function potongBacaan(entri, teks) {
-  if (!teks.includes(nfc(entri.judul))) throw new Error(`${entri.id}: judul tidak ada di halaman: ${entri.judul}`);
+  if (entri.simpanan === undefined && !teks.includes(nfc(entri.judul))) throw new Error(`${entri.id}: judul tidak ada di halaman: ${entri.judul}`);
   let posisi = 0;
   const ambil = (penanda) => {
     if (penanda === undefined) return '';
@@ -78,7 +93,7 @@ export function potongBacaan(entri, teks) {
     kelompok: entri.kelompok,
     judul: entri.judul,
     bagian,
-    sumber: SUMBER_NU,
+    sumber: entri.simpanan === undefined ? SUMBER_NU : `${SUMBER_NU}, ${entri.simpanan.namaWirid}`,
     asal: entri.asal === undefined ? null : { label: entri.asal.label, teks: ambil(entri.asal.penanda) },
     url: entri.url,
     quran: null,
@@ -186,16 +201,115 @@ export function usulEntri(html, url, asal) {
   return usul;
 }
 
-function tinjau(html) {
-  blokHalaman(html).forEach((b, i) => {
+// How the page writes a repetition after a reading: "×" and digits after the Arabic (Arabic-Indic
+// or Latin digits), "33x" after the Latin, "(33x)" after the translation.
+const TANDA_ULANGAN = {
+  arab: /\s*×\s*([0-9\u0660-\u0669\u06f0-\u06f9]+)(?=\s|$)/g,
+  latin: /\s+(\d+)x(?=\s|$)/g,
+  terjemah: /\s+\((\d+)x\)(?=\s|$)/g,
+};
+
+function nilaiAngka(angka) {
+  return [...angka].reduce((jumlah, huruf) => {
+    const kode = huruf.codePointAt(0);
+    const nilai = kode >= 0x6f0 ? kode - 0x6f0 : kode >= 0x660 ? kode - 0x660 : kode - 0x30;
+    return jumlah * 10 + nilai;
+  }, 0);
+}
+
+/** Splits a line at its repetition marks: the pieces in order, each with the count written after it, or null. */
+export function pisahHitungan(teks, jenis) {
+  const potongan = [];
+  let awal = 0;
+  for (const cocok of teks.matchAll(TANDA_ULANGAN[jenis])) {
+    potongan.push({ isi: teks.slice(awal, cocok.index).trim(), jumlah: nilaiAngka(cocok[1]) });
+    awal = cocok.index + cocok[0].length;
+  }
+  const sisa = teks.slice(awal).trim();
+  if (sisa !== '' || potongan.length === 0) potongan.push({ isi: sisa, jumlah: null });
+  return potongan;
+}
+
+/**
+ * The readings of one section of a saved wirid page, without their repetition marks. An Arabic
+ * paragraph holding several readings (each with its own mark) is matched to the Latin and
+ * translation pieces by position. The target is the count beside the Arabic. A paragraph whose
+ * pieces do not line up, or whose Latin or translation count differs from the Arabic one, is not
+ * guessed at: it comes back as `{ blok, masalah }` so the reviewer sees why it was left out.
+ */
+export function bacaanBab(html, bab) {
+  const kelompok = [];
+  blokHalaman(htmlBab(html, bab)).forEach((b, i) => {
+    const jenis = jenisBlok(b);
+    if (jenis === null) return;
+    if (jenis === 'arab') kelompok.push({ blok: i + 1 });
+    const sekarang = kelompok.at(-1);
+    if (sekarang === undefined || sekarang[jenis] !== undefined) throw new Error(`${bab}: urutan blok tidak terduga di blok ${i + 1}`);
+    sekarang[jenis] = b.teks;
+  });
+  return kelompok.flatMap((k) => {
+    const arab = pisahHitungan(k.arab, 'arab');
+    const lain = {};
+    for (const jenis of ['latin', 'terjemah']) {
+      if (k[jenis] === undefined) continue;
+      const potongan = pisahHitungan(k[jenis], jenis);
+      if (potongan.length !== arab.length) return [{ blok: k.blok, masalah: `${arab.length} potongan arab, ${potongan.length} potongan ${jenis}` }];
+      const beda = potongan.findIndex((p, n) => p.jumlah !== null && p.jumlah !== arab[n].jumlah);
+      if (beda >= 0) {
+        return [{ blok: k.blok, masalah: `jumlah ulangan tidak sama (arab ${arab[beda].jumlah ?? 'tidak ada'}, ${jenis} ${potongan[beda].jumlah})` }];
+      }
+      lain[jenis] = potongan.map((p) => p.isi);
+    }
+    return arab.map((a, n) => ({ blok: k.blok, arab: a.isi, latin: lain.latin?.[n] ?? '', terjemah: lain.terjemah?.[n] ?? '', target: a.jumlah }));
+  });
+}
+
+/**
+ * One draft entry per reading of a section (readings left out by `bacaanBab` are skipped), markers
+ * copied from the section text and checked to slice exactly that reading the way the build will:
+ * each entry from the start of the section.
+ */
+export function usulBab(html, { berkas, bab }) {
+  const teks = teksHalaman(htmlBab(html, bab));
+  return bacaanBab(html, bab).filter((b) => b.masalah === undefined).map((b) => {
+    let posisi = 0;
+    const penanda = (isi) => {
+      if (isi === '') return undefined;
+      const hasil = penandaBlok(teks, isi, posisi);
+      posisi = hasil.sampai;
+      return hasil.penanda;
+    };
+    const bagian = { arab: penanda(b.arab), latin: penanda(b.latin), terjemah: penanda(b.terjemah) };
+    return { id: '', kelompok: '', url: '', judul: '', simpanan: { berkas, bab, namaWirid: '', tanggal: '' }, bagian: [bagian], target: b.target, tasbih: false };
+  });
+}
+
+function tinjau(html, bab) {
+  blokHalaman(bab === undefined ? html : htmlBab(html, bab)).forEach((b, i) => {
     const jenis = jenisBlok(b) ?? b.tag;
     const kata = jenis === 'p' ? b.teks.split(' ').map((k, n) => `${n + 1}:${k}`).join(' ') : b.teks;
     console.log(`[${i + 1}] ${jenis}: ${kata}\n`);
   });
+  if (bab === undefined) return;
+  bacaanBab(html, bab).forEach((b, i) => {
+    if (b.masalah !== undefined) return console.log(`bacaan ${i + 1} (blok ${b.blok}) dilewati: ${b.masalah}\n`);
+    console.log(`bacaan ${i + 1} (blok ${b.blok}), target ${b.target ?? 'tidak ada'}\n  arab: ${b.arab}\n  latin: ${b.latin}\n  terjemah: ${b.terjemah}\n`);
+  });
 }
 
-function tulisSumberMd(hasil, tanggal) {
+/** Length and combining-mark count of an entry's Arabic, printed after the build for a harakat check. */
+export function ringkasanArab(bacaan) {
+  const arab = bacaan.bagian.map((b) => b.arab).join('\n');
+  return `${bacaan.id}: teks arab ${arab.length} karakter, ${(arab.match(/\p{Mn}/gu) ?? []).length} tanda harakat`;
+}
+
+function tulisSumberMd(hasil, tanggal, sumberPerId) {
   const baris = hasil.map((b) => {
+    const simpanan = sumberPerId.get(b.id).simpanan;
+    if (simpanan !== undefined) {
+      const asal = `${b.url} (bagian "${simpanan.bab}" di \`data-src/nu/${simpanan.berkas}\`)`;
+      return `| ${b.id} | ${b.kelompok} | ${b.judul} | ${asal} | ${simpanan.tanggal}, disimpan pemilik |`;
+    }
     const asal = b.url ?? `public/quran-kemenag/${b.quran.surah}.json, ayat ${b.quran.ayat.join(', ')}`;
     const diambil = b.url === null ? '-' : (tanggal[b.url] ?? 'tidak tercatat');
     return `| ${b.id} | ${b.kelompok} | ${b.judul} | ${asal} | ${diambil} |`;
@@ -248,10 +362,35 @@ hanya diambil potongan yang menyebut kitab atau penyusun, disimpan di \`asal\` d
 \`Allow: /\`, jadi \`/wirid/\` dan \`/doa/\` tidak dilarang, dengan
 \`Content-Signal: search=yes,ai-train=no,use=reference\`. Berkas yang sama melarang seluruh situs
 (\`Disallow: /\`) untuk sejumlah perayap dan agen AI yang disebut namanya, antara lain ClaudeBot,
-Claude-User, anthropic-ai, GPTBot, dan ChatGPT-User. Sepuluh halaman di daftar bawah diambil sekali
+Claude-User, anthropic-ai, GPTBot, dan ChatGPT-User. Sepuluh halaman sholawat di daftar bawah diambil sekali
 pada 20 Desember 2026 oleh skrip yang dijalankan Claude (asisten AI) atas permintaan pemilik, sebelum
 aturan ini dipatuhi. Sejak itu pembuatan ulang hanya memakai simpanan itu, dan halaman baru disimpan
 oleh orang dari perambannya.
+
+## Halaman wirid yang disimpan pemilik
+
+\`data-src/nu/disimpan-pemilik_wirid_wirid-harian.html\` adalah halaman
+https://quran.nu.or.id/wirid/wirid-harian seperti tampil di peramban pemilik, disimpan olehnya pada
+20 Desember 2026. Halaman itu memuat enam wirid, masing-masing di bawah judulnya sendiri. Entri
+dengan \`simpanan\` di \`scripts/doa-sumber.json\` dipotong hanya dari satu bagian: dari judul wirid
+yang disebut di \`bab\` sampai judul wirid berikutnya, dengan langkah 1–5 di atas. Pemeriksaan
+baca-ulang juga memakai teks bagian itu. Zikir di aplikasi diambil dari bagian "Wirid Bakda Shalat
+Fardhu" (Istighfar, Tasbih, Tahmid, Takbir, Tahlil) dan "Wirdul Lathif (Dzikir Pagi)" (Sayyidul
+Istighfar; bacaan yang sama di bagian petang tidak dipakai). Tautan sumber di aplikasi menunjuk
+alamat wirid itu sendiri (misalnya .../wirid-harian/wirid-bakda-shalat-fardhu), hanya untuk
+pembaca; skrip tidak mengambil alamat itu.
+
+Halaman menulis jumlah ulangan di samping bacaan: tanda × dan angka di teks Arab (angka Arab-Indik,
+U+0660 sampai U+0669), "33x" di Latin, dan "(33x)" di terjemah. Tanda itu tidak ikut disimpan:
+potongan berhenti sebelum tanda, dan angka di samping teks Arab diubah menjadi bilangan untuk
+\`target\`. Selain itu tidak ada perubahan pada teks. Bila jumlah di Latin atau terjemah tidak sama
+dengan yang di Arab, \`--usul\` berhenti. Tasbih, Tahmid, dan Takbir ditulis halaman sebagai tiga
+bacaan dalam satu paragraf Arab, diikuti satu paragraf Latin dan satu paragraf terjemah; ketiganya
+dipecah menurut tanda jumlah dan dipasangkan menurut urutan. Bacaan yang tidak diberi jumlah oleh
+halaman (Istighfar dan Sayyidul Istighfar) tidak punya target.
+
+Halaman tidak memberi bacaan-bacaan ini judul sendiri. Judul di aplikasi (Istighfar, Tasbih, Tahmid,
+Takbir, Tahlil, Sayyidul Istighfar) adalah label aplikasi, bukan teks halaman.
 
 ## Ayat pilihan
 
@@ -268,10 +407,23 @@ ${baris.join('\n')}
   writeFileSync(join(akar, 'src/data/SUMBER-doa.md'), isi);
 }
 
+function bacaSimpanan(berkas) {
+  if (!NAMA_SIMPANAN.test(berkas)) throw new Error(`nama berkas simpanan harus nama.html di data-src/nu: ${berkas}`);
+  const jalur = join(FOLDER_CACHE, berkas);
+  if (!existsSync(jalur)) throw new Error(`berkas simpanan tidak ada: data-src/nu/${berkas}; simpan halamannya dari peramban Anda`);
+  return readFileSync(jalur, 'utf8');
+}
+
+/** The text an NU entry is cut from: its page, or for a saved wirid page the entry's section of it. */
+async function teksSumber(entri, opsiAmbil = {}) {
+  if (entri.simpanan === undefined) return teksHalaman(await ambilHalaman(entri.url, FOLDER_CACHE, opsiAmbil));
+  return teksHalaman(htmlBab(bacaSimpanan(entri.simpanan.berkas), entri.simpanan.bab));
+}
+
 async function bangun(opsiAmbil) {
   const sumber = JSON.parse(readFileSync(BERKAS_SUMBER, 'utf8')).map(periksaEntri);
-  const id = sumber.map((e) => e.id);
-  if (new Set(id).size !== id.length) throw new Error('ada id ganda di doa-sumber.json');
+  const sumberPerId = new Map(sumber.map((e) => [e.id, e]));
+  if (sumberPerId.size !== sumber.length) throw new Error('ada id ganda di doa-sumber.json');
 
   const daftarSurah = JSON.parse(readFileSync(join(akar, 'src/data/surah.json'), 'utf8'));
   const ambilSurah = (n) => JSON.parse(readFileSync(join(akar, 'public/quran-kemenag', `${n}.json`), 'utf8'));
@@ -281,23 +433,26 @@ async function bangun(opsiAmbil) {
       hasil.push(bacaanQuran(entri, ambilSurah, daftarSurah));
       continue;
     }
-    hasil.push(potongBacaan(entri, teksHalaman(await ambilHalaman(entri.url, FOLDER_CACHE, opsiAmbil))));
+    hasil.push(potongBacaan(entri, await teksSumber(entri, opsiAmbil)));
   }
 
   const zikir = hasil.filter((b) => b.tasbih).map(keZikir);
   writeFileSync(BERKAS_DOA, JSON.stringify(hasil, null, 1) + '\n');
   writeFileSync(join(akar, 'src/data/zikir.json'), JSON.stringify(zikir, null, 1) + '\n');
-  tulisSumberMd(hasil, tanggalAmbil(FOLDER_CACHE));
+  tulisSumberMd(hasil, tanggalAmbil(FOLDER_CACHE), sumberPerId);
   const perKelompok = KELOMPOK.map((k) => `${k} ${hasil.filter((b) => b.kelompok === k).length}`).join(', ');
   console.log(`${hasil.length} bacaan (${perKelompok}); ${zikir.length} masuk tasbih`);
-  console.log(await periksaTertulis(JSON.parse(readFileSync(BERKAS_DOA, 'utf8'))));
+  const tertulis = JSON.parse(readFileSync(BERKAS_DOA, 'utf8'));
+  console.log(await periksaTertulis(tertulis, (b) => teksSumber(sumberPerId.get(b.id))));
+  for (const b of tertulis.filter((x) => sumberPerId.get(x.id).simpanan !== undefined)) console.log(ringkasanArab(b));
 }
 
 /**
- * Reads back the written file: every stored NU string must occur verbatim in its page text, and
- * no stored Arabic may hold Latin letters or markup. Throws on the first failure.
+ * Reads back the written file: every stored NU string must occur verbatim in the text it was cut
+ * from (`ambilTeks(bacaan)`), and no stored Arabic may hold Latin letters or markup. Throws on the
+ * first failure.
  */
-export async function periksaTertulis(doa, ambil = (url) => ambilHalaman(url, FOLDER_CACHE)) {
+export async function periksaTertulis(doa, ambilTeks) {
   let teksNu = 0;
   let arab = 0;
   for (const b of doa) {
@@ -306,7 +461,7 @@ export async function periksaTertulis(doa, ambil = (url) => ambilHalaman(url, FO
       arab++;
     }
     if (b.url === null) continue;
-    const halaman = teksHalaman(await ambil(b.url));
+    const halaman = await ambilTeks(b);
     const isiNu = b.bagian.flatMap((x) => [x.arab, x.latin, x.terjemah]).concat(b.asal === null ? [] : [b.asal.teks]);
     for (const isi of isiNu.filter((x) => x !== '')) {
       if (!halaman.includes(isi)) throw new Error(`${b.id}: teks tidak ada di halaman sumber: ${isi.slice(0, 40)}`);
@@ -326,6 +481,13 @@ function bacaAsal(argumen) {
 async function jalankan(argumen) {
   const opsiAmbil = { bolehAmbil: argumen.includes('--ambil') };
   const [mode, url, asal] = argumen.filter((a) => a !== '--ambil');
+  // A saved file name instead of an address: a page holding several wirid, read by section.
+  const simpanan = mode !== undefined && url !== undefined && !url.startsWith('http');
+  if (simpanan && mode === '--tinjau') return tinjau(bacaSimpanan(url), asal);
+  if (simpanan && mode === '--usul') {
+    if (asal === undefined) throw new Error('sebutkan judul bagiannya: --usul <berkas.html> "<judul bagian>"');
+    return console.log(JSON.stringify(usulBab(bacaSimpanan(url), { berkas: url, bab: asal }), null, 1));
+  }
   if (mode === '--tinjau') return tinjau(await ambilHalaman(url, FOLDER_CACHE, opsiAmbil));
   if (mode === '--usul') return console.log(JSON.stringify(usulEntri(await ambilHalaman(url, FOLDER_CACHE, opsiAmbil), url, bacaAsal(asal)), null, 1));
   return bangun(opsiAmbil);

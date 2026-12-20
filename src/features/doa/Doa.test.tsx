@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
-import type { Bacaan } from './bacaan'
+import { semuaBacaan, type Bacaan } from './bacaan'
 import { BacaanDoa } from './BacaanDoa'
 import { Doa } from './Doa'
 
@@ -84,6 +84,17 @@ describe('list', () => {
     tampil('/doa?kelompok=zikir')
     expect(screen.getByText('Belum ada bacaan zikir.')).toBeInTheDocument()
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+})
+
+describe('the zikir of the app data', () => {
+  it('lists the six readings in the Zikir group, each counted with the tasbih from its page', async () => {
+    tampil('/doa?kelompok=zikir', semuaBacaan)
+    const daftar = screen.getByRole('list', { name: 'Zikir' })
+    expect(within(daftar).getAllByRole('link').map((a) => a.textContent)).toEqual(['Istighfar', 'Tasbih', 'Tahmid', 'Takbir', 'Tahlil', 'Sayyidul Istighfar'])
+    await userEvent.click(within(daftar).getByRole('link', { name: 'Tahlil' }))
+    expect(screen.getByRole('heading', { level: 1, name: 'Tahlil' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Hitung dengan tasbih' })).toHaveAttribute('href', '/tasbih?bacaan=tahlil')
   })
 })
 

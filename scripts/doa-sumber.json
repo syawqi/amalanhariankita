@@ -920,5 +920,185 @@
    ]
   },
   "tasbih": false
+ },
+ {
+  "id": "istighfar",
+  "kelompok": "zikir",
+  "url": "https://quran.nu.or.id/wirid/wirid-harian/wirid-bakda-shalat-fardhu",
+  "judul": "Istighfar",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_wirid_wirid-harian.html",
+   "bab": "Wirid Bakda Shalat Fardhu",
+   "namaWirid": "Wirid Bakda Shalat Fardhu",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "أَسْتَغْفِرُ اللهَ الْعَظِـيْمَ",
+     "أَسْتَغْفِرُ اللهَ الْعَظِـيْمَ"
+    ],
+    "latin": [
+     "Astaghfirullâh al-‘adhîm(i)",
+     "Astaghfirullâh al-‘adhîm(i)"
+    ],
+    "terjemah": [
+     "Aku memohon ampun",
+     "Allah yang Mahaagung."
+    ]
+   }
+  ],
+  "tasbih": true,
+  "target": null
+ },
+ {
+  "id": "tasbih",
+  "kelompok": "zikir",
+  "url": "https://quran.nu.or.id/wirid/wirid-harian/wirid-bakda-shalat-fardhu",
+  "judul": "Tasbih",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_wirid_wirid-harian.html",
+   "bab": "Wirid Bakda Shalat Fardhu",
+   "namaWirid": "Wirid Bakda Shalat Fardhu",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "سُبْحَانَ اللهِ",
+     "سُبْحَانَ اللهِ"
+    ],
+    "latin": [
+     "Subhânallâh(i)",
+     "Subhânallâh(i)"
+    ],
+    "terjemah": [
+     "Mahasuci Allah",
+     "Mahasuci Allah"
+    ]
+   }
+  ],
+  "tasbih": true,
+  "target": 33
+ },
+ {
+  "id": "tahmid",
+  "kelompok": "zikir",
+  "url": "https://quran.nu.or.id/wirid/wirid-harian/wirid-bakda-shalat-fardhu",
+  "judul": "Tahmid",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_wirid_wirid-harian.html",
+   "bab": "Wirid Bakda Shalat Fardhu",
+   "namaWirid": "Wirid Bakda Shalat Fardhu",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "اَلْحَمْدُ لِلّٰهِ",
+     "اَلْحَمْدُ لِلّٰهِ"
+    ],
+    "latin": [
+     "Al-hamdulillâh(i)",
+     "Al-hamdulillâh(i)"
+    ],
+    "terjemah": [
+     "Segala puji bagi",
+     "puji bagi Allah"
+    ]
+   }
+  ],
+  "tasbih": true,
+  "target": 33
+ },
+ {
+  "id": "takbir",
+  "kelompok": "zikir",
+  "url": "https://quran.nu.or.id/wirid/wirid-harian/wirid-bakda-shalat-fardhu",
+  "judul": "Takbir",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_wirid_wirid-harian.html",
+   "bab": "Wirid Bakda Shalat Fardhu",
+   "namaWirid": "Wirid Bakda Shalat Fardhu",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "اَللهُ أَكْبَرُ",
+     "اَللهُ أَكْبَرُ"
+    ],
+    "latin": [
+     "Allâhu akbar(u)",
+     "Allâhu akbar(u)"
+    ],
+    "terjemah": [
+     "Allah Mahabesar",
+     "Allah Mahabesar"
+    ]
+   }
+  ],
+  "tasbih": true,
+  "target": 33
+ },
+ {
+  "id": "tahlil",
+  "kelompok": "zikir",
+  "url": "https://quran.nu.or.id/wirid/wirid-harian/wirid-bakda-shalat-fardhu",
+  "judul": "Tahlil",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_wirid_wirid-harian.html",
+   "bab": "Wirid Bakda Shalat Fardhu",
+   "namaWirid": "Wirid Bakda Shalat Fardhu",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "لَاإِلٰهَ إِلَّا اللهُ",
+     "كُلِّ شَيْءٍ قَدِيْرٌ"
+    ],
+    "latin": [
+     "Lâ ilâha illallâhu",
+     "kulli syai’in qadîr(un)"
+    ],
+    "terjemah": [
+     "Tiada Tuhan yang",
+     "atas segala sesuatu."
+    ]
+   }
+  ],
+  "tasbih": true,
+  "target": 3
+ },
+ {
+  "id": "sayyidul-istighfar",
+  "kelompok": "zikir",
+  "url": "https://quran.nu.or.id/wirid/wirid-harian/wirdul-lathif-pagi",
+  "judul": "Sayyidul Istighfar",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_wirid_wirid-harian.html",
+   "bab": "Wirdul Lathif (Dzikir Pagi)",
+   "namaWirid": "Wirdul Lathif",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "اَللّٰهُمَّ أَنْتَ رَبِّي",
+     "الذُّنُوْبَ إِلَّا أَنْتَ"
+    ],
+    "latin": [
+     "Allâhumma anta rabbî",
+     "yaghfirudz-dzunûba illa anta."
+    ],
+    "terjemah": [
+     "Ya Allah, Engkaulah",
+     "dosa-dosa selain Engkau."
+    ]
+   }
+  ],
+  "tasbih": true,
+  "target": null
  }
 ]

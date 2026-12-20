@@ -40,28 +40,20 @@ export function idTersimpan(mentah: unknown): string | null {
 }
 
 /**
- * Counts built into the app rather than read from data: a name and a target only, with no text and
- * no source. Their ids start with a colon, which data ids never have, so no reading shares their count.
+ * Counting with no reading: a name only, with no text, target or source. Its id starts with a colon,
+ * which data ids never have, so no reading shares its count.
  */
-type HitunganBawaan = { id: string; judul: string; target: number | null }
+type HitungBebas = { id: string; judul: string; target: null }
 
-export const HITUNG_BEBAS: HitunganBawaan = { id: ':bebas', judul: 'Hitung bebas', target: null }
+export const HITUNG_BEBAS: HitungBebas = { id: ':bebas', judul: 'Hitung bebas', target: null }
 
-const HITUNGAN_BAWAAN: HitunganBawaan[] = [
-  { id: ':tasbih', judul: 'Tasbih', target: 33 },
-  { id: ':tahmid', judul: 'Tahmid', target: 33 },
-  { id: ':takbir', judul: 'Takbir', target: 33 },
-  { id: ':tahlil', judul: 'Tahlil', target: 100 },
-  { id: ':istighfar', judul: 'Istighfar', target: 100 },
-]
-
-export type PilihanTasbih = Zikir | HitunganBawaan
+export type PilihanTasbih = Zikir | HitungBebas
 
 export const adalahZikir = (p: PilihanTasbih): p is Zikir => 'arab' in p
 
-/** What the picker offers: free counting, the readings of the zikir group, then the built-in counts. */
+/** What the picker offers: free counting, then the readings of the zikir group. */
 export function daftarPilihan(daftar: Zikir[]): PilihanTasbih[] {
-  return [HITUNG_BEBAS, ...daftar.filter((z) => z.kelompok === 'zikir'), ...HITUNGAN_BAWAAN]
+  return [HITUNG_BEBAS, ...daftar.filter((z) => z.kelompok === 'zikir')]
 }
 
 /**
