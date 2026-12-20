@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { putarTerdekat } from './sudut'
+import { arahMataAngin, putarTerdekat } from './sudut'
 
 const TITIK = [
   { huruf: 'U', derajat: 0 },
@@ -8,14 +8,25 @@ const TITIK = [
   { huruf: 'B', derajat: 270 },
 ]
 
-/** The ring turns so its north mark follows real north; the qibla mark rides on the ring, so it sits at the top when the phone faces the qibla. */
-export function Piringan({ kiblat, arah }: { kiblat: number; arah: number }) {
-  const [putaran, setPutaran] = useState(-arah)
-  const sasaran = putarTerdekat(putaran, -arah)
+function deskripsi(kiblat: number, hidup: boolean): string {
+  const sudut = `${Math.round(kiblat)}° dari utara, ke arah ${arahMataAngin(kiblat)}`
+  return hidup
+    ? `Piringan kompas yang berputar mengikuti arah ponsel. Kiblat ${sudut}.`
+    : `Gambar tetap dengan utara di atas. Jarum menunjuk kiblat ${sudut}.`
+}
+
+/**
+ * With a heading the ring turns so its north mark follows real north; the qibla mark rides on the ring,
+ * so it sits at the top when the phone faces the qibla. With `arah` null the ring stays still, north up.
+ */
+export function Piringan({ kiblat, arah }: { kiblat: number; arah: number | null }) {
+  const tujuan = -(arah ?? 0)
+  const [putaran, setPutaran] = useState(tujuan)
+  const sasaran = putarTerdekat(putaran, tujuan)
   if (sasaran !== putaran) setPutaran(sasaran)
 
   return (
-    <svg className="piringan" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+    <svg className="piringan" viewBox="0 0 200 200" role="img" aria-label={deskripsi(kiblat, arah !== null)} focusable="false">
       <g className="piringan-cincin" style={{ transform: `rotate(${sasaran}deg)` }}>
         <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" strokeWidth="1.75" />
         {TITIK.map(({ huruf, derajat }) => (

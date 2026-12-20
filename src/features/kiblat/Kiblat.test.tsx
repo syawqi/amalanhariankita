@@ -49,8 +49,24 @@ describe('with a saved location', () => {
     expect(screen.getByText('295° dari utara')).toBeInTheDocument()
     expect(screen.getByText('ke arah barat laut')).toBeInTheDocument()
     expect(screen.getByText(/Hadapkan kompas fisik atau kompas ponsel/)).toBeInTheDocument()
-    expect(screen.getByText(/tidak tersedia di perangkat ini/)).toBeInTheDocument()
+    expect(screen.getByText(/Perangkat ini tidak punya sensor arah/)).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Aktifkan kompas' })).not.toBeInTheDocument()
+  })
+
+  it('draws the dial as a fixed picture with the needle at the qibla angle when there is no sensor', () => {
+    const { container } = render(<Kiblat />)
+    expect(screen.getByRole('img', { name: /Gambar tetap dengan utara di atas\. Jarum menunjuk kiblat 295° dari utara/ })).toBeInTheDocument()
+    expect(container.querySelector<SVGGElement>('.piringan-cincin')!.style.transform).toBe('rotate(0deg)')
+    expect(container.querySelector('.piringan-kiblat')).toHaveAttribute('transform', expect.stringMatching(/^rotate\(295\.\d+ 100 100\)$/))
+    expect(screen.getByText(/Gambar tetap, bukan kompas\. Utara di atas\. Jarum menunjuk arah kiblat dari utara\./)).toBeInTheDocument()
+  })
+
+  it('keeps the dial and the fixed-picture caption next to the permission button', () => {
+    pasangSensor(() => Promise.resolve('granted'))
+    const { container } = render(<Kiblat />)
+    expect(screen.getByRole('button', { name: 'Aktifkan kompas' })).toBeInTheDocument()
+    expect(container.querySelector('.piringan')).toBeInTheDocument()
+    expect(screen.getByText(/Gambar tetap, bukan kompas/)).toBeInTheDocument()
   })
 
   it('waits quietly for the first reading instead of saying the compass is missing', async () => {
@@ -58,7 +74,8 @@ describe('with a saved location', () => {
     render(<Kiblat />)
     await userEvent.click(screen.getByRole('button', { name: 'Aktifkan kompas' }))
     expect(screen.getByText('Menunggu arah dari sensor ponsel…')).toBeInTheDocument()
-    expect(screen.queryByText(/tidak tersedia/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/tidak punya sensor/)).not.toBeInTheDocument()
+    expect(screen.getByText(/Gambar tetap, bukan kompas/)).toBeInTheDocument()
     kirimArah(255)
     expect(screen.queryByText(/Menunggu arah/)).not.toBeInTheDocument()
   })
@@ -73,6 +90,7 @@ describe('with a saved location', () => {
     render(<Kiblat />)
     await userEvent.click(screen.getByRole('button', { name: 'Aktifkan kompas' }))
     expect(await screen.findByText(/Izin sensor arah ditolak/)).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: /Gambar tetap/ })).toBeInTheDocument()
     expect(screen.getByText('295° dari utara')).toBeInTheDocument()
   })
 
@@ -90,6 +108,8 @@ describe('with a saved location', () => {
     vi.useFakeTimers()
     kirimArah(255)
     expect(screen.getByRole('status')).toHaveTextContent('Putar ke kanan sekitar 40°.')
+    expect(screen.queryByText(/Gambar tetap/)).not.toBeInTheDocument()
+    expect(screen.getByRole('img', { name: /Piringan kompas yang berputar/ })).toBeInTheDocument()
 
     kirimArah(295)
     kirimArah(330)

@@ -105,11 +105,6 @@
   margin-bottom: 0;
 }
 
-/* A link drawn as a button: no underline at rest, the shared button underline on hover. */
-.doa-tasbih .tombol-garis:not(:hover) {
-  text-decoration: none;
-}
-
 .doa-sumber a {
   min-height: var(--target-sentuh);
   vertical-align: middle;

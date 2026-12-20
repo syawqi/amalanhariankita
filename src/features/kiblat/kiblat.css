@@ -67,6 +67,10 @@
   font-weight: 600;
 }
 
+.kiblat .keterangan-gambar {
+  color: var(--warna-teks-redup);
+}
+
 .catatan-kalibrasi {
   color: var(--warna-teks-redup);
 }

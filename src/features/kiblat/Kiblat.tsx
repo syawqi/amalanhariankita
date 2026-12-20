@@ -40,13 +40,20 @@ function Petunjuk({ kiblat, arah }: { kiblat: number; arah: number }) {
 
 function Kompas({ kiblat }: { kiblat: number }) {
   const { status, arah, mintaIzin } = useKompas()
+  const hidup = status === 'aktif' && arah !== null
 
   return (
     <section className="kompas" aria-labelledby="judul-kompas">
-      <h2 id="judul-kompas">Kompas di layar</h2>
+      <h2 id="judul-kompas">Piringan kiblat</h2>
+      <Piringan kiblat={kiblat} arah={hidup ? arah : null} />
+      {hidup ? (
+        <Petunjuk kiblat={kiblat} arah={arah} />
+      ) : (
+        <p className="keterangan-gambar">Gambar tetap, bukan kompas. Utara di atas. Jarum menunjuk arah kiblat dari utara.</p>
+      )}
       {status === 'perlu-izin' && (
         <>
-          <p>Kompas memakai sensor arah di ponsel. Peramban akan meminta izin dulu.</p>
+          <p>Supaya piringan berputar mengikuti ponsel, kompas memakai sensor arah. Peramban akan meminta izin dulu.</p>
           <button type="button" className="tombol-utama" onClick={mintaIzin}>
             <Ikon nama="kiblat" ukuran={20} />
             Aktifkan kompas
@@ -54,14 +61,8 @@ function Kompas({ kiblat }: { kiblat: number }) {
         </>
       )}
       {status === 'menunggu' && <p role="status">Menunggu arah dari sensor ponsel…</p>}
-      {status === 'aktif' && arah !== null && (
-        <>
-          <Piringan kiblat={kiblat} arah={arah} />
-          <Petunjuk kiblat={kiblat} arah={arah} />
-        </>
-      )}
-      {status === 'ditolak' && <p>Izin sensor arah ditolak, jadi kompas di layar tidak tersedia. Pakai sudut di atas dengan kompas lain.</p>}
-      {status === 'tidak-ada' && <p>Kompas di layar tidak tersedia di perangkat ini. Pakai sudut di atas dengan kompas lain.</p>}
+      {status === 'ditolak' && <p>Izin sensor arah ditolak, jadi piringan tidak bisa berputar mengikuti ponsel. Pakai sudut di atas dengan kompas lain.</p>}
+      {status === 'tidak-ada' && <p>Perangkat ini tidak punya sensor arah, jadi piringan tidak bisa berputar. Pakai sudut di atas dengan kompas lain.</p>}
     </section>
   )
 }

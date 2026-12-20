@@ -242,6 +242,7 @@ describe('link to Kiblat', () => {
     tampil()
     cekTautan()
     expect(screen.getByRole('link', { name: 'Arah kiblat' })).toHaveAttribute('href', '/kiblat')
+    expect(screen.getByRole('link', { name: 'Arah kiblat' })).toHaveClass('tombol-garis')
   })
 
   it('shows with the schedule and while the picker is open for a saved location', async () => {
