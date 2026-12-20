@@ -25,3 +25,23 @@ it('describes the live dial with the qibla angle too', () => {
   render(<Piringan kiblat={295} arah={255} />)
   expect(screen.getByRole('img', { name: 'Piringan kompas yang berputar mengikuti arah ponsel. Kiblat 295° dari utara, ke arah barat laut.' })).toBeInTheDocument()
 })
+
+describe('cardinal letters', () => {
+  const huruf = (container: HTMLElement) => [...container.querySelectorAll<SVGTextElement>('text')]
+
+  it('are U, T, S, B and none of them sits inside a group rotated along the ring', () => {
+    const { container } = render(<Piringan kiblat={295} arah={null} />)
+    expect(huruf(container).map((t) => t.textContent)).toEqual(['U', 'T', 'S', 'B'])
+    for (const t of huruf(container)) expect(t.closest('g[transform]')).toBeNull()
+  })
+
+  it('stay upright in the fixed picture', () => {
+    const { container } = render(<Piringan kiblat={295} arah={null} />)
+    for (const t of huruf(container)) expect(t.style.transform).toBe('rotate(0deg)')
+  })
+
+  it('turn against the ring while it follows the heading, so they stay readable', () => {
+    const { container } = render(<Piringan kiblat={295} arah={255} />)
+    for (const t of huruf(container)) expect(t.style.transform).toBe('rotate(255deg)')
+  })
+})

@@ -185,10 +185,6 @@ function BacaSurah({ meta }: { meta: SurahMeta }) {
     <div className="surah">
       <div className="surah-bilah" onKeyDown={tutupDenganEscape}>
         <div className="surah-bilah-baris">
-          <Link to="/quran" className="dengan-ikon">
-            <Ikon nama="kembali" ukuran={20} />
-            Daftar surah
-          </Link>
           <button
             ref={tombolTampilan}
             type="button"

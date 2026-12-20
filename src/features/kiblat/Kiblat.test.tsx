@@ -71,13 +71,15 @@ describe('with a saved location', () => {
 
   it('waits quietly for the first reading instead of saying the compass is missing', async () => {
     pasangSensor(() => Promise.resolve('granted'))
-    render(<Kiblat />)
+    const { container } = render(<Kiblat />)
     await userEvent.click(screen.getByRole('button', { name: 'Aktifkan kompas' }))
     expect(screen.getByText('Menunggu arah dari sensor ponsel…')).toBeInTheDocument()
     expect(screen.queryByText(/tidak punya sensor/)).not.toBeInTheDocument()
     expect(screen.getByText(/Gambar tetap, bukan kompas/)).toBeInTheDocument()
     kirimArah(255)
     expect(screen.queryByText(/Menunggu arah/)).not.toBeInTheDocument()
+    // North-up is 0; the shortest way to a heading of 255 degrees is 105 forward, the same angle as -255.
+    expect(container.querySelector<SVGGElement>('.piringan-cincin')!.style.transform).toBe('rotate(105deg)')
   })
 
   it('mentions calibration once', () => {

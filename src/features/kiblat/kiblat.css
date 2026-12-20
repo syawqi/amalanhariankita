@@ -50,9 +50,16 @@
   transform-origin: 100px 100px;
 }
 
+/* The letters ride on the ring but turn the other way around their own centre, so they stay upright. */
+.piringan-huruf {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
 /* Smoothing only when the person has not asked for less motion. */
 @media (prefers-reduced-motion: no-preference) {
-  .piringan-cincin {
+  .piringan-cincin,
+  .piringan-huruf {
     transition: transform 150ms linear;
   }
 }
@@ -68,6 +75,7 @@
 }
 
 .kiblat .keterangan-gambar {
+  margin-bottom: var(--jarak-4);
   color: var(--warna-teks-redup);
 }
 

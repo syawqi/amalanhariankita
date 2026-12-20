@@ -120,6 +120,12 @@ it.each([
   expect(screen.getByRole('list', { name: 'Ayat' })).toHaveStyle({ '--ukuran-arab': '2rem' })
 })
 
+it('leaves going back to the list to the header, so the reading bar holds only the display button', async () => {
+  tampilkan('/quran/1')
+  await screen.findAllByRole('article')
+  expect(screen.queryByRole('link', { name: 'Daftar surah' })).not.toBeInTheDocument()
+})
+
 it('hides latin when the reader turns it off and remembers it', async () => {
   const { unmount } = tampilkan('/quran/1')
   await screen.findAllByRole('article')

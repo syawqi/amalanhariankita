@@ -99,12 +99,8 @@
 .surah-bilah-baris {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: var(--jarak-3);
-}
-
-.surah-bilah-baris a {
-  min-height: var(--target-sentuh);
 }
 
 /* The panel overlaps the text it adjusts, so it gets the one shadow on this screen to read as raised. */
