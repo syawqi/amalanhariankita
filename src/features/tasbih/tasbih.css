@@ -1,0 +1,146 @@
+.tasbih .kosong {
+  margin-top: var(--jarak-4);
+  color: var(--warna-teks-redup);
+}
+
+.pilihan-label {
+  display: block;
+  margin-bottom: var(--jarak-1);
+  font-weight: 600;
+}
+
+.pilihan {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--jarak-2) var(--jarak-3);
+  border: 1px solid var(--warna-teks-redup);
+  border-radius: var(--sudut-kecil);
+  background: var(--warna-permukaan);
+  color: var(--warna-teks);
+  font: inherit;
+}
+
+.zikir-teks {
+  margin-top: var(--jarak-4);
+}
+
+.zikir-teks p {
+  margin: 0;
+}
+
+.zikir-latin {
+  margin-top: var(--jarak-2);
+  color: var(--warna-aksen-teks);
+  font-weight: 700;
+}
+
+.zikir-arti {
+  margin-top: var(--jarak-1);
+  color: var(--warna-teks-redup);
+}
+
+.zikir-teks .sumber {
+  margin-top: var(--jarak-3);
+}
+
+.penghitung {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--jarak-3);
+  margin-top: var(--jarak-4);
+}
+
+/* At 360px this is 72vw (about 260px), well over 60% of the width and inside thumb reach above the bottom nav. */
+.cincin-bingkai {
+  position: relative;
+  width: min(72vw, 18rem);
+  aspect-ratio: 1;
+}
+
+.cincin {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.cincin circle {
+  fill: none;
+  stroke-width: 3;
+}
+
+.cincin-jalur {
+  stroke: var(--warna-garis);
+}
+
+.cincin-isi {
+  stroke: var(--warna-aksen);
+  stroke-linecap: round;
+}
+
+/* Reached: the ring is full and thicker, and the line under it says so in words. */
+.cincin-isi[data-tercapai] {
+  stroke: var(--warna-aksen-teks);
+  stroke-width: 5;
+}
+
+.tombol-hitung {
+  position: absolute;
+  inset: 8%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--warna-teks-redup);
+  border-radius: 50%;
+  background: var(--warna-permukaan);
+  color: var(--warna-teks);
+  font: inherit;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tombol-hitung:focus-visible {
+  border-radius: 50%;
+}
+
+.tombol-hitung:hover {
+  background: var(--warna-aksen-lembut);
+}
+
+/* Pressed: a thicker border, so the state does not depend on colour. */
+.tombol-hitung:active {
+  border-width: 6px;
+  background: var(--warna-aksen-lembut);
+}
+
+.angka {
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.target {
+  margin: 0;
+  color: var(--warna-teks-redup);
+  font-weight: 600;
+}
+
+.konfirmasi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--jarak-2) var(--jarak-3);
+}
+
+.konfirmasi p {
+  flex-basis: 100%;
+  margin: 0;
+  text-align: center;
+}

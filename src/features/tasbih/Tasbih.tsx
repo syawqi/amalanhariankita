@@ -1,3 +1,80 @@
-export function Tasbih() {
-  return <h1>Tasbih</h1>
+import { useId, useMemo } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import { useTersimpan } from '../../lib/store'
+import { useHariIni } from '../../lib/tanggal'
+import { hitunganHariIni, idTersimpan, petaDariTersimpan, pilihZikir, tambah, ulang, type PetaHitungan } from './hitung'
+import { Penghitung } from './Penghitung'
+import { TeksZikir } from './TeksZikir'
+import { semuaZikir, type Zikir } from './zikir'
+import './tasbih.css'
+
+const GETAR_TARGET_MS = 60
+
+function getarSekali() {
+  // iOS Safari has no vibrate.
+  if (typeof navigator.vibrate === 'function') navigator.vibrate(GETAR_TARGET_MS)
+}
+
+export function Tasbih({ daftar = semuaZikir }: { daftar?: Zikir[] }) {
+  const idPilihan = useId()
+  const hariIni = useHariIni()
+  const [parameter, setParameter] = useSearchParams()
+  const [mentahPeta, simpanPeta] = useTersimpan<unknown>('tasbih', {})
+  const [mentahTerakhir, simpanTerakhir] = useTersimpan<unknown>('tasbih-terakhir', null)
+  const peta = useMemo(() => petaDariTersimpan(mentahPeta), [mentahPeta])
+
+  const zikir = pilihZikir(daftar, parameter.get('bacaan'), idTersimpan(mentahTerakhir))
+
+  if (zikir === null) {
+    return (
+      <div className="tasbih">
+        <h1>Tasbih</h1>
+        <p className="kosong">Bacaan zikir belum tersedia.</p>
+      </div>
+    )
+  }
+
+  const hitungan = hitunganHariIni(peta, zikir.id, hariIni)
+
+  function simpanHitungan(baru: ReturnType<typeof tambah>) {
+    const petaBaru: PetaHitungan = { ...peta, [baru.zikir]: baru }
+    simpanPeta(petaBaru)
+  }
+
+  const onTambah = () => {
+    const baru = tambah(hitungan, hariIni)
+    simpanHitungan(baru)
+    simpanTerakhir(baru.zikir)
+    if (zikir.target !== null && baru.jumlah === zikir.target) getarSekali()
+  }
+
+  // The link's id would otherwise keep overriding the choice made here.
+  function ganti(id: string) {
+    simpanTerakhir(id)
+    if (parameter.has('bacaan')) setParameter({}, { replace: true })
+  }
+
+  return (
+    <div className="tasbih">
+      <h1>Tasbih</h1>
+      <label htmlFor={idPilihan} className="pilihan-label">
+        Bacaan
+      </label>
+      <select id={idPilihan} className="pilihan" value={zikir.id} onChange={(e) => ganti(e.target.value)}>
+        {daftar.map((z) => (
+          <option key={z.id} value={z.id}>
+            {z.latin}
+          </option>
+        ))}
+      </select>
+      <TeksZikir key={zikir.id} zikir={zikir} />
+      <Penghitung
+        key={zikir.id}
+        zikir={zikir}
+        jumlah={hitungan.jumlah}
+        onTambah={onTambah}
+        onUlang={() => simpanHitungan(ulang(hitungan, hariIni))}
+      />
+    </div>
+  )
 }

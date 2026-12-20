@@ -1,0 +1,191 @@
+import { act, render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router-dom'
+import { Tasbih } from './Tasbih'
+import type { Zikir } from './zikir'
+
+const DAFTAR: Zikir[] = [
+  { id: 'uji-seratus', arab: '[arab seratus]', latin: 'Uji seratus', arti: 'arti seratus', sumber: 'Sumber seratus', url: 'https://contoh.test/seratus', target: 100 },
+  { id: 'uji-tanpa-target', arab: '[arab bebas]', latin: 'Uji bebas', arti: 'arti bebas', sumber: 'Sumber bebas', url: 'https://contoh.test/bebas', target: null },
+]
+
+function tampil(awal = '/tasbih', daftar = DAFTAR) {
+  return render(
+    <MemoryRouter initialEntries={[awal]}>
+      <Tasbih daftar={daftar} />
+    </MemoryRouter>,
+  )
+}
+
+const tombolHitung = () => screen.getByRole('button', { name: /^Hitung,/ })
+
+// Only the clock is faked: real timers keep userEvent working.
+function mulaiWaktu(waktu: Date) {
+  vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'] })
+  vi.setSystemTime(waktu)
+}
+
+const pencet = (kali: number) => {
+  for (let i = 0; i < kali; i++) act(() => tombolHitung().click())
+}
+
+afterEach(() => {
+  vi.useRealTimers()
+  Reflect.deleteProperty(navigator, 'vibrate')
+  localStorage.clear()
+})
+
+describe('empty list', () => {
+  it('shows a plain message and no counter', () => {
+    tampil('/tasbih', [])
+    expect(screen.getByRole('heading', { level: 1, name: 'Tasbih' })).toBeInTheDocument()
+    expect(screen.getByText('Bacaan zikir belum tersedia.')).toBeInTheDocument()
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
+  })
+})
+
+describe('choosing the reading', () => {
+  it('opens the one named in the link and shows its text above the counter', () => {
+    tampil('/tasbih?bacaan=uji-tanpa-target')
+    expect(screen.getByRole('combobox', { name: 'Bacaan' })).toHaveValue('uji-tanpa-target')
+    expect(screen.getByText('[arab bebas]')).toBeInTheDocument()
+    expect(tombolHitung()).toHaveAccessibleName('Hitung, Uji bebas')
+  })
+
+  it('falls back to the last used reading when the id is unknown', () => {
+    localStorage.setItem('aam:tasbih-terakhir', JSON.stringify('uji-tanpa-target'))
+    tampil('/tasbih?bacaan=tidak-ada')
+    expect(screen.getByRole('combobox', { name: 'Bacaan' })).toHaveValue('uji-tanpa-target')
+  })
+
+  it('falls back to the first entry with no link and nothing saved', () => {
+    tampil()
+    expect(screen.getByRole('combobox', { name: 'Bacaan' })).toHaveValue('uji-seratus')
+  })
+
+  it('keeps each reading its own count for today', async () => {
+    const user = userEvent.setup()
+    tampil()
+    await user.click(tombolHitung())
+    await user.click(tombolHitung())
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Bacaan' }), 'uji-tanpa-target')
+    expect(within(tombolHitung()).getByText('0')).toBeInTheDocument()
+    await user.click(tombolHitung())
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Bacaan' }), 'uji-seratus')
+    expect(within(tombolHitung()).getByText('2')).toBeInTheDocument()
+  })
+
+  it('lets the picker override the link', async () => {
+    const user = userEvent.setup()
+    tampil('/tasbih?bacaan=uji-tanpa-target')
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Bacaan' }), 'uji-seratus')
+    expect(screen.getByRole('combobox', { name: 'Bacaan' })).toHaveValue('uji-seratus')
+  })
+})
+
+describe('counting', () => {
+  it('counts with the keyboard', async () => {
+    const user = userEvent.setup()
+    tampil()
+    tombolHitung().focus()
+    await user.keyboard('{Enter}')
+    await user.keyboard(' ')
+    expect(within(tombolHitung()).getByText('2')).toBeInTheDocument()
+  })
+
+  it('ignores storage that has the wrong shape', () => {
+    localStorage.setItem('aam:tasbih', JSON.stringify([1, 2]))
+    tampil()
+    expect(within(tombolHitung()).getByText('0')).toBeInTheDocument()
+  })
+
+  it('shows zero after midnight when the tab becomes visible', () => {
+    mulaiWaktu(new Date(2026, 11, 20, 23, 59))
+    tampil()
+    pencet(3)
+    expect(within(tombolHitung()).getByText('3')).toBeInTheDocument()
+    act(() => {
+      vi.setSystemTime(new Date(2026, 11, 21, 0, 1))
+      document.dispatchEvent(new Event('visibilitychange'))
+    })
+    expect(within(tombolHitung()).getByText('0')).toBeInTheDocument()
+  })
+})
+
+describe('target', () => {
+  it('describes the target by its source', () => {
+    tampil()
+    expect(screen.getByText('Target dari sumber: 100 kali')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Sumber seratus/ })).toHaveAttribute('href', 'https://contoh.test/seratus')
+  })
+
+  it('has no target when the source gives none', () => {
+    tampil('/tasbih?bacaan=uji-tanpa-target')
+    expect(screen.queryByText(/Target dari sumber/)).not.toBeInTheDocument()
+    pencet(3)
+    expect(document.querySelector('.target')).toBeNull()
+  })
+
+  it('vibrates once when the target is reached, not on every tap after', () => {
+    const getar = vi.fn()
+    Object.defineProperty(navigator, 'vibrate', { value: getar, configurable: true })
+    localStorage.setItem('aam:tasbih', JSON.stringify({ 'uji-seratus': { zikir: 'uji-seratus', jumlah: 98, tanggal: new Date().toLocaleDateString('sv') } }))
+    tampil()
+    pencet(1)
+    expect(getar).not.toHaveBeenCalled()
+    pencet(1)
+    expect(getar).toHaveBeenCalledTimes(1)
+    pencet(2)
+    expect(getar).toHaveBeenCalledTimes(1)
+    expect(document.querySelector('.target')).toHaveTextContent('Sudah 102 dari 100')
+  })
+
+  it('works without navigator.vibrate', () => {
+    localStorage.setItem('aam:tasbih', JSON.stringify({ 'uji-seratus': { zikir: 'uji-seratus', jumlah: 99, tanggal: new Date().toLocaleDateString('sv') } }))
+    tampil()
+    pencet(1)
+    expect(document.querySelector('.target')).toHaveTextContent('Sudah 100 dari 100')
+  })
+})
+
+describe('live region', () => {
+  const wilayah = () => document.querySelector('[aria-live="polite"]')
+
+  it('announces at a calm rate and always announces the target', () => {
+    mulaiWaktu(new Date(2026, 11, 20, 8))
+    localStorage.setItem('aam:tasbih', JSON.stringify({ 'uji-seratus': { zikir: 'uji-seratus', jumlah: 96, tanggal: '2026-12-20' } }))
+    tampil()
+    pencet(1)
+    expect(wilayah()).toHaveTextContent('Hitungan 97')
+    pencet(1)
+    expect(wilayah()).toHaveTextContent('Hitungan 97')
+    act(() => vi.advanceTimersByTime(1000))
+    expect(wilayah()).toHaveTextContent('Hitungan 98')
+    pencet(2)
+    expect(wilayah()).toHaveTextContent('Sudah 100 dari 100')
+  })
+})
+
+describe('Ulang', () => {
+  it('asks inline, resets on confirm, and returns focus to the counter', async () => {
+    const user = userEvent.setup()
+    tampil()
+    await user.click(tombolHitung())
+    await user.click(screen.getByRole('button', { name: 'Ulang' }))
+    expect(screen.getByText('Ulang hitungan dari nol?')).toBeInTheDocument()
+    expect(within(tombolHitung()).getByText('1')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Ya, ulang' }))
+    expect(within(tombolHitung()).getByText('0')).toBeInTheDocument()
+    expect(tombolHitung()).toHaveFocus()
+  })
+
+  it('keeps the count on cancel and returns focus to the counter', async () => {
+    const user = userEvent.setup()
+    tampil()
+    await user.click(tombolHitung())
+    await user.click(screen.getByRole('button', { name: 'Ulang' }))
+    await user.click(screen.getByRole('button', { name: 'Batal' }))
+    expect(within(tombolHitung()).getByText('1')).toBeInTheDocument()
+    expect(tombolHitung()).toHaveFocus()
+  })
+})
