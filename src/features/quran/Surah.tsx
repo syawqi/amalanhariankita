@@ -5,9 +5,10 @@ import { useTersimpan } from '../../lib/store'
 import { Ikon } from '../../ui/Ikon'
 import { TidakDitemukan } from '../../ui/TidakDitemukan'
 import { Ayat } from './Ayat'
-import { alamatAudio, lupakanGagalAudio, tandaiGagalAudio, useAudioGagal } from './audio'
+import { lupakanGagalAudio, useAudioGagal } from './audio'
 import { ambilSurah, daftarSurah, JUMLAH_SURAH, type SurahFile, type SurahMeta } from './data'
 import { catatTerakhir, daftarBookmark, terakhirDibaca, ubahBookmark } from './penanda'
+import { usePemutarAyat } from './usePemutarAyat'
 import './quran.css'
 
 
@@ -102,32 +103,10 @@ function BacaSurah({ meta }: { meta: SurahMeta }) {
     [meta.id],
   )
 
-  const audio = useRef<HTMLAudioElement>(null)
   const audioGagal = useAudioGagal()
   // Each surah gets a fresh try: the failure may have been one missing file, not the connection.
   useEffect(() => lupakanGagalAudio(), [])
-  const [diputar, setDiputarState] = useState<number | null>(null)
-  const diputarRef = useRef<number | null>(null)
-  const setDiputar = useCallback((nomor: number | null) => {
-    diputarRef.current = nomor
-    setDiputarState(nomor)
-  }, [])
-  const putar = useCallback(
-    (nomor: number) => {
-      const el = audio.current
-      if (!el) return
-      if (diputarRef.current === nomor) {
-        el.pause()
-        setDiputar(null)
-        return
-      }
-      el.src = alamatAudio(meta.id, nomor)
-      // A failed source also fires "error" on the element, which is where failure is handled.
-      el.play()?.catch(() => {})
-      setDiputar(nomor)
-    },
-    [meta.id, setDiputar],
-  )
+  const { diputar, putar, propsAudio } = usePemutarAyat(meta.id, meta.ayat)
 
   const daftarAyat = useRef<HTMLOListElement>(null)
 
@@ -305,16 +284,7 @@ function BacaSurah({ meta }: { meta: SurahMeta }) {
         <p>{KREDIT_AUDIO}</p>
       </footer>
 
-      <audio
-        ref={audio}
-        preload="none"
-        onEnded={() => setDiputar(null)}
-        onPause={(e) => e.currentTarget.paused && setDiputar(null)}
-        onError={() => {
-          setDiputar(null)
-          tandaiGagalAudio()
-        }}
-      />
+      <audio {...propsAudio} />
     </div>
   )
 }

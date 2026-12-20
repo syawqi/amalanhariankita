@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router-dom'
-import { afterEach, beforeEach, expect, it, onTestFinished, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi, type Mock, type MockInstance } from 'vitest'
 import { pageRoutes } from '../../routes'
 import { ambilSurah, type SurahFile } from './data'
 import { lupakanGagalAudio } from './audio'
@@ -216,7 +216,7 @@ it('does not replace the place read before while the first ayah is still on top'
 })
 
 it('scrolls to and focuses the ayah named in the link', async () => {
-  const gulir = vi.fn()
+  const gulir = vi.fn<(arg?: boolean | ScrollIntoViewOptions) => void>()
   const asli = Element.prototype.scrollIntoView
   Element.prototype.scrollIntoView = gulir
   onTestFinished(() => {
@@ -294,4 +294,138 @@ it('offers play again when the device comes back online', async () => {
     window.dispatchEvent(new Event('online'))
   })
   expect(screen.getAllByRole('button', { name: /^Putar ayat/ })).toHaveLength(7)
+})
+
+describe('sequential playback', () => {
+  let putar: MockInstance
+  let jeda: MockInstance
+  let gulir: Mock<(arg?: boolean | ScrollIntoViewOptions) => void>
+
+  beforeEach(() => {
+    putar = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined)
+    jeda = vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {})
+    gulir = vi.fn<(arg?: boolean | ScrollIntoViewOptions) => void>()
+    const asli = Element.prototype.scrollIntoView
+    Element.prototype.scrollIntoView = gulir
+    onTestFinished(() => {
+      Element.prototype.scrollIntoView = asli
+      putar.mockRestore()
+      jeda.mockRestore()
+    })
+  })
+
+  async function mulaiDari(surah: number, nomor: number) {
+    const { container } = tampilkan(`/quran/${surah}`)
+    await screen.findAllByRole('article')
+    await userEvent.click(screen.getByRole('button', { name: `Putar ayat ${nomor}` }))
+    return container.querySelector('audio')!
+  }
+
+  it('moves on to the next ayah when one ends and scrolls it into view', async () => {
+    const audio = await mulaiDari(1, 2)
+    gulir.mockClear()
+    fireEvent.ended(audio)
+    expect(audio.src).toBe('https://verses.quran.com/Alafasy/mp3/001003.mp3')
+    expect(screen.getByRole('button', { name: 'Hentikan ayat 3' })).toHaveAttribute('data-aktif')
+    expect(screen.getByRole('button', { name: 'Putar ayat 2' })).not.toHaveAttribute('data-aktif')
+    expect(gulir).toHaveBeenCalledTimes(1)
+    expect(gulir.mock.contexts[0]).toBe(screen.getByRole('article', { name: 'Ayat 3' }))
+    expect(gulir.mock.calls[0][0]).toMatchObject({ block: 'nearest' })
+  })
+
+  it('does not treat the "pause" that browsers fire just before "ended" as a stop', async () => {
+    const audio = await mulaiDari(1, 2)
+    Object.defineProperty(audio, 'ended', { value: true, configurable: true })
+    fireEvent.pause(audio)
+    fireEvent.ended(audio)
+    expect(screen.getByRole('button', { name: 'Hentikan ayat 3' })).toBeInTheDocument()
+  })
+
+  it('does not animate the scroll when the reader prefers reduced motion', async () => {
+    window.matchMedia = vi.fn().mockReturnValue({ matches: true }) as unknown as typeof window.matchMedia
+    onTestFinished(() => {
+      Reflect.deleteProperty(window, 'matchMedia')
+    })
+    const audio = await mulaiDari(1, 2)
+    fireEvent.ended(audio)
+    expect(gulir.mock.calls.at(-1)![0]).toMatchObject({ behavior: 'auto' })
+  })
+
+  it('stops after the last ayah of the surah', async () => {
+    const audio = await mulaiDari(1, 7)
+    fireEvent.ended(audio)
+    expect(screen.queryByRole('button', { name: /^Hentikan/ })).not.toBeInTheDocument()
+    expect(audio.src).toBe('https://verses.quran.com/Alafasy/mp3/001007.mp3')
+  })
+
+  it('stops the whole sequence on Hentikan, and a late "ended" starts nothing', async () => {
+    const audio = await mulaiDari(1, 2)
+    await userEvent.click(screen.getByRole('button', { name: 'Hentikan ayat 2' }))
+    const kali = putar.mock.calls.length
+    fireEvent.ended(audio)
+    expect(screen.queryByRole('button', { name: /^Hentikan/ })).not.toBeInTheDocument()
+    expect(putar).toHaveBeenCalledTimes(kali)
+    expect(audio.src).toBe('https://verses.quran.com/Alafasy/mp3/001002.mp3')
+  })
+
+  it('jumps the sequence to another ayah and continues from there', async () => {
+    const audio = await mulaiDari(2, 2)
+    await userEvent.click(screen.getByRole('button', { name: 'Putar ayat 5' }))
+    expect(audio.src).toBe('https://verses.quran.com/Alafasy/mp3/002005.mp3')
+    fireEvent.ended(audio)
+    expect(screen.getByRole('button', { name: 'Hentikan ayat 6' })).toBeInTheDocument()
+  })
+
+  it('stops the sequence on an audio error and marks audio as failed', async () => {
+    const audio = await mulaiDari(1, 2)
+    fireEvent.error(audio)
+    expect(screen.queryAllByRole('button', { name: /^Putar ayat/ })).toHaveLength(0)
+    expect(screen.getByText(/Audio tidak bisa dimuat saat ini\./)).toBeInTheDocument()
+    fireEvent.ended(audio)
+    expect(audio.src).toBe('https://verses.quran.com/Alafasy/mp3/001002.mp3')
+  })
+
+  it('stops the sequence when something outside pauses the audio', async () => {
+    const audio = await mulaiDari(1, 2)
+    fireEvent.pause(audio)
+    expect(screen.queryByRole('button', { name: /^Hentikan/ })).not.toBeInTheDocument()
+  })
+
+  it('does not scroll when the reader presses play themself', async () => {
+    await mulaiDari(1, 2)
+    await userEvent.click(screen.getByRole('button', { name: 'Putar ayat 4' }))
+    expect(gulir).not.toHaveBeenCalled()
+  })
+
+  it('leaves keyboard focus where it was when the sequence moves on', async () => {
+    const audio = await mulaiDari(1, 2)
+    const bookmark = screen.getByRole('button', { name: 'Bookmark ayat 1' })
+    bookmark.focus()
+    fireEvent.ended(audio)
+    expect(bookmark).toHaveFocus()
+  })
+
+  it('announces nothing per ayah: the audio adds no live region', async () => {
+    const audio = await mulaiDari(1, 2)
+    fireEvent.ended(audio)
+    expect(document.querySelector('[aria-live], [role="status"], [role="alert"]')).toBeNull()
+  })
+
+  it('pauses the audio when another surah is opened', async () => {
+    await mulaiDari(1, 2)
+    jeda.mockClear()
+    await userEvent.click(screen.getByRole('link', { name: /Al-Baqarah/ }))
+    await screen.findByRole('button', { name: 'Putar ayat 1' })
+    expect(jeda).toHaveBeenCalled()
+    expect(screen.queryByRole('button', { name: /^Hentikan/ })).not.toBeInTheDocument()
+  })
+
+  it('pauses the audio when the reader is left', async () => {
+    const { unmount } = tampilkan('/quran/1')
+    await screen.findAllByRole('article')
+    await userEvent.click(screen.getByRole('button', { name: 'Putar ayat 2' }))
+    jeda.mockClear()
+    unmount()
+    expect(jeda).toHaveBeenCalled()
+  })
 })

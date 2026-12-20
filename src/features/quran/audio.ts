@@ -1,8 +1,14 @@
 import { useSyncExternalStore } from 'react'
+import { QARI } from '../../lib/kredit'
 
 export function alamatAudio(surah: number, ayat: number): string {
   const kode = String(surah).padStart(3, '0') + String(ayat).padStart(3, '0')
-  return `https://verses.quran.com/Alafasy/mp3/${kode}.mp3`
+  return `${QARI.dasar}${kode}.mp3`
+}
+
+/** The ayah that follows in the same surah, or null after the last one (playback never crosses into the next surah). */
+export function ayatBerikut(nomor: number, jumlahAyat: number): number | null {
+  return Number.isInteger(nomor) && nomor >= 1 && nomor < jumlahAyat ? nomor + 1 : null
 }
 
 // One failure hides the play buttons until another surah is opened or the device is back online.
