@@ -1,0 +1,418 @@
+/* Buttons shared by the list and reading screens. */
+.tombol-utama,
+.tombol-garis,
+.tombol-kecil {
+  min-height: 44px;
+  padding: var(--jarak-2) var(--jarak-3);
+  border-radius: var(--sudut-kecil);
+  font: inherit;
+  font-weight: 600;
+}
+
+.tombol-utama {
+  border: 0;
+  background: var(--warna-aksen-teks);
+  color: var(--warna-teks-di-aksen);
+}
+
+.tombol-garis,
+.tombol-kecil {
+  border: 1px solid var(--warna-teks-redup);
+  background: transparent;
+  color: var(--warna-teks);
+}
+
+.tombol-kecil {
+  min-width: 44px;
+  padding: var(--jarak-1) var(--jarak-3);
+  font-size: 0.9375rem;
+}
+
+.tombol-utama:hover,
+.tombol-garis:hover,
+.tombol-kecil:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.tombol-garis:hover,
+.tombol-kecil:hover {
+  background: var(--warna-permukaan);
+}
+
+.tombol-utama:active {
+  box-shadow: inset 0 0 0 2px var(--warna-teks-di-aksen);
+}
+
+.tombol-garis:active,
+.tombol-kecil:active {
+  background: var(--warna-aksen-lembut);
+}
+
+/* Pressed and playing use the same marker as the active bottom-nav item: soft fill, accent text, bold. */
+.tombol-kecil[aria-pressed='true'],
+.tombol-kecil[data-aktif] {
+  background: var(--warna-aksen-lembut);
+  border-color: var(--warna-aksen-teks);
+  color: var(--warna-aksen-teks);
+  font-weight: 700;
+}
+
+.nomor-bulat {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  padding: 0 var(--jarak-1);
+  border: 1.5px solid var(--warna-aksen);
+  border-radius: var(--sudut-pil);
+  color: var(--warna-teks-redup);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sumber,
+.sumber p {
+  margin: var(--jarak-5) 0 0;
+  color: var(--warna-teks-redup);
+  font-size: 0.875rem;
+}
+
+.sumber p + p {
+  margin-top: var(--jarak-1);
+}
+
+/* List screen */
+
+.unduh-luring {
+  margin-bottom: var(--jarak-5);
+}
+
+.unduh-luring p {
+  margin: 0 0 var(--jarak-2);
+  color: var(--warna-teks-redup);
+}
+
+.unduh-luring label {
+  display: block;
+  margin-bottom: var(--jarak-1);
+}
+
+.unduh-luring progress {
+  width: 100%;
+  height: 0.5rem;
+  accent-color: var(--warna-aksen);
+}
+
+.bookmark {
+  margin-bottom: var(--jarak-5);
+}
+
+.bookmark h2 {
+  margin: 0 0 var(--jarak-2);
+  font-size: 1.125rem;
+}
+
+.bookmark ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bookmark a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.cari-surah label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: var(--jarak-1);
+}
+
+.cari-surah input {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--jarak-2) var(--jarak-3);
+  border: 1px solid var(--warna-teks-redup);
+  border-radius: var(--sudut-kecil);
+  background: var(--warna-permukaan);
+  color: var(--warna-teks);
+  font: inherit;
+}
+
+.bantuan {
+  margin: var(--jarak-1) 0 0;
+  color: var(--warna-teks-redup);
+  font-size: 0.875rem;
+}
+
+.kosong {
+  margin-top: var(--jarak-4);
+  color: var(--warna-teks-redup);
+}
+
+.baris-surah {
+  margin: var(--jarak-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.baris-surah li + li {
+  border-top: 1px solid var(--warna-garis);
+}
+
+.baris-surah a {
+  display: flex;
+  align-items: center;
+  gap: var(--jarak-3);
+  min-height: 44px;
+  padding: var(--jarak-3) var(--jarak-1);
+  color: var(--warna-teks);
+  text-decoration: none;
+}
+
+.baris-surah a:hover {
+  background: var(--warna-permukaan);
+}
+
+.baris-surah a:hover .baris-surah-nama {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.baris-surah a:active {
+  background: var(--warna-aksen-lembut);
+}
+
+.baris-surah-teks {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.baris-surah-nama {
+  font-weight: 700;
+}
+
+.baris-surah-ket {
+  color: var(--warna-teks-redup);
+  font-size: 0.9375rem;
+}
+
+.baris-surah-arab {
+  flex: none;
+  font-family: var(--huruf-arab);
+  font-size: 1.5rem;
+  line-height: 1.6;
+}
+
+/* Reading screen */
+
+.surah-bilah {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: calc(-1 * var(--jarak-5)) calc(-1 * var(--jarak-3)) 0;
+  padding: var(--jarak-2) var(--jarak-3);
+  background: var(--warna-latar);
+  border-bottom: 1px solid var(--warna-garis);
+}
+
+.surah-bilah-baris {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--jarak-3);
+}
+
+.surah-bilah-baris a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* The panel overlaps the text it adjusts, so it gets the one shadow on this screen to read as raised. */
+.panel-tampilan {
+  margin-top: var(--jarak-2);
+  padding: var(--jarak-3);
+  background: var(--warna-permukaan);
+  border: 1px solid var(--warna-garis);
+  border-radius: var(--sudut-sedang);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.12);
+}
+
+.panel-tampilan fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.panel-tampilan fieldset + fieldset {
+  margin-top: var(--jarak-3);
+}
+
+.panel-tampilan legend {
+  padding: 0;
+  margin-bottom: var(--jarak-1);
+  font-weight: 700;
+}
+
+.panel-tampilan label {
+  display: flex;
+  align-items: center;
+  gap: var(--jarak-2);
+  min-height: 44px;
+}
+
+.panel-tampilan input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--warna-aksen-teks);
+}
+
+.pilihan-ukuran {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--jarak-4);
+}
+
+.surah-kepala {
+  margin: var(--jarak-5) 0 var(--jarak-5);
+  text-align: center;
+}
+
+.surah-kepala .surah-arab {
+  margin: 0;
+  text-align: center;
+}
+
+.surah-kepala h1 {
+  margin: 0;
+}
+
+.surah-ket {
+  margin: var(--jarak-1) 0 0;
+  color: var(--warna-teks-redup);
+}
+
+/* Inside the sticky bar so a reader deep in a long surah still sees why the play buttons went away. */
+.catatan-audio {
+  margin: var(--jarak-1) 0 0;
+  color: var(--warna-teks-redup);
+  font-size: 0.875rem;
+}
+
+.surah-status {
+  margin: 0 0 var(--jarak-4);
+  color: var(--warna-teks-redup);
+}
+
+.surah-status p {
+  margin: 0 0 var(--jarak-3);
+}
+
+.daftar-ayat {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.daftar-ayat > li + li {
+  border-top: 1px solid var(--warna-garis);
+}
+
+/* 286 ayahs in Al-Baqarah: the browser skips layout and paint for blocks off screen. */
+.ayat {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 18rem;
+  scroll-margin-top: 4.5rem;
+  padding: var(--jarak-4) 0 var(--jarak-5);
+}
+
+.ayat:focus {
+  outline: none;
+}
+
+.ayat:focus-visible {
+  outline: 3px solid var(--warna-aksen-teks);
+  outline-offset: 4px;
+}
+
+.ayat-kepala {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--jarak-2);
+}
+
+.ayat-aksi {
+  display: flex;
+  gap: var(--jarak-2);
+}
+
+.ayat-arab {
+  margin: var(--jarak-4) 0 var(--jarak-3);
+}
+
+.ayat-latin {
+  margin: 0 0 var(--jarak-2);
+  color: var(--warna-aksen-teks);
+  font-weight: 600;
+}
+
+.ayat-terjemah {
+  margin: 0;
+  color: var(--warna-teks-redup);
+}
+
+.ayat-catatan {
+  margin-top: var(--jarak-3);
+  color: var(--warna-teks-redup);
+  font-size: 0.9375rem;
+}
+
+.ayat-catatan summary {
+  width: fit-content;
+  padding: 0.625rem 0;
+  color: var(--warna-aksen-teks);
+  font-weight: 600;
+}
+
+.ayat-catatan summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.ayat-catatan p {
+  margin: 0;
+}
+
+.surah-lain {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--jarak-3);
+  margin-top: var(--jarak-5);
+}
+
+.surah-lain a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.surah-lain a:last-child {
+  margin-left: auto;
+}
+
+.surah-tidak-ada a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
