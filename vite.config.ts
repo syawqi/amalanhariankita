@@ -11,6 +11,8 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'prompt',
+      // globPatterns already match the icons; the plugin adds manifest.webmanifest itself.
+      includeManifestIcons: false,
       manifest: {
         name: 'Ayat Ayat Motivasi',
         short_name: 'Ayat Motivasi',
@@ -27,7 +29,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,webmanifest,ttf}', 'fonts/OFL-*.txt'],
+        globPatterns: ['**/*.{js,css,html,svg,png,ttf}', 'fonts/OFL-*.txt'],
         globIgnores: ['quran-kemenag/**'],
         navigateFallback: 'index.html',
         runtimeCaching: [

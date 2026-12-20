@@ -255,6 +255,9 @@ input[type='radio']:not(:disabled) {
   top: var(--jarak-2);
   left: var(--jarak-2);
   z-index: 10;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   padding: var(--jarak-2) var(--jarak-3);
   background: var(--warna-permukaan);
   color: var(--warna-aksen-teks);
