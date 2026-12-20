@@ -19,12 +19,12 @@ function tanggalDari(nama) {
   return cocok[1];
 }
 
-export function jenisDari(url) {
-  if (!url) return 'ayat';
-  const alamat = new URL(url);
-  if (alamat.hostname === 'hadits.nu.or.id') return 'hadis';
-  if (alamat.pathname.startsWith('/doa')) return 'doa';
-  return 'ayat';
+// Every card carries its own label; an unknown one stops the build so a new kind gets noticed.
+const JENIS_LABEL = { HADIS: 'hadis', DOA: 'doa', '-': 'ayat' };
+
+export function jenisDari(label, file) {
+  if (!Object.hasOwn(JENIS_LABEL, label)) throw new Error(`${file}: label tidak dikenal: ${JSON.stringify(label)}`);
+  return JENIS_LABEL[label];
 }
 
 export function ubahKartu(kartu) {
@@ -33,10 +33,10 @@ export function ubahKartu(kartu) {
     if (typeof kartu[k] !== 'string' || kartu[k].trim() === '') throw new Error(`${kartu.file}: ${k} kosong atau bukan string`);
   }
   const { arab, latin, terjemah, sumber, url } = kartu;
-  return { tanggal, jenis: jenisDari(url), arab, latin, terjemah, sumber, url, file: kartu.file };
+  return { tanggal, jenis: jenisDari(kartu.label, kartu.file), arab, latin, terjemah, sumber, url, file: kartu.file };
 }
 
-/** `ambilSurah(id)` returns a Kemenag surah file ({ a, l, t }). */
+/** `ambilSurah(id)` returns a Kemenag surah file ({ a, l, t, f }). Reel items are always `ayat`. */
 export function ubahReel(namaBerkas, reel, ambilSurah) {
   const tanggal = tanggalDari(namaBerkas);
   if (typeof reel.sumber !== 'string' || reel.sumber.trim() === '') throw new Error(`${namaBerkas}: sumber kosong`);
@@ -48,27 +48,27 @@ export function ubahReel(namaBerkas, reel, ambilSurah) {
     const nomor = Number(cocok[2]);
     const data = ambilSurah(surah);
     if (nomor < 1 || nomor > data.a.length) throw new Error(`${namaBerkas}: ayat ${surah}:${nomor} tidak ada`);
-    return { a: data.a[nomor - 1], l: data.l[nomor - 1], t: data.t[nomor - 1] };
+    return { a: data.a[nomor - 1], l: data.l[nomor - 1], t: data.t[nomor - 1], f: data.f[nomor - 1] };
   });
   // Kemenag strings carry leading and trailing spaces; nothing else is changed.
   const gabung = (kunci) => ayat.map((x) => x[kunci].trim()).join(' ');
-  return { tanggal, jenis: 'ayat', arab: gabung('a'), latin: gabung('l'), terjemah: gabung('t'), sumber: reel.sumber };
+  const catatan = ayat.filter((x) => typeof x.f === 'string').map((x) => x.f.trim());
+  const butir = { tanggal, jenis: 'ayat', arab: gabung('a'), latin: gabung('l'), terjemah: gabung('t'), sumber: reel.sumber };
+  return catatan.length > 0 ? { ...butir, catatan } : butir;
 }
 
-/** One item per date: a card wins over a reel, and of two cards the one whose file name sorts first. */
+/**
+ * Every card is kept (the account published both cards of a day), ordered by file name so "-a-"
+ * comes before "-b-". A reel only fills a date that has no card.
+ */
 export function gabungKonten(kartu, reel) {
-  const perTanggal = new Map();
-  for (const k of [...kartu].sort((x, y) => x.file.localeCompare(y.file))) {
-    if (!perTanggal.has(k.tanggal)) perTanggal.set(k.tanggal, k);
-  }
-  for (const r of reel) {
-    if (!perTanggal.has(r.tanggal)) perTanggal.set(r.tanggal, r);
-  }
-  return [...perTanggal.values()]
+  const urutKartu = [...kartu].sort((x, y) => x.file.localeCompare(y.file));
+  const tanggalKartu = new Set(urutKartu.map((k) => k.tanggal));
+  const semua = [...urutKartu, ...reel.filter((r) => !tanggalKartu.has(r.tanggal))];
+  // Array.prototype.sort is stable, so cards of one date keep their file order.
+  return semua
     .sort((x, y) => x.tanggal.localeCompare(y.tanggal))
-    .map(({ tanggal, jenis, arab, latin, terjemah, sumber, url }) =>
-      url ? { tanggal, jenis, arab, latin, terjemah, sumber, url } : { tanggal, jenis, arab, latin, terjemah, sumber },
-    );
+    .map(({ file: _file, ...butir }) => butir);
 }
 
 const bacaJson = (berkas) => JSON.parse(readFileSync(berkas, 'utf8'));
@@ -93,12 +93,15 @@ function bangun(folder) {
 
   const hasil = gabungKonten(kartu, reel);
 
-  for (const butir of hasil.filter((k) => k.url)) {
-    const asal = sumberKartu.find((k) => k.url === butir.url && tanggalDari(k.file) === butir.tanggal);
-    if (!asal || asal.arab !== butir.arab || asal.latin !== butir.latin || asal.terjemah !== butir.terjemah) {
-      throw new Error(`${butir.tanggal}: teks kartu berubah`);
+  const kartuHasil = hasil.filter((k) => k.url);
+  const kartuSumber = [...sumberKartu].sort((x, y) => x.file.localeCompare(y.file));
+  if (kartuHasil.length !== kartuSumber.length) throw new Error('jumlah kartu di hasil berbeda dari sumber');
+  kartuHasil.forEach((butir, i) => {
+    const asal = kartuSumber[i];
+    if (asal.arab !== butir.arab || asal.latin !== butir.latin || asal.terjemah !== butir.terjemah || asal.sumber !== butir.sumber) {
+      throw new Error(`${asal.file}: teks kartu berubah`);
     }
-  }
+  });
 
   writeFileSync(berkasKeluar, JSON.stringify(hasil, null, 1) + '\n');
   const dariReel = hasil.filter((k) => !k.url).length;

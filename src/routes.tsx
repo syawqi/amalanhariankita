@@ -19,5 +19,6 @@ export const pageRoutes: RouteObject[] = [
   { path: 'doa', element: <Doa /> },
   { path: 'arsip', element: <Arsip /> },
   { path: 'arsip/:tanggal', element: <ArsipKonten /> },
+  { path: 'arsip/:tanggal/:urut', element: <ArsipKonten /> },
   { path: 'tentang', element: <Tentang /> },
 ]

@@ -7,8 +7,9 @@ import { terakhirDibaca } from '../quran/penanda'
 import { jadwalHari, NAMA_WAKTU, singkatanZona } from '../salat/hari'
 import { formatJam } from '../salat/hitung'
 import { useLokasi, type Lokasi } from '../salat/lokasi'
-import { AKUN_INSTAGRAM, formatTanggal, kontenHariIni, semuaKonten } from './konten'
+import { AKUN_INSTAGRAM, formatTanggal, kontenHariIni, semuaKonten, URL_INSTAGRAM } from './konten'
 import { KontenHarian } from './KontenHarian'
+import { KontenLain } from './KontenLain'
 import { sisaWaktu } from './sisa'
 import './beranda.css'
 
@@ -78,17 +79,19 @@ export function Beranda() {
           <h1>Hari ini</h1>
           <p className="beranda-keterangan">{formatTanggal(hariIni, true)}</p>
           <KontenHarian konten={konten} />
+          <KontenLain konten={konten} kapan="hari ini" />
         </>
       ) : (
         <>
           <h1>Konten {formatTanggal(konten.tanggal)}</h1>
           <p className="beranda-keterangan">Belum ada konten baru untuk hari ini. Ini konten terakhir.</p>
           <KontenHarian konten={konten} />
+          <KontenLain konten={konten} kapan="tanggal ini" />
         </>
       )}
       <Pintasan />
       <p className="beranda-instagram">
-        <a href="https://www.instagram.com/ayatayat_motivasi/" target="_blank" rel="noopener noreferrer" className="dengan-ikon">
+        <a href={URL_INSTAGRAM} target="_blank" rel="noopener noreferrer" className="dengan-ikon">
           <Ikon nama="tautan-luar" ukuran={20} />
           Instagram {AKUN_INSTAGRAM}
           <span className="hanya-pembaca-layar"> (membuka tab baru)</span>

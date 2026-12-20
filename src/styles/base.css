@@ -146,6 +146,42 @@ input[type='radio']:not(:disabled) {
   text-decoration: none;
 }
 
+/* Footnotes under a translation, in the Quran reader and on daily items. */
+.ayat-catatan {
+  margin-top: var(--jarak-3);
+  color: var(--warna-teks-redup);
+  font-size: 0.9375rem;
+}
+
+/* The footnote icon replaces the disclosure triangle; the note opening right below shows the state. */
+.ayat-catatan summary {
+  display: flex;
+  align-items: center;
+  gap: var(--jarak-2);
+  list-style: none;
+  width: fit-content;
+  padding: 0.625rem 0;
+  color: var(--warna-aksen-teks);
+  font-weight: 600;
+}
+
+.ayat-catatan summary::-webkit-details-marker {
+  display: none;
+}
+
+.ayat-catatan summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.ayat-catatan p {
+  margin: 0;
+}
+
+.ayat-catatan p + p {
+  margin-top: var(--jarak-2);
+}
+
 .sumber,
 .sumber p {
   margin: var(--jarak-5) 0 0;

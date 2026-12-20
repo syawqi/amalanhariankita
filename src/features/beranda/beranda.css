@@ -81,6 +81,20 @@
   resize: vertical;
 }
 
+/* Another item of the same date: one plain link under the item, not a second card. */
+
+.konten-lain {
+  margin: var(--jarak-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.konten-lain a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 /* Secondary rows: plain lines between them, the same row treatment as the surah list. */
 
 .pintasan {

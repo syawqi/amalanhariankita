@@ -63,6 +63,15 @@
   "url": "https://hadits.nu.or.id/shahih-muslim/5044"
  },
  {
+  "tanggal": "2026-11-19",
+  "jenis": "doa",
+  "arab": "رَبِّ اَوْزِعْنِيْٓ اَنْ اَشْكُرَ نِعْمَتَكَ الَّتِيْٓ اَنْعَمْتَ عَلَيَّ وَعَلٰى وَالِدَيَّ وَاَنْ اَعْمَلَ صَالِحًا تَرْضٰىهُ وَاَدْخِلْنِيْ بِرَحْمَتِكَ فِيْ عِبَادِكَ الصّٰلِحِيْنَ",
+  "latin": "rabbi auzi‘nî an asykura ni‘matakallatî an‘amta ‘alayya wa ‘alâ wâlidayya wa an a‘mala shâliḫan tardlâhu wa adkhilnî biraḫmatika fî ‘ibâdikash-shâliḫîn",
+  "terjemah": "Ya Tuhanku, anugerahkanlah aku (ilham dan kemampuan) untuk tetap mensyukuri nikmat-Mu yang telah Engkau anugerahkan kepadaku dan kepada kedua orang tuaku dan untuk tetap mengerjakan kebajikan yang Engkau ridai. (Aku memohon pula) masukkanlah aku dengan rahmat-Mu ke dalam golongan hamba-hamba-Mu yang saleh.",
+  "sumber": "Doa Nabi Sulaiman · An-Naml : 19",
+  "url": "https://quran.nu.or.id/an-naml/19"
+ },
+ {
   "tanggal": "2026-11-20",
   "jenis": "hadis",
   "arab": "إِنَّ مِنْ أَفْضَلِ أَيَّامِكُمْ يَوْمَ الْجُمُعَةِ … فَأَكْثِرُوا عَلَيَّ مِنْ الصَّلَاةِ فِيهِ فَإِنَّ صَلَاتَكُمْ مَعْرُوضَةٌ عَلَيَّ",
@@ -117,6 +126,15 @@
   "url": "https://hadits.nu.or.id/shahih-bukhari/5649"
  },
  {
+  "tanggal": "2026-11-25",
+  "jenis": "doa",
+  "arab": "اَللّٰهُمَّ اغْفِرْ لِيْ ذَنْبِيْ وَأَذْهِبْ غَيْظَ قَلْبِيْ وَأَجِرْنِيْ مِنَ الشَّيْطَانِ",
+  "latin": "Allâhummaghfirlî dzanbî, wa adzhib ghaizha qalbî, wa ajirnî minas syaithâni",
+  "terjemah": "Tuhanku, ampunilah dosaku, redamlah murka hatiku, dan lindungilah diriku dari pengaruh setan.",
+  "sumber": "Doa meredam marah · Al-Adzkâr, Imam Nawawi",
+  "url": "https://quran.nu.or.id/doa/doa-kualitas-diri/doa-ketika-sedang-marah"
+ },
+ {
   "tanggal": "2026-11-26",
   "jenis": "ayat",
   "arab": "اِنَّمَا الْمُؤْمِنُوْنَ اِخْوَةٌ فَاَصْلِحُوْا بَيْنَ اَخَوَيْكُمْ وَاتَّقُوا اللّٰهَ لَعَلَّكُمْ تُرْحَمُوْنَ",
@@ -154,12 +172,21 @@
  },
  {
   "tanggal": "2026-11-30",
-  "jenis": "hadis",
+  "jenis": "doa",
   "arab": "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",
   "latin": "Allâhumma a‘innî ‘alâ dzikrika wa syukrika wa ḫusni ‘ibâdatik",
   "terjemah": "“Ya Allah, bantulah aku untuk berdzikir dan bersyukur kepada-Mu serta beribadah kepada-Mu dengan baik.”",
   "sumber": "HR. Abu Daud",
   "url": "https://hadits.nu.or.id/sunan-abu-daud/1301"
+ },
+ {
+  "tanggal": "2026-11-30",
+  "jenis": "doa",
+  "arab": "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً إِنَّكَ أَنْتَ الْوَهَّابُ",
+  "latin": "rabbanâ lâ tuzigh qulûbanâ ba‘da idz hadaitanâ wa hab lanâ min ladunka raḫmatan innaka antal wahhâb",
+  "terjemah": "Wahai Tuhan kami, janganlah Engkau jadikan hati kami condong kepada kesesatan sesudah Engkau beri petunjuk kepada kami. Karuniakanlah kepada kami rahmat dari sisi-Mu. Sungguh Engkaulah Dzat yang Maha Pemberi karunia.",
+  "sumber": "Doa mohon istiqamah · Ali ‘Imran : 8",
+  "url": "https://quran.nu.or.id/doa/doa-kualitas-diri/doa-mohon-istiqamah"
  },
  {
   "tanggal": "2026-12-01",
@@ -309,7 +336,10 @@
   "arab": "مَنْ عَمِلَ صَالِحًا مِّنْ ذَكَرٍ اَوْ اُنْثٰى وَهُوَ مُؤْمِنٌ فَلَنُحْيِيَنَّهٗ حَيٰوةً طَيِّبَةًۚ وَلَنَجْزِيَنَّهُمْ اَجْرَهُمْ بِاَحْسَنِ مَا كَانُوْا يَعْمَلُوْنَ",
   "latin": "Man ‘amila ṣāliḥam min żakarin au unṡā wa huwa mu'minun fa lanuḥyiyannahū ḥayātan ṭayyibah(tan), wa lanajziyannahum ajrahum bi'aḥsani mā kānū ya‘malūn(a).",
   "terjemah": "Siapa yang mengerjakan kebajikan, baik laki-laki maupun perempuan, sedangkan dia seorang mukmin, sungguh, Kami pasti akan berikan kepadanya kehidupan yang baik421) dan akan Kami beri balasan dengan pahala yang lebih baik daripada apa yang selalu mereka kerjakan.",
-  "sumber": "QS An-Nahl : 97"
+  "sumber": "QS An-Nahl : 97",
+  "catatan": [
+   "421) Ayat ini menekankan bahwa laki-laki dan perempuan mendapat pahala yang sama dan bahwa amal kebajikan harus dilandasi iman."
+  ]
  },
  {
   "tanggal": "2026-12-23",

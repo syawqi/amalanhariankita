@@ -56,3 +56,26 @@ it.each(['2026-12-21', '2026-12-31', '2026-12-15', 'kemarin'])('does not show an
   const masaDepan = semuaKonten.find((k) => k.tanggal === tanggal)
   if (masaDepan) expect(screen.queryByText(masaDepan.terjemah)).not.toBeInTheDocument()
 })
+
+it('lists both items of a day and opens the second at its own address', async () => {
+  const router = buka('/arsip')
+  const november = screen.getByRole('list', { name: 'November 2026' })
+  const hari = within(november)
+    .getAllByRole('link')
+    .filter((a) => a.getAttribute('href')?.startsWith('/arsip/2026-11-30'))
+  expect(hari.map((a) => a.getAttribute('href'))).toEqual(['/arsip/2026-11-30', '/arsip/2026-11-30/2'])
+  await userEvent.click(hari[1])
+  expect(router.state.location.pathname).toBe('/arsip/2026-11-30/2')
+  expect(screen.getByText('Doa mohon istiqamah · Ali ‘Imran : 8', { exact: false })).toBeInTheDocument()
+  await userEvent.click(screen.getByRole('link', { name: /Ada satu lagi untuk tanggal ini: HR\. Abu Daud/ }))
+  expect(router.state.location.pathname).toBe('/arsip/2026-11-30')
+})
+
+it.each(['/arsip/2026-11-30/3', '/arsip/2026-11-30/0', '/arsip/2026-11-30/dua', '/arsip/2026-12-21/2', '/arsip/2026-12-21/1'])(
+  'does not show an item at %s',
+  (alamat) => {
+    buka(alamat)
+    expect(screen.getByRole('heading', { level: 1, name: 'Konten tidak ditemukan' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Bagikan' })).not.toBeInTheDocument()
+  },
+)

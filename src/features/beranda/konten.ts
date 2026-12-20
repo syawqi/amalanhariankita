@@ -8,33 +8,52 @@ export type Konten = {
   terjemah: string
   sumber: string
   url?: string
+  /** Kemenag footnotes of a reel item's ayahs, in order. */
+  catatan?: string[]
 }
 
-// Generated and checked by scripts/build-konten.mjs, sorted ascending by date.
+// Generated and checked by scripts/build-konten.mjs: ascending by date, a day's cards in their published order.
 export const semuaKonten = kontenJson as Konten[]
 
 export const AKUN_INSTAGRAM = '@ayatayat_motivasi'
+export const URL_INSTAGRAM = 'https://www.instagram.com/ayatayat_motivasi/'
 
 export const LABEL_JENIS: Record<Konten['jenis'], string> = { ayat: 'Ayat', hadis: 'Hadis', doa: 'Doa' }
 
 const POLA_TANGGAL = /^(\d{4})-(\d{2})-(\d{2})$/
 
-/** The latest item dated on or before `hariIni`; items dated later stay hidden. */
+const POLA_URUT = /^[1-9]\d*$/
+
+/** The first item of the latest date on or before `hariIni`; items dated later stay hidden. */
 export function kontenHariIni(semua: Konten[], hariIni: string): Konten | null {
   for (let i = semua.length - 1; i >= 0; i--) {
-    if (semua[i].tanggal <= hariIni) return semua[i]
+    if (semua[i].tanggal <= hariIni) return semua.find((k) => k.tanggal === semua[i].tanggal) ?? null
   }
   return null
 }
 
+/** Newest date first; items of one date stay in their published order. */
 export function arsip(semua: Konten[], hariIni: string): Konten[] {
-  return semua.filter((k) => k.tanggal <= hariIni).reverse()
+  return semua.filter((k) => k.tanggal <= hariIni).sort((a, b) => b.tanggal.localeCompare(a.tanggal))
 }
 
-/** The item for one date, or null when there is none or the date is still ahead. */
-export function kontenTanggal(semua: Konten[], tanggal: string, hariIni: string): Konten | null {
-  if (!POLA_TANGGAL.test(tanggal) || tanggal > hariIni) return null
-  return semua.find((k) => k.tanggal === tanggal) ?? null
+export function kontenPadaTanggal(semua: Konten[], tanggal: string): Konten[] {
+  return semua.filter((k) => k.tanggal === tanggal)
+}
+
+/**
+ * The item at position `urut` (1-based, from the URL) of a date, or null when there is none or the
+ * date is still ahead.
+ */
+export function kontenTanggal(semua: Konten[], tanggal: string, hariIni: string, urut = '1'): Konten | null {
+  if (!POLA_TANGGAL.test(tanggal) || tanggal > hariIni || !POLA_URUT.test(urut)) return null
+  return kontenPadaTanggal(semua, tanggal)[Number(urut) - 1] ?? null
+}
+
+/** `#/arsip/<tanggal>` for a day's first item, `#/arsip/<tanggal>/<urut>` for the ones after it. */
+export function alamatArsip(semua: Konten[], k: Konten): string {
+  const urut = kontenPadaTanggal(semua, k.tanggal).indexOf(k) + 1
+  return urut > 1 ? `/arsip/${k.tanggal}/${urut}` : `/arsip/${k.tanggal}`
 }
 
 // new Date('YYYY-MM-DD') is midnight UTC, which is the previous day west of Greenwich.

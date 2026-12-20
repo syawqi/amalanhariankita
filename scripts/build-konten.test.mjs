@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FOLDER_BAWAAN, gabungKonten, jenisDari, ubahKartu, ubahReel } from './build-konten.mjs';
+import { FOLDER_BAWAAN, gabungKonten, ubahKartu, ubahReel } from './build-konten.mjs';
 
 const konten = JSON.parse(readFileSync('src/data/konten.json', 'utf8'));
 const folderKonten = process.env.KONTEN || FOLDER_BAWAAN;
@@ -23,6 +23,7 @@ const kartuContoh = {
 test('card text is copied unchanged', { skip: tanpaFolder }, () => {
   const kartu = JSON.parse(readFileSync(join(folderKonten, 'kartu/kartu-desember2.json'), 'utf8'));
   const butir = konten.find((k) => k.tanggal === '2026-12-19');
+  assert.equal(butir.jenis, 'ayat');
   assert.equal(butir.arab, kartu[0].arab);
   assert.equal(butir.latin, kartu[0].latin);
   assert.equal(butir.terjemah, kartu[0].terjemah);
@@ -43,6 +44,15 @@ test('reel 2026-12-18 becomes Al-Insyirah 1–8 from Kemenag data', () => {
   assert.equal(butir.sumber, 'QS Al-Insyirah : 1–8');
   assert.equal(butir.jenis, 'ayat');
   assert.equal('url' in butir, false);
+  assert.equal('catatan' in butir, false);
+});
+
+test('a reel item carries the Kemenag footnotes of its ayahs', () => {
+  const butir = konten.find((k) => k.tanggal === '2026-12-22');
+  const f = surah(16).f[96];
+  assert.equal(typeof f, 'string');
+  assert.deepEqual(butir.catatan, [f.trim()]);
+  assert.match(butir.terjemah, /421\)/);
 });
 
 test('a reel takes its ayahs in the order of its audio files', () => {
@@ -58,28 +68,48 @@ test('a reel naming an ayah that does not exist is rejected', () => {
   assert.throws(() => ubahReel('2026-12-18-x.json', reel, surah), /94:9/);
 });
 
-test('dates are unique and sorted', () => {
+test('sorted by date, then by card order; at most one reel item per date', () => {
   const tanggal = konten.map((k) => k.tanggal);
   assert.ok(tanggal.length > 0);
-  assert.deepEqual(tanggal, [...new Set(tanggal)].sort());
+  assert.deepEqual(tanggal, [...tanggal].sort());
   for (const t of tanggal) assert.match(t, /^\d{4}-\d{2}-\d{2}$/);
+  for (const t of new Set(tanggal)) {
+    const hari = konten.filter((k) => k.tanggal === t);
+    const reel = hari.filter((k) => !k.url);
+    assert.ok(reel.length === 0 || hari.length === 1, `${t}: reel bersama item lain`);
+  }
 });
 
-test('a card wins over a reel on the same date, and the first card of a date wins', () => {
+test('both cards of a day are kept, -a- first', () => {
+  const hari = konten.filter((k) => k.tanggal === '2026-11-30');
+  assert.equal(hari.length, 2);
+  assert.equal(hari[0].sumber, 'HR. Abu Daud');
+  assert.equal(hari[1].sumber, 'Doa mohon istiqamah · Ali ‘Imran : 8');
+});
+
+test('a card wins over a reel on the same date, and cards of a date keep file order', () => {
   const kartuA = ubahKartu({ ...kartuContoh, file: '2026-12-20-a-hr-muslim' });
   const kartuB = ubahKartu({ ...kartuContoh, file: '2026-12-20-b-doa', sumber: 'kedua' });
   const reel = { tanggal: '2026-12-20', jenis: 'ayat', arab: 'r', latin: 'r', terjemah: 'r', sumber: 'reel' };
   const lain = { ...reel, tanggal: '2026-12-18' };
   const hasil = gabungKonten([kartuB, kartuA], [reel, lain]);
-  assert.deepEqual(hasil.map((k) => k.tanggal), ['2026-12-18', '2026-12-20']);
-  assert.equal(hasil[1].sumber, 'HR. Muslim');
+  assert.deepEqual(hasil.map((k) => [k.tanggal, k.sumber]), [['2026-12-18', 'reel'], ['2026-12-20', 'HR. Muslim'], ['2026-12-20', 'kedua']]);
+  assert.equal('file' in hasil[1], false);
 });
 
-test('jenis follows the source address', () => {
-  assert.equal(jenisDari('https://hadits.nu.or.id/sunan-abu-daud/1301'), 'hadis');
-  assert.equal(jenisDari('https://quran.nu.or.id/doa/doa-kualitas-diri/doa-mohon-istiqamah'), 'doa');
-  assert.equal(jenisDari('https://quran.nu.or.id/an-naml/19'), 'ayat');
-  assert.equal(jenisDari(undefined), 'ayat');
+test('jenis comes from the card label', () => {
+  assert.equal(ubahKartu({ ...kartuContoh, label: 'HADIS' }).jenis, 'hadis');
+  assert.equal(ubahKartu({ ...kartuContoh, label: 'DOA' }).jenis, 'doa');
+  assert.equal(ubahKartu({ ...kartuContoh, label: '-' }).jenis, 'ayat');
+  assert.throws(() => ubahKartu({ ...kartuContoh, label: 'SHOLAWAT' }), /label tidak dikenal/);
+});
+
+test('the doa of Nabi Sulaiman is a doa and the Abu Daud doa of 30 Nov is a doa', () => {
+  const sulaiman = konten.find((k) => k.sumber === 'Doa Nabi Sulaiman · An-Naml : 19');
+  assert.equal(sulaiman.url, 'https://quran.nu.or.id/an-naml/19');
+  assert.equal(sulaiman.jenis, 'doa');
+  const abuDaud = konten.find((k) => k.tanggal === '2026-11-30' && k.url === 'https://hadits.nu.or.id/sunan-abu-daud/1301');
+  assert.equal(abuDaud.jenis, 'doa');
 });
 
 test('a card without a dated file name is rejected', () => {

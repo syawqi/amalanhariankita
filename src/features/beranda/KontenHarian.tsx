@@ -37,8 +37,20 @@ export function KontenHarian({ konten }: { konten: Konten }) {
       </p>
       <p className="konten-latin">{konten.latin}</p>
       <p className="konten-terjemah">{konten.terjemah}</p>
+      {konten.catatan && konten.catatan.length > 0 && (
+        <details className="ayat-catatan">
+          <summary>
+            <Ikon nama="catatan" ukuran={20} />
+            Catatan kaki
+          </summary>
+          {konten.catatan.map((c) => (
+            <p key={c}>{c}</p>
+          ))}
+        </details>
+      )}
       <Sumber konten={konten} />
-      <Bagikan teks={teksBagikan(konten)} />
+      {/* Keyed by the text so a status from the previous item does not carry over. */}
+      <Bagikan key={teksBagikan(konten)} teks={teksBagikan(konten)} />
     </article>
   )
 }

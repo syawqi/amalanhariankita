@@ -1,8 +1,9 @@
 import { Link, useParams } from 'react-router-dom'
 import { useHariIni } from '../../lib/tanggal'
 import { Ikon } from '../../ui/Ikon'
-import { arsip, cuplikan, formatTanggal, kelompokBulan, kontenTanggal, LABEL_JENIS, semuaKonten } from './konten'
+import { alamatArsip, arsip, cuplikan, formatTanggal, kelompokBulan, kontenTanggal, LABEL_JENIS, semuaKonten } from './konten'
 import { KontenHarian } from './KontenHarian'
+import { KontenLain } from './KontenLain'
 import './beranda.css'
 
 function KembaliKeArsip() {
@@ -35,8 +36,8 @@ export function Arsip() {
             <h2 id={`bulan-${isi[0].tanggal}`}>{bulan}</h2>
             <ol className="arsip-daftar" aria-label={bulan}>
               {isi.map((k) => (
-                <li key={k.tanggal}>
-                  <Link to={`/arsip/${k.tanggal}`}>
+                <li key={alamatArsip(semuaKonten, k)}>
+                  <Link to={alamatArsip(semuaKonten, k)}>
                     <span className="arsip-ket">
                       <time dateTime={k.tanggal}>{formatTanggal(k.tanggal)}</time> · {LABEL_JENIS[k.jenis]}
                     </span>
@@ -52,11 +53,11 @@ export function Arsip() {
   )
 }
 
-/** One archived item. A date still ahead reads as not found, like a date without content. */
+/** One archived item. A date still ahead reads as not found, like a date or position without content. */
 export function ArsipKonten() {
-  const { tanggal = '' } = useParams()
+  const { tanggal = '', urut } = useParams()
   const hariIni = useHariIni()
-  const konten = kontenTanggal(semuaKonten, tanggal, hariIni)
+  const konten = kontenTanggal(semuaKonten, tanggal, hariIni, urut)
 
   if (!konten) {
     return (
@@ -71,6 +72,7 @@ export function ArsipKonten() {
     <div className="arsip">
       <h1>Konten {formatTanggal(konten.tanggal)}</h1>
       <KontenHarian konten={konten} />
+      <KontenLain konten={konten} kapan="tanggal ini" />
       <KembaliKeArsip />
     </div>
   )

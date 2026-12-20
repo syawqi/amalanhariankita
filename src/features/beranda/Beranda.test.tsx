@@ -115,6 +115,63 @@ describe('sharing', () => {
   })
 })
 
+it('links to the second item of a day that has two', () => {
+  mulaiWaktu(new Date(2026, 10, 30, 7))
+  tampil()
+  expect(screen.getByText(konten('2026-11-30').terjemah)).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Ada satu lagi untuk hari ini: Doa mohon istiqamah · Ali ‘Imran : 8' })).toHaveAttribute(
+    'href',
+    '/arsip/2026-11-30/2',
+  )
+})
+
+it('has no link to another item on a day with one', () => {
+  mulaiWaktu(new Date(2026, 11, 19, 7))
+  tampil()
+  expect(screen.queryByRole('link', { name: /ada satu lagi/i })).not.toBeInTheDocument()
+})
+
+describe('footnotes', () => {
+  it('shows the Kemenag footnote of a reel item under the translation', () => {
+    mulaiWaktu(new Date(2026, 11, 22, 7))
+    const { container } = tampil()
+    const catatan = konten('2026-12-22').catatan ?? []
+    expect(catatan.length).toBeGreaterThan(0)
+    const rincian = container.querySelector('details')
+    expect(rincian).not.toBeNull()
+    expect(screen.getByText('Catatan kaki')).toBeInTheDocument()
+    expect(screen.getByText(catatan[0])).toBeInTheDocument()
+  })
+
+  it('renders no footnote section for an item without footnotes', () => {
+    mulaiWaktu(new Date(2026, 11, 20, 7))
+    const { container } = tampil()
+    expect(container.querySelector('details')).toBeNull()
+  })
+
+  it('leaves the footnotes out of the shared text', async () => {
+    mulaiWaktu(new Date(2026, 11, 22, 7))
+    const writeText = vi.fn().mockResolvedValue(undefined)
+    pasang('clipboard', { writeText })
+    tampil()
+    await userEvent.click(screen.getByRole('button', { name: 'Bagikan' }))
+    expect(writeText.mock.calls[0][0]).not.toContain('Ayat ini menekankan')
+  })
+})
+
+it('clears the copy status when the item changes', async () => {
+  mulaiWaktu(new Date(2026, 11, 19, 23, 59))
+  pasang('clipboard', { writeText: vi.fn().mockResolvedValue(undefined) })
+  tampil()
+  await userEvent.click(screen.getByRole('button', { name: 'Bagikan' }))
+  expect(await screen.findByRole('status')).toHaveTextContent('Teks sudah disalin')
+  vi.setSystemTime(new Date(2026, 11, 20, 0, 1))
+  act(() => {
+    document.dispatchEvent(new Event('visibilitychange'))
+  })
+  expect(screen.getByRole('status')).toBeEmptyDOMElement()
+})
+
 it('links to the Instagram account in a new tab', () => {
   mulaiWaktu(new Date(2026, 11, 19, 7))
   tampil()
