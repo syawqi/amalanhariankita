@@ -428,4 +428,34 @@ describe('sequential playback', () => {
     unmount()
     expect(jeda).toHaveBeenCalled()
   })
+
+  it('clears the active ayah when the browser refuses to start an auto-advanced one', async () => {
+    const audio = await mulaiDari(1, 2)
+    putar.mockRejectedValueOnce(new DOMException('blocked', 'NotAllowedError'))
+    fireEvent.ended(audio)
+    await vi.waitFor(() => expect(screen.queryByRole('button', { name: /^Hentikan/ })).not.toBeInTheDocument())
+    expect(screen.queryByText(/Audio tidak bisa dimuat/)).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Putar ayat 3' }))
+    expect(screen.getByRole('button', { name: 'Hentikan ayat 3' })).toBeInTheDocument()
+  })
+
+  it('ignores the AbortError a changed source gives the previous play', async () => {
+    let tolak = () => {}
+    putar.mockImplementationOnce(() => new Promise<void>((_ok, gagal) => (tolak = () => gagal(new DOMException('', 'AbortError')))))
+    const audio = await mulaiDari(1, 2)
+    fireEvent.ended(audio)
+    tolak()
+    await act(async () => {})
+    expect(screen.getByRole('button', { name: 'Hentikan ayat 3' })).toBeInTheDocument()
+  })
+
+  it('keeps the ayah the reader jumped to when an older play is refused late', async () => {
+    let tolak = () => {}
+    putar.mockImplementationOnce(() => new Promise<void>((_ok, gagal) => (tolak = () => gagal(new DOMException('', 'NotAllowedError')))))
+    await mulaiDari(1, 2)
+    await userEvent.click(screen.getByRole('button', { name: 'Putar ayat 5' }))
+    tolak()
+    await act(async () => {})
+    expect(screen.getByRole('button', { name: 'Hentikan ayat 5' })).toBeInTheDocument()
+  })
 })

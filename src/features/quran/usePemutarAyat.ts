@@ -26,7 +26,12 @@ export function usePemutarAyat(surah: number, jumlahAyat: number) {
       if (!el) return
       el.src = alamatAudio(surah, nomor)
       // A failed source also fires "error" on the element, which is where failure is handled.
-      el.play()?.catch(() => {})
+      el.play()?.catch((e: unknown) => {
+        // Changing src rejects the previous play with AbortError. Any other refusal (no gesture on
+        // auto-advance, lock screen) fires no event, so the state must be cleared here.
+        if (e instanceof DOMException && e.name === 'AbortError') return
+        if (diputarRef.current === nomor) setDiputar(null)
+      })
       setDiputar(nomor)
       const lanjut = ayatBerikut(nomor, jumlahAyat)
       if (lanjut !== null) {
@@ -55,8 +60,11 @@ export function usePemutarAyat(surah: number, jumlahAyat: number) {
     const siap = berikutnya
     return () => {
       el?.pause()
-      el?.removeAttribute('src')
-      if (siap.current) siap.current.removeAttribute('src')
+      // load() after dropping src also cancels a download still in flight.
+      for (const e of [el, siap.current]) {
+        e?.removeAttribute('src')
+        e?.load()
+      }
     }
   }, [])
 

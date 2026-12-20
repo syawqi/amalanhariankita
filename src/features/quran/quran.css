@@ -199,6 +199,7 @@
   content-visibility: auto;
   contain-intrinsic-size: auto 18rem;
   scroll-margin-top: 4.5rem;
+  scroll-margin-bottom: calc(var(--tinggi-bilah-bawah) + env(safe-area-inset-bottom));
   padding: var(--jarak-4) 0 var(--jarak-5);
 }
 
