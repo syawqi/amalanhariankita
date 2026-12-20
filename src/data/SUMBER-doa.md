@@ -24,9 +24,26 @@ yang disalin dari halaman yang sama, tanpa perubahan lain. Kartu di `src/data/ko
 disimpan dengan cara yang sama. Untuk sholawat yang terdiri atas beberapa bait, setiap bait
 disimpan sebagai satu `bagian`; di `zikir.json` bagian-bagian itu digabung dengan baris baru.
 
-Yang tidak disalin: judul berhuruf Arab di atas bacaan, keterangan tentang keutamaan atau sejarah
-bacaan, dan nama penyalin, penerjemah, dan pentransliterasi. Dari bagian "Sumber & keterangan"
-hanya diambil potongan yang menyebut asal teks (kitab atau penyusun), disimpan di `asal`.
+Penanda awal dan akhir di `scripts/doa-sumber.json` dibuat oleh `npm run data:doa -- --usul <url>`
+dari teks halaman itu sendiri (kata pertama dan terakhir setiap paragraf), tidak diketik. Yang
+diisi tangan hanya `id`, `kelompok`, `tasbih`, `target`, dan pilihan nomor kata untuk `asal`.
+Setelah menulis `doa.json`, skrip membacanya kembali dan memeriksa bahwa setiap teks NU ada apa
+adanya di halamannya; bila tidak, pembuatan data gagal.
+
+Yang tidak disalin: judul berhuruf Arab di atas bacaan, keterangan tentang keutamaan, sejarah, atau
+riwayat hidup, dan nama penyalin, penerjemah, dan pentransliterasi. Dari bagian "Sumber & keterangan"
+hanya diambil potongan yang menyebut kitab atau penyusun, disimpan di `asal` dengan labelnya
+(Kitab, Penyusun, atau Rujukan), tanpa koma atau titik di ujungnya.
+
+## robots.txt
+
+`https://quran.nu.or.id/robots.txt` (dibaca 20 Desember 2026): untuk semua agen (`User-agent: *`)
+`Allow: /`, jadi `/wirid/` dan `/doa/` tidak dilarang, dengan
+`Content-Signal: search=yes,ai-train=no,use=reference`. Berkas yang sama melarang seluruh situs
+(`Disallow: /`) untuk sejumlah perayap dan agen AI yang disebut namanya, antara lain ClaudeBot,
+Claude-User, anthropic-ai, GPTBot, dan ChatGPT-User. Skrip ini memakai agen
+`build-script (Node.js)`, tetapi dijalankan oleh Claude (asisten AI) atas permintaan pemilik.
+Halaman diambil sekali (10 halaman) dan disimpan; pembuatan ulang memakai simpanan itu.
 
 ## Ayat pilihan
 

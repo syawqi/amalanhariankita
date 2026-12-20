@@ -72,12 +72,12 @@ export function PilihKota({ onPilih }: { onPilih(l: Lokasi): void }) {
         (hasil.length === 0 ? (
           <p className="kosong">Tidak ada kota atau kabupaten yang cocok dengan “{cari.trim()}”.</p>
         ) : (
-          <ul className="baris-kota" aria-label="Daftar kota">
+          <ul className="daftar-baris baris-kota" aria-label="Daftar kota">
             {hasil.map((k) => (
               <li key={k.nama}>
                 <button type="button" onClick={() => onPilih({ nama: k.nama, lat: k.lat, lon: k.lon, zona: k.zona })}>
-                  <span className="baris-kota-nama">{k.nama}</span>{' '}
-                  <span className="baris-kota-ket">{k.provinsi}</span>
+                  <span className="baris-nama">{k.nama}</span>{' '}
+                  <span className="baris-ket">{k.provinsi}</span>
                 </button>
               </li>
             ))}

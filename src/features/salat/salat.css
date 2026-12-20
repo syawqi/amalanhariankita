@@ -166,46 +166,11 @@
 
 .baris-kota {
   margin: var(--jarak-3) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.baris-kota li + li {
-  border-top: 1px solid var(--warna-garis);
 }
 
 .baris-kota button {
-  display: flex;
   flex-direction: column;
   align-items: flex-start;
-  width: 100%;
   min-height: 48px;
   padding: var(--jarak-2) var(--jarak-1);
-  border: 0;
-  background: transparent;
-  color: var(--warna-teks);
-  font: inherit;
-  text-align: left;
-}
-
-.baris-kota button:hover {
-  background: var(--warna-permukaan);
-}
-
-.baris-kota button:hover .baris-kota-nama {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.baris-kota button:active {
-  background: var(--warna-aksen-lembut);
-}
-
-.baris-kota-nama {
-  font-weight: 700;
-}
-
-.baris-kota-ket {
-  color: var(--warna-teks-redup);
-  font-size: 0.9375rem;
 }

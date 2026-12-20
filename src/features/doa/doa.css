@@ -37,48 +37,14 @@
   text-decoration: none;
 }
 
-/* Titles only: one reading opens at a time, the same row treatment as the surah list. */
+/* Titles only: one reading opens at a time. */
 
 .doa-daftar {
   margin: var(--jarak-4) 0 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--warna-garis);
-}
-
-.doa-daftar li {
-  border-bottom: 1px solid var(--warna-garis);
 }
 
 .doa-daftar a {
-  display: flex;
   flex-direction: column;
-  min-height: 44px;
-  padding: var(--jarak-3) var(--jarak-1);
-  color: var(--warna-teks);
-  text-decoration: none;
-}
-
-.doa-daftar a:hover {
-  background: var(--warna-permukaan);
-}
-
-.doa-daftar a:hover .doa-daftar-judul {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.doa-daftar a:active {
-  background: var(--warna-aksen-lembut);
-}
-
-.doa-daftar-judul {
-  font-weight: 700;
-}
-
-.doa-daftar-ket {
-  color: var(--warna-teks-redup);
-  font-size: 0.9375rem;
 }
 
 /* Reading: the Arabic is the focal point, centred like the account's cards; everything after it is quieter. */

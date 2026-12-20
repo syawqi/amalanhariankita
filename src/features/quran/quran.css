@@ -81,35 +81,11 @@
 
 .baris-surah {
   margin: var(--jarak-4) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.baris-surah li + li {
-  border-top: 1px solid var(--warna-garis);
 }
 
 .baris-surah a {
-  display: flex;
   align-items: center;
   gap: var(--jarak-3);
-  min-height: 44px;
-  padding: var(--jarak-3) var(--jarak-1);
-  color: var(--warna-teks);
-  text-decoration: none;
-}
-
-.baris-surah a:hover {
-  background: var(--warna-permukaan);
-}
-
-.baris-surah a:hover .baris-surah-nama {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.baris-surah a:active {
-  background: var(--warna-aksen-lembut);
 }
 
 .baris-surah-teks {
@@ -117,15 +93,6 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-}
-
-.baris-surah-nama {
-  font-weight: 700;
-}
-
-.baris-surah-ket {
-  color: var(--warna-teks-redup);
-  font-size: 0.9375rem;
 }
 
 .baris-surah-arab {

@@ -34,7 +34,7 @@ export function Arsip() {
         kelompok.map(({ bulan, isi }) => (
           <section key={bulan} aria-labelledby={`bulan-${isi[0].tanggal}`}>
             <h2 id={`bulan-${isi[0].tanggal}`}>{bulan}</h2>
-            <ol className="arsip-daftar" aria-label={bulan}>
+            <ol className="daftar-baris arsip-daftar" aria-label={bulan}>
               {isi.map((k) => (
                 <li key={alamatArsip(semuaKonten, k)}>
                   <Link to={alamatArsip(semuaKonten, k)}>

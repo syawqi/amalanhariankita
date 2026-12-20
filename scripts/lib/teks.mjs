@@ -20,13 +20,14 @@ function bukaEntitas(s) {
   });
 }
 
+const tanpaSkrip = (html) => html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, '');
+
 /**
  * Same steps, in the same order, as the content project's card scripts: drop script and style,
  * replace each tag with a space, collapse whitespace, decode entities, NFC-normalise.
  */
 export function teksHalaman(html) {
-  const tanpaSkrip = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, '');
-  const tanpaTag = tanpaSkrip.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  const tanpaTag = tanpaSkrip(html).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
   return nfc(bukaEntitas(tanpaTag));
 }
 
@@ -56,7 +57,7 @@ export function potong(teks, awal, akhir, mulai = 0) {
  */
 export function blokHalaman(html) {
   const pola = /<(h1|h2|h3|p)\b([^>]*)>([\s\S]*?)<\/\1>/gi;
-  return [...html.matchAll(pola)]
+  return [...tanpaSkrip(html).matchAll(pola)]
     .map(([, tag, atribut, isi]) => ({
       tag: tag.toLowerCase(),
       kelas: /class="([^"]*)"/.exec(atribut)?.[1] ?? '',

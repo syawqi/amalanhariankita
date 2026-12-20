@@ -224,7 +224,7 @@ describe('Ulang', () => {
 })
 
 describe('a long reading above the counter', () => {
-  const PANJANG: Zikir = { ...DAFTAR[1], id: 'uji-panjang', arab: 'ب'.repeat(300), latin: 'latin panjang', arti: 'arti panjang' }
+  const PANJANG: Zikir = { ...DAFTAR[1], id: 'uji-panjang', arab: '[arab panjang] '.repeat(20), latin: 'latin panjang', arti: 'arti panjang' }
 
   it('starts shortened, with its Latin and translation behind a toggle', async () => {
     const user = userEvent.setup()
@@ -242,7 +242,7 @@ describe('a long reading above the counter', () => {
     tampil('/tasbih', [PANJANG, DAFTAR[0]])
     await user.selectOptions(screen.getByRole('combobox', { name: 'Bacaan' }), 'uji-seratus')
     expect(screen.getAllByRole('article')).toHaveLength(1)
-    expect(screen.queryByText('ب'.repeat(300))).not.toBeInTheDocument()
+    expect(screen.queryByText(/arab panjang/)).not.toBeInTheDocument()
   })
 
   it('shows a short reading whole, with no toggle', () => {

@@ -155,14 +155,14 @@ export function DaftarSurah() {
       {hasil.length === 0 ? (
         <p className="kosong">Tidak ada surah yang cocok dengan “{cari.trim()}”.</p>
       ) : (
-        <ol className="baris-surah" aria-label="Daftar surah">
+        <ol className="daftar-baris baris-surah" aria-label="Daftar surah">
           {hasil.map((s) => (
             <li key={s.id}>
               <Link to={`/quran/${s.id}`}>
                 <span className="nomor-bulat">{s.id}</span>
                 <span className="baris-surah-teks">
-                  <span className="baris-surah-nama">{s.nama}</span>
-                  <span className="baris-surah-ket">
+                  <span className="baris-nama">{s.nama}</span>
+                  <span className="baris-ket">
                     {s.arti} · {s.ayat} ayat · {s.tempat}
                   </span>
                 </span>

@@ -64,7 +64,11 @@ function Sumber({ bacaan }: { bacaan: Bacaan }) {
           <span className="hanya-pembaca-layar"> (membuka tab baru)</span>
         </a>
       </p>
-      {bacaan.asal !== '' && <p>Asal teks: {bacaan.asal}</p>}
+      {bacaan.asal !== null && (
+        <p>
+          {bacaan.asal.label}: {bacaan.asal.teks}
+        </p>
+      )}
     </div>
   )
 }

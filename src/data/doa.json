@@ -12,7 +12,10 @@
    }
   ],
   "sumber": "NU Online",
-  "asal": "kitab “Afdlalus Shalât ‘alâ Sayyiddis Sâdât” karya Syekh Yusuf an-Nabhani.",
+  "asal": {
+   "label": "Kitab",
+   "teks": "“Afdlalus Shalât ‘alâ Sayyiddis Sâdât” karya Syekh Yusuf an-Nabhani"
+  },
   "url": "https://quran.nu.or.id/wirid/shalawat/shalawat-ibrahimiyah",
   "quran": null,
   "target": null,
@@ -193,7 +196,10 @@
    }
   ],
   "sumber": "NU Online",
-  "asal": "dikarang oleh ulama kelahiran Jember, KH M Ali Manshur sekitar tahun 1960-an.",
+  "asal": {
+   "label": "Penyusun",
+   "teks": "KH M Ali Manshur"
+  },
   "url": "https://quran.nu.or.id/wirid/shalawat/shalawat-badar",
   "quran": null,
   "target": null,
@@ -212,7 +218,10 @@
    }
   ],
   "sumber": "NU Online",
-  "asal": "dikarang oleh ulama besar asal Maroko, Syekh Ahmad At-Tazi al-Maghribi",
+  "asal": {
+   "label": "Penyusun",
+   "teks": "Syekh Ahmad At-Tazi al-Maghribi"
+  },
   "url": "https://quran.nu.or.id/wirid/shalawat/shalawat-nariyah",
   "quran": null,
   "target": null,
@@ -231,7 +240,10 @@
    }
   ],
   "sumber": "NU Online",
-  "asal": "Syekh Umar bin ‘Ali bin Salim al-Fakihani dalam \"al-Fajr al-Munîr fi as-Shalât ‘alâl Basyîr wan Nadzîr\"",
+  "asal": {
+   "label": "Rujukan",
+   "teks": "Syekh Umar bin ‘Ali bin Salim al-Fakihani dalam \"al-Fajr al-Munîr fi as-Shalât ‘alâl Basyîr wan Nadzîr\""
+  },
   "url": "https://quran.nu.or.id/wirid/shalawat/shalawat-munjiyat",
   "quran": null,
   "target": null,
@@ -250,7 +262,10 @@
    }
   ],
   "sumber": "NU Online",
-  "asal": "\"Majmû‘ah Maqrûât Yaumiyah wa Usbû‘iyyah\" karya KH Muhammad bin Abdullah Faqih, pengasuh Pondok Pesantren Langitan Tuban, Jawa Timur.",
+  "asal": {
+   "label": "Kitab",
+   "teks": "\"Majmû‘ah Maqrûât Yaumiyah wa Usbû‘iyyah\" karya KH Muhammad bin Abdullah Faqih"
+  },
   "url": "https://quran.nu.or.id/wirid/shalawat/shalawat-thibbil-qulub",
   "quran": null,
   "target": null,
@@ -269,7 +284,10 @@
    }
   ],
   "sumber": "NU Online",
-  "asal": "kitab “Syawâriqul Anwâr” karya Sayyid Muhammad bin Alwi al-Maliki.",
+  "asal": {
+   "label": "Kitab",
+   "teks": "“Syawâriqul Anwâr” karya Sayyid Muhammad bin Alwi al-Maliki"
+  },
   "url": "https://quran.nu.or.id/wirid/shalawat/shalawat-fatih",
   "quran": null,
   "target": null,
@@ -288,7 +306,10 @@
    }
   ],
   "sumber": "NU Online",
-  "asal": "kitab \"Abwâbul Faraj” karya Sayyid Muhammad bin Alwi al-Maliki.",
+  "asal": {
+   "label": "Kitab",
+   "teks": "\"Abwâbul Faraj” karya Sayyid Muhammad bin Alwi al-Maliki"
+  },
   "url": "https://quran.nu.or.id/wirid/shalawat/shalawat-nuril-anwar",
   "quran": null,
   "target": null,
@@ -307,7 +328,10 @@
    }
   ],
   "sumber": "NU Online",
-  "asal": "kitab al-Kawâkib al-Mudlî‘ah fi Dzikris Shalâh ‘ala Khairil Bariyyah karya Habib Ahmad bin Umar Alhinduan Ba ‘Alawy (w. 1122 H).",
+  "asal": {
+   "label": "Kitab",
+   "teks": "al-Kawâkib al-Mudlî‘ah fi Dzikris Shalâh ‘ala Khairil Bariyyah karya Habib Ahmad bin Umar Alhinduan Ba ‘Alawy"
+  },
   "url": "https://quran.nu.or.id/wirid/shalawat/shalawat-asyghil",
   "quran": null,
   "target": null,
@@ -374,7 +398,10 @@
    }
   ],
   "sumber": "NU Online",
-  "asal": "disusun oleh Syekh Mahmud Khalil Al-Husshari (w. 1980), seorang qâri’ ternama lulusan Al-Azhar.",
+  "asal": {
+   "label": "Penyusun",
+   "teks": "Syekh Mahmud Khalil Al-Husshari"
+  },
   "url": "https://quran.nu.or.id/wirid/shalawat/shalawat-tarhim",
   "quran": null,
   "target": null,
@@ -429,7 +456,10 @@
    }
   ],
   "sumber": "NU Online",
-  "asal": "disusun oleh KH Hasan Abdul Wafi, ulama kelahiran Pamekesan, Madura, tahun 1923",
+  "asal": {
+   "label": "Penyusun",
+   "teks": "KH Hasan Abdul Wafi"
+  },
   "url": "https://quran.nu.or.id/wirid/shalawat/shalawat-nahdliyah",
   "quran": null,
   "target": null,
@@ -449,7 +479,7 @@
    }
   ],
   "sumber": "QS Al-Baqarah : 255",
-  "asal": "",
+  "asal": null,
   "url": null,
   "quran": {
    "surah": 2,
@@ -481,7 +511,7 @@
    }
   ],
   "sumber": "QS Al-Baqarah : 285–286",
-  "asal": "",
+  "asal": null,
   "url": null,
   "quran": {
    "surah": 2,
@@ -514,7 +544,7 @@
    }
   ],
   "sumber": "QS At-Talaq : 2–3",
-  "asal": "",
+  "asal": null,
   "url": null,
   "quran": {
    "surah": 65,

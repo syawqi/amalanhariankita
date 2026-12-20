@@ -146,6 +146,58 @@ input[type='radio']:not(:disabled) {
   text-decoration: none;
 }
 
+/*
+ * Lists whose rows each open something: surah list, archive, city picker, doa list.
+ * :where keeps these rules weaker than a feature's own, so a list can change one property.
+ */
+.daftar-baris {
+  padding: 0;
+  list-style: none;
+}
+
+.daftar-baris li + li {
+  border-top: 1px solid var(--warna-garis);
+}
+
+.daftar-baris :where(a, button) {
+  display: flex;
+  min-height: 44px;
+  padding: var(--jarak-3) var(--jarak-1);
+  color: var(--warna-teks);
+  text-decoration: none;
+}
+
+.daftar-baris :where(button) {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+}
+
+.daftar-baris :where(a, button):hover {
+  background: var(--warna-permukaan);
+}
+
+.daftar-baris :where(a, button):active {
+  background: var(--warna-aksen-lembut);
+}
+
+/* The row's name carries the hover underline. */
+.baris-nama {
+  font-weight: 700;
+}
+
+.daftar-baris :where(a, button):hover .baris-nama {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.baris-ket {
+  color: var(--warna-teks-redup);
+  font-size: 0.9375rem;
+}
+
 /* Footnotes under a translation, in the Quran reader and on daily items. */
 .ayat-catatan {
   margin-top: var(--jarak-3);

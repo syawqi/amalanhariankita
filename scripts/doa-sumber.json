@@ -20,10 +20,13 @@
     ]
    }
   ],
-  "asal": [
-   "kitab “Afdlalus Shalât",
-   "Syekh Yusuf an-Nabhani."
-  ],
+  "asal": {
+   "label": "Kitab",
+   "penanda": [
+    "“Afdlalus Shalât ‘alâ",
+    "Syekh Yusuf an-Nabhani"
+   ]
+  },
   "tasbih": true,
   "target": null
  },
@@ -426,10 +429,13 @@
     ]
    }
   ],
-  "asal": [
-   "dikarang oleh ulama",
-   "sekitar tahun 1960-an."
-  ],
+  "asal": {
+   "label": "Penyusun",
+   "penanda": [
+    "KH M Ali",
+    "M Ali Manshur"
+   ]
+  },
   "tasbih": true,
   "target": null
  },
@@ -454,10 +460,13 @@
     ]
    }
   ],
-  "asal": [
-   "dikarang oleh ulama",
-   "Ahmad At-Tazi al-Maghribi"
-  ],
+  "asal": {
+   "label": "Penyusun",
+   "penanda": [
+    "Syekh Ahmad At-Tazi",
+    "Ahmad At-Tazi al-Maghribi"
+   ]
+  },
   "tasbih": true,
   "target": null
  },
@@ -482,10 +491,13 @@
     ]
    }
   ],
-  "asal": [
-   "Syekh Umar bin",
-   "Basyîr wan Nadzîr\""
-  ],
+  "asal": {
+   "label": "Rujukan",
+   "penanda": [
+    "Syekh Umar bin",
+    "Basyîr wan Nadzîr\""
+   ]
+  },
   "tasbih": true,
   "target": null
  },
@@ -510,10 +522,13 @@
     ]
    }
   ],
-  "asal": [
-   "\"Majmû‘ah Maqrûât Yaumiyah",
-   "Tuban, Jawa Timur."
-  ],
+  "asal": {
+   "label": "Kitab",
+   "penanda": [
+    "\"Majmû‘ah Maqrûât Yaumiyah",
+    "bin Abdullah Faqih"
+   ]
+  },
   "tasbih": true,
   "target": null
  },
@@ -538,10 +553,13 @@
     ]
    }
   ],
-  "asal": [
-   "kitab “Syawâriqul Anwâr”",
-   "bin Alwi al-Maliki."
-  ],
+  "asal": {
+   "label": "Kitab",
+   "penanda": [
+    "“Syawâriqul Anwâr” karya",
+    "bin Alwi al-Maliki"
+   ]
+  },
   "tasbih": true,
   "target": null
  },
@@ -566,10 +584,13 @@
     ]
    }
   ],
-  "asal": [
-   "kitab \"Abwâbul Faraj”",
-   "bin Alwi al-Maliki."
-  ],
+  "asal": {
+   "label": "Kitab",
+   "penanda": [
+    "\"Abwâbul Faraj” karya",
+    "bin Alwi al-Maliki"
+   ]
+  },
   "tasbih": true,
   "target": null
  },
@@ -594,10 +615,13 @@
     ]
    }
   ],
-  "asal": [
-   "kitab al-Kawâkib al-Mudlî‘ah",
-   "(w. 1122 H)."
-  ],
+  "asal": {
+   "label": "Kitab",
+   "penanda": [
+    "al-Kawâkib al-Mudlî‘ah fi",
+    "Alhinduan Ba ‘Alawy"
+   ]
+  },
   "tasbih": true,
   "target": null
  },
@@ -734,10 +758,13 @@
     ]
    }
   ],
-  "asal": [
-   "disusun oleh Syekh",
-   "ternama lulusan Al-Azhar."
-  ],
+  "asal": {
+   "label": "Penyusun",
+   "penanda": [
+    "Syekh Mahmud Khalil",
+    "Mahmud Khalil Al-Husshari"
+   ]
+  },
   "tasbih": true,
   "target": null
  },
@@ -846,10 +873,13 @@
     ]
    }
   ],
-  "asal": [
-   "disusun oleh KH",
-   "Madura, tahun 1923"
-  ],
+  "asal": {
+   "label": "Penyusun",
+   "penanda": [
+    "KH Hasan Abdul",
+    "Hasan Abdul Wafi"
+   ]
+  },
   "tasbih": true,
   "target": null
  },

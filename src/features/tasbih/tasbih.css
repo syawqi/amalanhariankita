@@ -160,3 +160,22 @@
   margin: 0;
   text-align: center;
 }
+
+/* Short screens (a phone with browser bars): one line of a long reading, so the counter starts on the first screen. */
+@media (max-height: 44rem) {
+  .zikir-teks,
+  .penghitung {
+    margin-top: var(--jarak-3);
+  }
+
+  .zikir-teks .zikir-arab-ringkas {
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+  }
+
+  /* 23rem is everything above the ring at this size: header, title, picker, one line of text, toggle. */
+  .cincin-bingkai {
+    width: max(8rem, min(72vw, 18rem, calc(100vh - var(--tinggi-bilah-bawah) - 23rem)));
+    width: max(8rem, min(72vw, 18rem, calc(100svh - var(--tinggi-bilah-bawah) - 23rem)));
+  }
+}

@@ -11,7 +11,7 @@ const SHOLAWAT: Bacaan = {
   judul: 'Shalawat Uji',
   bagian: [{ arab: '[arab sholawat]', latin: 'latin sholawat', terjemah: 'terjemah sholawat', catatan: null }],
   sumber: 'NU Online',
-  asal: 'kitab Uji karya Syekh Uji',
+  asal: { label: 'Kitab', teks: 'Uji karya Syekh Uji' },
   url: 'https://quran.nu.or.id/wirid/shalawat/uji',
   quran: null,
   target: null,
@@ -27,7 +27,7 @@ const AYAT: Bacaan = {
     { arab: '[arab 256]', latin: 'latin 256', terjemah: 'terjemah 2561)', catatan: ' isi catatan kaki ', ayat: 256 },
   ],
   sumber: 'QS Al-Baqarah : 255–256',
-  asal: '',
+  asal: null,
   url: null,
   quran: { surah: 2, ayat: [255, 256] },
   target: null,
@@ -98,7 +98,7 @@ describe('an NU reading', () => {
     expect(sumber).toHaveAttribute('href', 'https://quran.nu.or.id/wirid/shalawat/uji')
     expect(sumber).toHaveAttribute('target', '_blank')
     expect(sumber).toHaveAttribute('rel', 'noopener noreferrer')
-    expect(screen.getByText('Asal teks: kitab Uji karya Syekh Uji')).toBeInTheDocument()
+    expect(screen.getByText('Kitab: Uji karya Syekh Uji')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Kembali ke daftar' })).toHaveAttribute('href', '/doa?kelompok=sholawat')
   })
 
@@ -133,7 +133,7 @@ describe('an ayat reading', () => {
 })
 
 describe('a long reading', () => {
-  const BAIT = Array.from({ length: 8 }, (_, i) => ({ arab: `[bait ${i + 1}] ${'ب'.repeat(200)}`, latin: `latin ${i + 1}`, terjemah: `terjemah ${i + 1}`, catatan: null }))
+  const BAIT = Array.from({ length: 8 }, (_, i) => ({ arab: `[bait ${i + 1}] ${'x'.repeat(200)}`, latin: `latin ${i + 1}`, terjemah: `terjemah ${i + 1}`, catatan: null }))
 
   it('shows the first parts and the rest behind a button', async () => {
     const user = userEvent.setup()

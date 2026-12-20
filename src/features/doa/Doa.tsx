@@ -26,12 +26,12 @@ export function Doa({ daftar = semuaBacaan }: { daftar?: Bacaan[] }) {
       {isi.length === 0 ? (
         <p className="kosong">Belum ada bacaan {label.toLowerCase()}.</p>
       ) : (
-        <ul className="doa-daftar" aria-label={label}>
+        <ul className="daftar-baris doa-daftar" aria-label={label}>
           {isi.map((b) => (
             <li key={b.id}>
               <Link to={`/doa/${b.id}`}>
-                <span className="doa-daftar-judul">{b.judul}</span>
-                {b.quran !== null && <span className="doa-daftar-ket">{b.sumber}</span>}
+                <span className="baris-nama">{b.judul}</span>
+                {b.quran !== null && <span className="baris-ket">{b.sumber}</span>}
               </Link>
             </li>
           ))}

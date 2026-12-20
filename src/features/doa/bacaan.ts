@@ -24,7 +24,8 @@ export type Bacaan = {
   judul: string
   bagian: Bagian[]
   sumber: string
-  asal: string
+  /** The page's own words naming the kitab or author, under one of three labels. */
+  asal: { label: 'Kitab' | 'Penyusun' | 'Rujukan'; teks: string } | null
   url: string | null
   quran: { surah: number; ayat: number[] } | null
   target: number | null
@@ -49,6 +50,15 @@ function bagianSah(nilai: unknown): boolean {
   )
 }
 
+const LABEL_ASAL: readonly string[] = ['Kitab', 'Penyusun', 'Rujukan']
+
+function asalSah(nilai: unknown): boolean {
+  if (nilai === null) return true
+  if (typeof nilai !== 'object') return false
+  const a = nilai as Record<string, unknown>
+  return teks(a.label) && LABEL_ASAL.includes(a.label) && teksTerisi(a.teks)
+}
+
 function rujukanQuranSah(nilai: unknown): boolean {
   if (typeof nilai !== 'object' || nilai === null) return false
   const q = nilai as Record<string, unknown>
@@ -58,16 +68,16 @@ function rujukanQuranSah(nilai: unknown): boolean {
 export function bacaanSah(nilai: unknown): nilai is Bacaan {
   if (typeof nilai !== 'object' || nilai === null) return false
   const b = nilai as Record<string, unknown>
-  const asalSah = (teksTerisi(b.url) && b.quran === null) || (b.url === null && rujukanQuranSah(b.quran))
+  const sumberSah = (teksTerisi(b.url) && b.quran === null) || (b.url === null && rujukanQuranSah(b.quran))
   return (
     [b.id, b.judul, b.sumber].every(teksTerisi) &&
-    teks(b.asal) &&
+    asalSah(b.asal) &&
     teks(b.kelompok) &&
     ID_KELOMPOK.includes(b.kelompok) &&
     Array.isArray(b.bagian) &&
     b.bagian.length > 0 &&
     b.bagian.every(bagianSah) &&
-    asalSah &&
+    sumberSah &&
     (b.target === null || bulatPositif(b.target)) &&
     typeof b.tasbih === 'boolean'
   )

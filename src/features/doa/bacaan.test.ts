@@ -5,9 +5,9 @@ const NU: Bacaan = {
   id: 'contoh',
   kelompok: 'sholawat',
   judul: 'Shalawat Contoh',
-  bagian: [{ arab: 'ا', latin: 'a', terjemah: 'satu', catatan: null }],
+  bagian: [{ arab: '[arab]', latin: 'a', terjemah: 'satu', catatan: null }],
   sumber: 'NU Online',
-  asal: 'kitab Contoh',
+  asal: { label: 'Kitab', teks: 'Contoh karya Syekh Contoh' },
   url: 'https://quran.nu.or.id/wirid/shalawat/contoh',
   quran: null,
   target: null,
@@ -18,9 +18,9 @@ const AYAT: Bacaan = {
   ...NU,
   id: 'ayat-contoh',
   kelompok: 'ayat',
-  bagian: [{ arab: ' ا ', latin: 'a', terjemah: 'satu1)', catatan: 'catatan', ayat: 255 }],
+  bagian: [{ arab: ' [arab] ', latin: 'a', terjemah: 'satu1)', catatan: 'catatan', ayat: 255 }],
   sumber: 'QS Al-Baqarah : 255',
-  asal: '',
+  asal: null,
   url: null,
   quran: { surah: 2, ayat: [255] },
   tasbih: false,
@@ -33,7 +33,7 @@ describe('bacaanSah', () => {
   })
 
   it('accepts a part with no Latin or translation', () => {
-    expect(bacaanSah({ ...NU, bagian: [{ arab: 'ا', latin: '', terjemah: '', catatan: null }] })).toBe(true)
+    expect(bacaanSah({ ...NU, bagian: [{ arab: '[arab]', latin: '', terjemah: '', catatan: null }] })).toBe(true)
   })
 
   it.each([
@@ -41,7 +41,9 @@ describe('bacaanSah', () => {
     ['unknown group', { ...NU, kelompok: 'pagi' }],
     ['no parts', { ...NU, bagian: [] }],
     ['blank Arabic', { ...NU, bagian: [{ arab: ' ', latin: '', terjemah: '', catatan: null }] }],
-    ['numeric footnote', { ...NU, bagian: [{ arab: 'ا', latin: '', terjemah: '', catatan: 3 }] }],
+    ['numeric footnote', { ...NU, bagian: [{ arab: '[arab]', latin: '', terjemah: '', catatan: 3 }] }],
+    ['unknown source label', { ...NU, asal: { label: 'Sumber', teks: 'x' } }],
+    ['plain-string source', { ...NU, asal: 'kitab Contoh' }],
     ['neither url nor surah', { ...NU, url: null }],
     ['both url and surah', { ...NU, quran: { surah: 2, ayat: [255] } }],
     ['zero target', { ...NU, target: 0 }],

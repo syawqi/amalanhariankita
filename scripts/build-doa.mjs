@@ -2,8 +2,8 @@
 // Run: npm run data:doa
 // Adding an entry from an NU page (no code change needed):
 //   npm run data:doa -- --tinjau <url>                 numbered blocks of the page
-//   npm run data:doa -- --usul <url> [blok:kata-kata]  draft entry with markers copied from the page;
-//     the optional blok:kata-kata (e.g. 14:5-16) takes words 5 to 16 of block 14 as `asal`.
+//   npm run data:doa -- --usul <url> [Label=blok:kata-kata]  draft entry with markers copied from the page;
+//     the optional Kitab=14:5-16 takes words 5 to 16 of block 14 as `asal`, shown as "Kitab: ...".
 //   Review the draft, set id, kelompok and tasbih, add it to doa-sumber.json, run npm run data:doa.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -13,10 +13,12 @@ import { ambilHalaman, blokHalaman, cariPotongan, nfc, tanggalAmbil, teksHalaman
 const akar = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const FOLDER_CACHE = join(akar, 'data-src/nu');
 const BERKAS_SUMBER = join(akar, 'scripts/doa-sumber.json');
+const BERKAS_DOA = join(akar, 'src/data/doa.json');
 const KELOMPOK = ['doa', 'zikir', 'sholawat', 'ayat'];
 const SITUS_NU = /^https:\/\/(quran|hadits)\.nu\.or\.id\//;
 const SUMBER_NU = 'NU Online';
 const ADA_HURUF_LATIN_ATAU_TAG = /[A-Za-z<>&]/;
+const LABEL_ASAL = ['Kitab', 'Penyusun', 'Rujukan'];
 
 const teksTerisi = (x) => typeof x === 'string' && x.trim() !== '';
 const pasanganPenanda = (x) => Array.isArray(x) && x.length === 2 && x.every(teksTerisi);
@@ -46,7 +48,9 @@ export function periksaEntri(entri) {
     if (!pasanganPenanda(b.arab)) throw salah('setiap bagian butuh penanda arab [awal, akhir]');
     for (const k of ['latin', 'terjemah']) if (b[k] !== undefined && !pasanganPenanda(b[k])) throw salah(`penanda ${k} harus [awal, akhir]`);
   }
-  if (entri.asal !== undefined && !pasanganPenanda(entri.asal)) throw salah('penanda asal harus [awal, akhir]');
+  if (entri.asal !== undefined && !(LABEL_ASAL.includes(entri.asal.label) && pasanganPenanda(entri.asal.penanda))) {
+    throw salah(`asal harus { label: ${LABEL_ASAL.join(' | ')}, penanda: [awal, akhir] }`);
+  }
   return { ...entri, target, tasbih };
 }
 
@@ -73,7 +77,7 @@ export function potongBacaan(entri, teks) {
     judul: entri.judul,
     bagian,
     sumber: SUMBER_NU,
-    asal: ambil(entri.asal),
+    asal: entri.asal === undefined ? null : { label: entri.asal.label, teks: ambil(entri.asal.penanda) },
     url: entri.url,
     quran: null,
     target: entri.target ?? null,
@@ -99,7 +103,7 @@ export function bacaanQuran(entri, ambilSurah, daftarSurah) {
     judul: entri.judul,
     bagian,
     sumber: `QS ${meta.nama} : ${rentang}`,
-    asal: '',
+    asal: null,
     url: null,
     quran: { surah, ayat },
     target: entri.target ?? null,
@@ -148,7 +152,8 @@ const jenisBlok = (b) => JENIS_BLOK.find(([, cocok]) => cocok(b))?.[0] ?? null;
 /**
  * Draft doa-sumber.json entry: title from the page's h1, one part per Arabic paragraph with the
  * Latin and translation paragraphs that follow it, markers copied from the page text.
- * `asal` is `{ blok, dari, sampai }`: words `dari` to `sampai` (1-based) of block number `blok`.
+ * `asal` is `{ label, blok, dari, sampai }`: words `dari` to `sampai` (1-based) of block number
+ * `blok`, without a trailing comma or full stop, so the fragment reads as a label's value.
  */
 export function usulEntri(html, url, asal) {
   const teks = teksHalaman(html);
@@ -171,7 +176,8 @@ export function usulEntri(html, url, asal) {
   if (asal !== undefined) {
     const kata = blok[asal.blok - 1]?.teks.split(' ').slice(asal.dari - 1, asal.sampai);
     if (kata === undefined || kata.length === 0) throw new Error(`${url}: blok ${asal.blok} kata ${asal.dari}-${asal.sampai} tidak ada`);
-    usul.asal = penandaBlok(teks, kata.join(' '), posisi).penanda;
+    const potongan = kata.join(' ').replace(/[,.]$/, '');
+    usul.asal = { label: asal.label, penanda: penandaBlok(teks, potongan, posisi).penanda };
   }
   return usul;
 }
@@ -216,9 +222,26 @@ yang disalin dari halaman yang sama, tanpa perubahan lain. Kartu di \`src/data/k
 disimpan dengan cara yang sama. Untuk sholawat yang terdiri atas beberapa bait, setiap bait
 disimpan sebagai satu \`bagian\`; di \`zikir.json\` bagian-bagian itu digabung dengan baris baru.
 
-Yang tidak disalin: judul berhuruf Arab di atas bacaan, keterangan tentang keutamaan atau sejarah
-bacaan, dan nama penyalin, penerjemah, dan pentransliterasi. Dari bagian "Sumber & keterangan"
-hanya diambil potongan yang menyebut asal teks (kitab atau penyusun), disimpan di \`asal\`.
+Penanda awal dan akhir di \`scripts/doa-sumber.json\` dibuat oleh \`npm run data:doa -- --usul <url>\`
+dari teks halaman itu sendiri (kata pertama dan terakhir setiap paragraf), tidak diketik. Yang
+diisi tangan hanya \`id\`, \`kelompok\`, \`tasbih\`, \`target\`, dan pilihan nomor kata untuk \`asal\`.
+Setelah menulis \`doa.json\`, skrip membacanya kembali dan memeriksa bahwa setiap teks NU ada apa
+adanya di halamannya; bila tidak, pembuatan data gagal.
+
+Yang tidak disalin: judul berhuruf Arab di atas bacaan, keterangan tentang keutamaan, sejarah, atau
+riwayat hidup, dan nama penyalin, penerjemah, dan pentransliterasi. Dari bagian "Sumber & keterangan"
+hanya diambil potongan yang menyebut kitab atau penyusun, disimpan di \`asal\` dengan labelnya
+(Kitab, Penyusun, atau Rujukan), tanpa koma atau titik di ujungnya.
+
+## robots.txt
+
+\`https://quran.nu.or.id/robots.txt\` (dibaca 20 Desember 2026): untuk semua agen (\`User-agent: *\`)
+\`Allow: /\`, jadi \`/wirid/\` dan \`/doa/\` tidak dilarang, dengan
+\`Content-Signal: search=yes,ai-train=no,use=reference\`. Berkas yang sama melarang seluruh situs
+(\`Disallow: /\`) untuk sejumlah perayap dan agen AI yang disebut namanya, antara lain ClaudeBot,
+Claude-User, anthropic-ai, GPTBot, dan ChatGPT-User. Skrip ini memakai agen
+\`build-script (Node.js)\`, tetapi dijalankan oleh Claude (asisten AI) atas permintaan pemilik.
+Halaman diambil sekali (10 halaman) dan disimpan; pembuatan ulang memakai simpanan itu.
 
 ## Ayat pilihan
 
@@ -248,27 +271,46 @@ async function bangun() {
       hasil.push(bacaanQuran(entri, ambilSurah, daftarSurah));
       continue;
     }
-    const teks = teksHalaman(await ambilHalaman(entri.url, FOLDER_CACHE));
-    const bacaan = potongBacaan(entri, teks);
-    for (const b of bacaan.bagian) {
-      for (const isi of [b.arab, b.latin, b.terjemah]) if (!teks.includes(isi)) throw new Error(`${entri.id}: teks berubah`);
-    }
-    hasil.push(bacaan);
+    hasil.push(potongBacaan(entri, teksHalaman(await ambilHalaman(entri.url, FOLDER_CACHE))));
   }
 
   const zikir = hasil.filter((b) => b.tasbih).map(keZikir);
-  writeFileSync(join(akar, 'src/data/doa.json'), JSON.stringify(hasil, null, 1) + '\n');
+  writeFileSync(BERKAS_DOA, JSON.stringify(hasil, null, 1) + '\n');
   writeFileSync(join(akar, 'src/data/zikir.json'), JSON.stringify(zikir, null, 1) + '\n');
   tulisSumberMd(hasil, tanggalAmbil(FOLDER_CACHE));
   const perKelompok = KELOMPOK.map((k) => `${k} ${hasil.filter((b) => b.kelompok === k).length}`).join(', ');
   console.log(`${hasil.length} bacaan (${perKelompok}); ${zikir.length} masuk tasbih`);
+  console.log(await periksaTertulis(JSON.parse(readFileSync(BERKAS_DOA, 'utf8'))));
+}
+
+/**
+ * Reads back the written file: every stored NU string must occur verbatim in its page text, and
+ * no stored Arabic may hold Latin letters or markup. Throws on the first failure.
+ */
+export async function periksaTertulis(doa, ambil = (url) => ambilHalaman(url, FOLDER_CACHE)) {
+  let teksNu = 0;
+  let arab = 0;
+  for (const b of doa) {
+    for (const x of b.bagian) {
+      if (ADA_HURUF_LATIN_ATAU_TAG.test(x.arab)) throw new Error(`${b.id}: teks arab berisi huruf Latin atau tag`);
+      arab++;
+    }
+    if (b.url === null) continue;
+    const halaman = teksHalaman(await ambil(b.url));
+    const isiNu = b.bagian.flatMap((x) => [x.arab, x.latin, x.terjemah]).concat(b.asal === null ? [] : [b.asal.teks]);
+    for (const isi of isiNu.filter((x) => x !== '')) {
+      if (!halaman.includes(isi)) throw new Error(`${b.id}: teks tidak ada di halaman sumber: ${isi.slice(0, 40)}`);
+      teksNu++;
+    }
+  }
+  return `diperiksa: ${teksNu} teks NU ada apa adanya di halamannya, ${arab} teks arab tanpa huruf Latin atau tag`;
 }
 
 function bacaAsal(argumen) {
   if (argumen === undefined) return undefined;
-  const cocok = /^(\d+):(\d+)-(\d+)$/.exec(argumen);
-  if (!cocok) throw new Error(`format asal: blok:kata-kata, misalnya 14:5-16 (diberi: ${argumen})`);
-  return { blok: Number(cocok[1]), dari: Number(cocok[2]), sampai: Number(cocok[3]) };
+  const cocok = /^(\w+)=(\d+):(\d+)-(\d+)$/.exec(argumen);
+  if (!cocok || !LABEL_ASAL.includes(cocok[1])) throw new Error(`format asal: Label=blok:kata-kata, label ${LABEL_ASAL.join(' | ')}, misalnya Kitab=14:5-16 (diberi: ${argumen})`);
+  return { label: cocok[1], blok: Number(cocok[2]), dari: Number(cocok[3]), sampai: Number(cocok[4]) };
 }
 
 async function jalankan([mode, url, asal]) {
