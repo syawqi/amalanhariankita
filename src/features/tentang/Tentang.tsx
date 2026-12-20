@@ -1,4 +1,5 @@
 import { AKUN_INSTAGRAM, URL_INSTAGRAM } from '../beranda/konten'
+import { CATATAN_SELISIH_JADWAL } from '../salat/catatan'
 import { TautanLuar } from './TautanLuar'
 import './tentang.css'
 
@@ -30,8 +31,9 @@ export function Tentang() {
       <h2>Audio</h2>
       <p>Qari: Mishary Rashid Alafasy · Audio: Quran Foundation (Quran.com)</p>
       <p>
-        Suara diputar langsung dari <TautanLuar href="https://quran.com/">quran.com</TautanLuar> saat Anda menekan tombol
-        putar. Berkas suara tidak disimpan di aplikasi.
+        Suara diputar langsung dari verses.quran.com saat Anda menekan tombol putar. Berkas suara tidak disimpan di aplikasi.
+        Lihat <TautanLuar href="https://quran.foundation/">Quran Foundation</TautanLuar> dan{' '}
+        <TautanLuar href="https://quran.com/">Quran.com</TautanLuar>.
       </p>
 
       <h2>Doa, zikir, dan sholawat</h2>
@@ -56,7 +58,7 @@ export function Tentang() {
         20°, sudut Isya 18°, Asar menurut mazhab Syafi'i, ditambah ihtiyat 3 menit pada tiap waktu salat dan dikurangi 3
         menit pada waktu terbit. Imsak 10 menit sebelum Subuh.
       </p>
-      <p>Jadwal ini hasil hitung dan bisa selisih 1–2 menit dari jadwal resmi setempat.</p>
+      <p>{CATATAN_SELISIH_JADWAL}</p>
       <p>
         Arah kiblat dihitung dari koordinat lokasi Anda ke Ka'bah. Lokasi tidak pernah dikirim keluar dari perangkat.
       </p>
@@ -82,13 +84,13 @@ export function Tentang() {
       <p>Aplikasi ini tidak memakai akun, iklan, analitik, atau pelacakan.</p>
       <p>
         Yang tersimpan hanya di perangkat Anda: pengaturan tampilan, penanda, ayat terakhir dibaca, hitungan tasbih,
-        lokasi yang Anda pilih, dan pilihan menutup ajakan memasang aplikasi. Untuk menghapusnya, hapus data situs ini di
-        pengaturan peramban.
+        lokasi yang Anda pilih, pilihan menutup ajakan memasang aplikasi, serta berkas aplikasi dan surah yang Anda simpan
+        untuk dibaca tanpa internet. Untuk menghapus semuanya, hapus data situs ini di pengaturan peramban.
       </p>
 
       <h2>Tanpa biaya</h2>
       <p>
-        Aplikasi ini gratis dan nirlaba, bagian dari dakwah akun{' '}
+        Aplikasi ini gratis dan nirlaba, untuk syiar Islam dan motivasi harian, rumah akun{' '}
         <TautanLuar href={URL_INSTAGRAM}>{AKUN_INSTAGRAM}</TautanLuar>. Saran dan koreksi bisa dikirim lewat Instagram itu.
       </p>
     </div>

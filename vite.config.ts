@@ -27,7 +27,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,webmanifest,ttf}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,webmanifest,ttf}', 'fonts/OFL-*.txt'],
         globIgnores: ['quran-kemenag/**'],
         navigateFallback: 'index.html',
         runtimeCaching: [

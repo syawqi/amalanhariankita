@@ -1,4 +1,5 @@
 import { render, screen, within } from '@testing-library/react'
+import { CATATAN_SELISIH_JADWAL } from '../salat/catatan'
 import { Tentang } from './Tentang'
 
 function tampil() {
@@ -34,7 +35,7 @@ it('gives the exact credit lines and the honest LPMQ status', () => {
 
 it('keeps the one-sentence caveat from the Salat page', () => {
   tampil()
-  expect(screen.getByText('Jadwal ini hasil hitung dan bisa selisih 1–2 menit dari jadwal resmi setempat.')).toBeInTheDocument()
+  expect(screen.getByText(CATATAN_SELISIH_JADWAL)).toBeInTheDocument()
 })
 
 it('opens every external link safely in a new tab', () => {
@@ -52,6 +53,7 @@ it('links each source to its public address', () => {
   const alamat = (nama: string | RegExp) => screen.getAllByRole('link', { name: nama })[0].getAttribute('href')
   expect(alamat('quran.nu.or.id')).toBe('https://quran.nu.or.id/')
   expect(alamat('hadits.nu.or.id')).toBe('https://hadits.nu.or.id/')
+  expect(alamat('Quran Foundation')).toBe('https://quran.foundation/')
   expect(alamat('adhan')).toBe('https://github.com/batoulapps/adhan-js')
   expect(alamat('Wikidata')).toBe('https://www.wikidata.org/')
   expect(alamat('@ayatayat_motivasi')).toBe('https://www.instagram.com/ayatayat_motivasi/')
@@ -72,6 +74,7 @@ it('makes no claim of approval or certification', () => {
 it('states privacy, and that a mistake can be reported', () => {
   tampil()
   expect(within(screen.getByText(/tidak memakai akun, iklan, analitik, atau pelacakan/).parentElement!).getByText(/hapus data situs/)).toBeInTheDocument()
+  expect(screen.getByText(/surah yang Anda simpan untuk dibaca tanpa internet/)).toBeInTheDocument()
   expect(bagian('Tanpa biaya')).toBeInTheDocument()
   expect(screen.getByText(/gratis dan nirlaba/)).toBeInTheDocument()
   expect(screen.getByText(/Bila ada teks yang keliru, kabari lewat Instagram/)).toBeInTheDocument()

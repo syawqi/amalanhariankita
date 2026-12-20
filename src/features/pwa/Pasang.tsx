@@ -68,7 +68,11 @@ export function Pasang({ diBeranda }: { diBeranda: boolean }) {
     if (!peristiwa) return
     // The browser lets one event be used once, so the button goes whatever the answer is.
     setPeristiwa(null)
-    await peristiwa.prompt()
+    try {
+      await peristiwa.prompt()
+    } catch {
+      // The browser refused to show its dialog; the block is already hidden.
+    }
   }
 
   return (

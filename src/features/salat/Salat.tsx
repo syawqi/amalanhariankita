@@ -6,6 +6,7 @@ import { formatJam, type Jadwal } from './hitung'
 import { useLokasi, type Lokasi } from './lokasi'
 import { useFokusJudul } from './fokus'
 import { PilihLokasi } from './PilihLokasi'
+import { CATATAN_SELISIH_JADWAL } from './catatan'
 import { Ikon } from '../../ui/Ikon'
 import './salat.css'
 
@@ -60,7 +61,7 @@ function WaktuSalat({ lokasi, onUbah }: { lokasi: Lokasi; onUbah(): void }) {
       </ul>
 
       <div className="sumber">
-        <p>Jadwal ini hasil hitung dan bisa selisih 1–2 menit dari jadwal resmi setempat.</p>
+        <p>{CATATAN_SELISIH_JADWAL}</p>
         <p>Dihitung di perangkat ini dengan sudut Subuh 20°, Isya 18°, dan ihtiyat 3 menit. Lokasi tidak dikirim ke mana pun.</p>
       </div>
       <p className="tautan-kiblat">

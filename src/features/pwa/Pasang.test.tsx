@@ -43,6 +43,15 @@ describe('Chrome and Android', () => {
     expect(screen.queryByRole('button', { name: 'Pasang aplikasi' })).not.toBeInTheDocument()
   })
 
+  it('hides quietly when prompt() rejects', async () => {
+    render(<Pasang diBeranda />)
+    const { prompt } = kirimPeristiwaPasang()
+    prompt.mockRejectedValue(new Error('ditolak'))
+    await userEvent.click(screen.getByRole('button', { name: 'Pasang aplikasi' }))
+    expect(prompt).toHaveBeenCalledOnce()
+    expect(screen.queryByRole('button', { name: 'Pasang aplikasi' })).not.toBeInTheDocument()
+  })
+
   it('hides after appinstalled', () => {
     render(<Pasang diBeranda />)
     kirimPeristiwaPasang()

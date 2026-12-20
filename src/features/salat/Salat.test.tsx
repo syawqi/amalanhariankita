@@ -2,6 +2,7 @@ import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { hitungJadwal, formatJam } from './hitung'
+import { CATATAN_SELISIH_JADWAL } from './catatan'
 import { Salat } from './Salat'
 
 const JAKARTA = { nama: 'Kota Jakarta Pusat', lat: -6.17, lon: 106.82, zona: 'Asia/Jakarta' }
@@ -230,7 +231,7 @@ describe('with a saved location', () => {
     simpanLokasi(JAKARTA)
     mulaiWaktu('2026-12-20T05:00:00Z')
     tampil()
-    expect(screen.getByText('Jadwal ini hasil hitung dan bisa selisih 1–2 menit dari jadwal resmi setempat.')).toBeInTheDocument()
+    expect(screen.getByText(CATATAN_SELISIH_JADWAL)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Arah kiblat/ })).toHaveAttribute('href', '/kiblat')
   })
 })
