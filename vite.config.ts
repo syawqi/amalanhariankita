@@ -1,6 +1,7 @@
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { configDefaults, defineConfig } from 'vitest/config'
+import paket from './package.json' with { type: 'json' }
 import { NAMA_CACHE } from './src/features/quran/versi-data.ts'
 
 // Same value as --warna-latar in src/styles/tokens.css (light).
@@ -8,6 +9,7 @@ const WARNA_LATAR = '#f6f3ea'
 
 export default defineConfig({
   base: './',
+  define: { __VERSI_APLIKASI__: JSON.stringify(paket.version) },
   plugins: [
     react(),
     VitePWA({

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { CATATAN_SELISIH_JADWAL } from '../../lib/catatan-jadwal'
 import { AKUN_INSTAGRAM, URL_INSTAGRAM } from '../../lib/instagram'
 import { KREDIT_AUDIO, KREDIT_TEKS_KEMENAG } from '../../lib/kredit'
+import { VERSI_APLIKASI } from '../../lib/versi'
 import { TautanLuar } from '../../ui/TautanLuar'
 import { semuaBacaan } from '../doa/bacaan'
 import { ID_DOA_ORANG_TUA, NAMA_PERSEMBAHAN } from './persembahan'
@@ -121,6 +122,8 @@ export function Tentang() {
         Aplikasi ini gratis dan nirlaba, untuk syiar Islam dan motivasi harian, rumah akun{' '}
         <TautanLuar href={URL_INSTAGRAM}>{AKUN_INSTAGRAM}</TautanLuar>. Saran dan koreksi bisa dikirim lewat Instagram itu.
       </p>
+
+      <p className="versi-aplikasi">Versi {VERSI_APLIKASI}</p>
     </div>
   )
 }

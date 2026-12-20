@@ -36,3 +36,9 @@
   align-items: center;
   min-height: var(--target-sentuh);
 }
+
+.tentang .versi-aplikasi {
+  margin: var(--jarak-5) 0 0;
+  color: var(--warna-teks-redup);
+  font-size: 0.875rem;
+}

@@ -101,6 +101,10 @@ firebase deploy --only hosting          # setelah pratinjau benar
 
 Header cache di `firebase.json`: `index.html`, `sw.js`, `workbox-*.js`, dan `manifest.webmanifest` selalu dicek ulang (`no-cache`) supaya versi baru cepat sampai; berkas di `assets/` bernama hash, jadi disimpan setahun; huruf dan ikon 7 hari; berkas surah 1 hari (di perangkat, service worker menyimpannya sendiri).
 
+## Merilis versi baru
+
+Naikkan versi dengan `npm version <patch|minor> --no-git-tag-version`, commit `package.json` dan `package-lock.json`, lalu build dan unggah seperti di atas. Nomornya tampil di bagian bawah halaman Sumber ("Versi x.y.z"), jadi perubahan terlihat di aplikasi. Versi tetap 0.x sampai pemilik menyatakan aplikasi lengkap dan stabil.
+
 ## Aturan desain dan kode
 
 - Arah tampilan: `DESIGN.md`.

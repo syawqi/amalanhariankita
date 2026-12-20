@@ -1,6 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { CATATAN_SELISIH_JADWAL } from '../../lib/catatan-jadwal'
+import { VERSI_APLIKASI } from '../../lib/versi'
 import { Tentang } from './Tentang'
 
 function tampil() {
@@ -137,4 +138,11 @@ describe('the dedication', () => {
     expect(tautan.parentElement?.nextElementSibling).toBeNull()
     expect(tautan.closest('section')?.nextElementSibling).toBe(screen.getByText(/^Halaman ini menyebut asal setiap bahan/))
   })
+})
+
+it('ends with the app version', () => {
+  const { container } = tampil()
+  const terakhir = container.querySelector('.tentang')?.lastElementChild
+  expect(terakhir).toHaveTextContent(`Versi ${VERSI_APLIKASI}`)
+  expect(terakhir?.textContent).toBe(`Versi ${VERSI_APLIKASI}`)
 })
