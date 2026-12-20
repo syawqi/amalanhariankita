@@ -1,8 +1,20 @@
 import { useCallback, useEffect, useRef, useState, type SyntheticEvent } from 'react'
-import { alamatAudio, ayatBerikut, tandaiGagalAudio } from './audio'
+import { alamatAudio, ayatBerikut, perluGulir, tandaiGagalAudio } from './audio'
 
 function bolehGerak(): boolean {
   return !(typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+}
+
+// The free area is what the ayah's own scroll margins leave: the sticky reading bar above, the bottom bar below.
+function gulirKeAyat(nomor: number) {
+  const el = document.getElementById(`ayat-${nomor}`)
+  if (!el) return
+  const gaya = getComputedStyle(el)
+  const batasAtas = Number.parseFloat(gaya.scrollMarginTop) || 0
+  const batasBawah = window.innerHeight - (Number.parseFloat(gaya.scrollMarginBottom) || 0)
+  const kotak = el.getBoundingClientRect()
+  if (!perluGulir(kotak.top, kotak.bottom, batasAtas, batasBawah)) return
+  el.scrollIntoView?.({ block: 'start', behavior: bolehGerak() ? 'smooth' : 'auto' })
 }
 
 /**
@@ -77,9 +89,7 @@ export function usePemutarAyat(surah: number, jumlahAyat: number) {
       return
     }
     mulai(lanjut)
-    document
-      .getElementById(`ayat-${lanjut}`)
-      ?.scrollIntoView?.({ block: 'nearest', behavior: bolehGerak() ? 'smooth' : 'auto' })
+    gulirKeAyat(lanjut)
   }
 
   const propsAudio = {

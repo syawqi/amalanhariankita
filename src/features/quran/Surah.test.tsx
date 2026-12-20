@@ -314,6 +314,14 @@ describe('sequential playback', () => {
     })
   })
 
+  // jsdom has no layout: place an ayah by hand so the scroll rule has something to decide on.
+  function letakkan(nomor: number, top: number, bottom: number) {
+    vi.spyOn(screen.getByRole('article', { name: `Ayat ${nomor}` }), 'getBoundingClientRect').mockReturnValue({
+      top,
+      bottom,
+    } as DOMRect)
+  }
+
   async function mulaiDari(surah: number, nomor: number) {
     const { container } = tampilkan(`/quran/${surah}`)
     await screen.findAllByRole('article')
@@ -324,13 +332,22 @@ describe('sequential playback', () => {
   it('moves on to the next ayah when one ends and scrolls it into view', async () => {
     const audio = await mulaiDari(1, 2)
     gulir.mockClear()
+    letakkan(3, 700, 1500)
     fireEvent.ended(audio)
     expect(audio.src).toBe('https://verses.quran.com/Sudais/mp3/001003.mp3')
     expect(screen.getByRole('button', { name: 'Hentikan ayat 3' })).toHaveAttribute('data-aktif')
     expect(screen.getByRole('button', { name: 'Putar ayat 2' })).not.toHaveAttribute('data-aktif')
     expect(gulir).toHaveBeenCalledTimes(1)
     expect(gulir.mock.contexts[0]).toBe(screen.getByRole('article', { name: 'Ayat 3' }))
-    expect(gulir.mock.calls[0][0]).toMatchObject({ block: 'nearest' })
+    expect(gulir.mock.calls[0][0]).toMatchObject({ block: 'start' })
+  })
+
+  it('does not scroll when the next ayah already sits fully inside the visible area', async () => {
+    const audio = await mulaiDari(1, 2)
+    letakkan(3, 100, 400)
+    fireEvent.ended(audio)
+    expect(screen.getByRole('button', { name: 'Hentikan ayat 3' })).toBeInTheDocument()
+    expect(gulir).not.toHaveBeenCalled()
   })
 
   it('does not treat the "pause" that browsers fire just before "ended" as a stop', async () => {
@@ -347,6 +364,7 @@ describe('sequential playback', () => {
       Reflect.deleteProperty(window, 'matchMedia')
     })
     const audio = await mulaiDari(1, 2)
+    letakkan(3, 700, 1500)
     fireEvent.ended(audio)
     expect(gulir.mock.calls.at(-1)![0]).toMatchObject({ behavior: 'auto' })
   })
