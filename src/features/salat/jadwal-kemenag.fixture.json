@@ -1,0 +1,81 @@
+{
+  "sumber": "Kemenag Bimas Islam, Jadwal Sholat (data SIHAT)",
+  "halaman": "https://bimasislam.kemenag.go.id/jadwal-sholat",
+  "dataUrl": "https://bimasislam.kemenag.go.id/api/sihat/jadwal?prov=<id provinsi>&kabko=<id kota>&thn=2026&bln=12",
+  "diambilPada": "2026-12-20",
+  "catatan": "Halaman memuat jadwal dari endpoint /api/sihat milik situs yang sama. Koordinat dari kolom lintang/bujur di respons itu (titik acuan resmi kota). Daftar resmi tidak memuat 'Jakarta Pusat'; entri DKI Jakarta bernama 'KOTA JAKARTA'.",
+  "kota": [
+    {
+      "nama": "KOTA JAKARTA",
+      "provinsi": "DKI JAKARTA",
+      "tanggal": "2026-12-20",
+      "zona": "Asia/Jakarta",
+      "lintang": -6.170089,
+      "bujur": 106.83105,
+      "koordinatAsli": "6° 10' 12.32\" S, 106° 49' 51.78\" E",
+      "waktu": {
+        "imsak": "04:03",
+        "subuh": "04:13",
+        "terbit": "05:32",
+        "zuhur": "11:54",
+        "asar": "15:20",
+        "magrib": "18:08",
+        "isya": "19:23"
+      }
+    },
+    {
+      "nama": "KOTA MAKASSAR",
+      "provinsi": "SULAWESI SELATAN",
+      "tanggal": "2026-12-20",
+      "zona": "Asia/Makassar",
+      "lintang": -5.130419,
+      "bujur": 119.419731,
+      "koordinatAsli": "5° 7' 49.51\" S, 119° 25' 11.03\" E",
+      "waktu": {
+        "imsak": "04:14",
+        "subuh": "04:24",
+        "terbit": "05:44",
+        "zuhur": "12:03",
+        "asar": "15:29",
+        "magrib": "18:16",
+        "isya": "19:31"
+      }
+    },
+    {
+      "nama": "KOTA BANDA ACEH",
+      "provinsi": "ACEH",
+      "tanggal": "2026-12-20",
+      "zona": "Asia/Jakarta",
+      "lintang": 5.553589,
+      "bujur": 95.317153,
+      "koordinatAsli": "5° 33' 12.92\" N, 95° 19' 1.75\" E",
+      "waktu": {
+        "imsak": "05:11",
+        "subuh": "05:21",
+        "terbit": "06:39",
+        "zuhur": "12:40",
+        "asar": "16:01",
+        "magrib": "18:34",
+        "isya": "19:48"
+      }
+    },
+    {
+      "nama": "KOTA JAYAPURA",
+      "provinsi": "PAPUA",
+      "tanggal": "2026-12-20",
+      "zona": "Asia/Jayapura",
+      "lintang": -2.544719,
+      "bujur": 140.699122,
+      "koordinatAsli": "2° 32' 40.99\" S, 140° 41' 56.84\" E",
+      "waktu": {
+        "imsak": "03:55",
+        "subuh": "04:05",
+        "terbit": "05:23",
+        "zuhur": "11:38",
+        "asar": "15:04",
+        "magrib": "17:46",
+        "isya": "19:01"
+      }
+    }
+  ]
+}
