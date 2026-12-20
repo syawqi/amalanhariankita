@@ -4,7 +4,36 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Ayat, hadis, dan doa harian dari @ayatayat_motivasi, Al-Qur'an Kemenag, jadwal salat, arah kiblat, dan tasbih. Bisa dipakai tanpa internet." />
+    <meta name="description" content="Baca Al-Qur'an dengan terjemahan Kemenag, jadwal salat, arah kiblat, tasbih, doa, zikir, dan sholawat. Gratis dan bisa dipakai tanpa internet." />
+    <link rel="canonical" href="https://amalanhariankita.web.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Amalan Harian Kita" />
+    <meta property="og:title" content="Amalan Harian Kita: Al-Qur'an, jadwal salat, doa, dan zikir" />
+    <meta property="og:description" content="Baca Al-Qur'an dengan terjemahan Kemenag, jadwal salat, arah kiblat, tasbih, doa, zikir, dan sholawat. Gratis dan bisa dipakai tanpa internet." />
+    <meta property="og:url" content="https://amalanhariankita.web.app/" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:image" content="https://amalanhariankita.web.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Amalan Harian Kita: Al-Qur'an, jadwal salat, kiblat, tasbih, dan doa" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Amalan Harian Kita: Al-Qur'an, jadwal salat, doa, dan zikir" />
+    <meta name="twitter:description" content="Baca Al-Qur'an dengan terjemahan Kemenag, jadwal salat, arah kiblat, tasbih, doa, zikir, dan sholawat. Gratis dan bisa dipakai tanpa internet." />
+    <meta name="twitter:image" content="https://amalanhariankita.web.app/og.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Amalan Harian Kita",
+        "url": "https://amalanhariankita.web.app/",
+        "description": "Baca Al-Qur'an dengan terjemahan Kemenag, jadwal salat, arah kiblat, tasbih, doa, zikir, dan sholawat. Gratis dan bisa dipakai tanpa internet.",
+        "inLanguage": "id",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Web",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "IDR" }
+      }
+    </script>
     <meta name="theme-color" content="#f6f3ea" media="(prefers-color-scheme: light)" data-untuk="terang" />
     <meta name="theme-color" content="#1a1916" media="(prefers-color-scheme: dark)" data-untuk="gelap" />
     <!-- Applies the theme chosen in the app (src/lib/tema.ts) before first paint; with no choice, the device decides. -->
@@ -16,10 +45,15 @@
     </script>
     <link rel="apple-touch-icon" href="/icons/icon-192.png" />
     <meta name="apple-mobile-web-app-title" content="Amalan Harian" />
-    <title>Amalan Harian Kita</title>
+    <title>Amalan Harian Kita: Al-Qur'an, jadwal salat, doa, dan zikir</title>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <h1>Amalan Harian Kita</h1>
+      <p>Baca Al-Qur'an dengan terjemahan Kemenag, jadwal salat, arah kiblat, tasbih, doa, zikir, dan sholawat. Gratis dan bisa dipakai tanpa internet.</p>
+      <p>Aplikasi ini memerlukan JavaScript. Aktifkan JavaScript di peramban Anda, lalu muat ulang halaman ini.</p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

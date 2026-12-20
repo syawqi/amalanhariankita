@@ -34,8 +34,10 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ttf}', 'fonts/OFL-*.txt'],
-        globIgnores: ['quran-kemenag/**'],
+        // Files for crawlers and link previews are never needed offline.
+        globIgnores: ['quran-kemenag/**', 'og.png', 'robots.txt', 'sitemap.xml'],
         navigateFallback: 'index.html',
+        navigateFallbackDenylist: [/\/(robots\.txt|sitemap\.xml|og\.png)$/],
         runtimeCaching: [
           {
             urlPattern: /\/quran-kemenag\/\d+\.json$/,

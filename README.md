@@ -105,6 +105,13 @@ Header cache di `firebase.json`: `index.html`, `sw.js`, `workbox-*.js`, dan `man
 
 Naikkan versi dengan `npm version <patch|minor> --no-git-tag-version`, commit `package.json` dan `package-lock.json`, lalu build dan unggah seperti di atas. Nomornya tampil di bagian bawah halaman Sumber ("Versi x.y.z"), jadi perubahan terlihat di aplikasi. Versi tetap 0.x sampai pemilik menyatakan aplikasi lengkap dan stabil.
 
+## SEO
+
+- `index.html` memuat deskripsi, alamat kanonik, Open Graph, Twitter Card, data terstruktur JSON-LD (`WebApplication`), dan blok `<noscript>`. Nilainya ada di `src/lib/situs.ts` dan dikunci oleh `src/lib/situs.test.ts`; ubah keduanya bersamaan.
+- `public/og.png` (1200x630) adalah gambar pratinjau tautan; `public/robots.txt` dan `public/sitemap.xml` hanya menyebut halaman utama. Ketiganya tidak masuk precache service worker. Perbarui `lastmod` di sitemap saat isi halaman utama berubah.
+- Halaman dalam (`#/quran`, `#/doa`, dan seterusnya) tidak bisa diindeks selama aplikasi memakai alamat berpagar `#`: mesin pencari menganggapnya halaman utama yang sama.
+- Verifikasi Google Search Console adalah langkah pemilik: daftarkan `https://amalanhariankita.web.app/` lalu kirim sitemap.
+
 ## Aturan desain dan kode
 
 - Arah tampilan: `DESIGN.md`.

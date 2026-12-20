@@ -8,8 +8,7 @@ it('names the app', () => {
 })
 
 // index.html cannot import the constant, so these copies are pinned here.
-it('index.html repeats the name in the title and the iOS home screen title', () => {
-  expect(html).toContain(`<title>${NAMA_APLIKASI}</title>`)
+it('index.html repeats the short name as the iOS home screen title', () => {
   expect(html).toContain(`<meta name="apple-mobile-web-app-title" content="${NAMA_PENDEK_APLIKASI}" />`)
 })
 
