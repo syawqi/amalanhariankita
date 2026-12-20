@@ -83,6 +83,19 @@ export function htmlBab(html, bab) {
   return isi.slice(awal, berikut === undefined ? isi.length : berikut.index);
 }
 
+/** The address a browser wrote into a page it saved (`<!-- saved from url=(NNNN)... -->`), or null. */
+export function alamatSimpanan(html) {
+  return /<!-- saved from url=\(\d+\)(\S+) -->/.exec(html)?.[1] ?? null;
+}
+
+/** Every link of a page, with its text as `teksHalaman` gives it. */
+export function tautanHalaman(html) {
+  return [...tanpaSkrip(html).matchAll(/<a\b[^>]*\bhref="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)].map(([, alamat, isi]) => ({
+    alamat: bukaEntitas(alamat),
+    teks: teksHalaman(isi).trim(),
+  }));
+}
+
 export function namaCache(url) {
   return url.replace(/^https?:\/\//, '').replace(/[^a-z0-9.-]+/gi, '_') + '.html';
 }

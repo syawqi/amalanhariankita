@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { bacaanBab, bacaanQuran, keZikir, periksaEntri, periksaTertulis, pisahHitungan, potongBacaan, ringkasanArab, usulBab, usulEntri } from './build-doa.mjs';
-import { htmlBab, namaCache, potong, teksHalaman } from './lib/teks.mjs';
+import { bacaanBab, bacaanQuran, keZikir, periksaEntri, periksaTertulis, pisahHitungan, potongBacaan, ringkasanArab, usulBab, usulEntri, usulHalamanDoa } from './build-doa.mjs';
+import { alamatSimpanan, htmlBab, namaCache, potong, tautanHalaman, teksHalaman } from './lib/teks.mjs';
 
 const doa = JSON.parse(readFileSync('src/data/doa.json', 'utf8'));
 const zikir = JSON.parse(readFileSync('src/data/zikir.json', 'utf8'));
@@ -201,7 +201,7 @@ const WIRID = `<html><body><h1>Wirid Harian</h1>
 <p class="fk" dir="rtl">11 22</p><p class="mt-2 text-primary-600">Satu dua</p><p class="mt-2 text-neutral-700">Arti di wirid dua.</p>
 </body></html>`;
 
-const SIMPANAN = { berkas: 'contoh_wirid.html', bab: 'Wirid Dua', namaWirid: 'Wirid Dua', tanggal: '2026-12-20' };
+const SIMPANAN = { berkas: 'contoh_wirid.html', bab: 'Wirid Dua', namaSumber: 'Wirid Dua', tanggal: '2026-12-20' };
 const SIMPANAN_SATU = { ...SIMPANAN, bab: 'Wirid Satu' };
 
 test('a section runs from its h2 heading to the next h2, not from a mention in the table of contents', () => {
@@ -250,7 +250,7 @@ test('the section drafts reproduce each reading and its target when sliced from 
     ['44', 'Empat', 'Arti empat', 33],
     ['55', 'Lima', 'Arti lima', null],
   ]);
-  assert.deepEqual(usul[0].simpanan, { berkas: 'contoh_wirid.html', bab: 'Wirid Satu', namaWirid: '', tanggal: '' });
+  assert.deepEqual(usul[0].simpanan, { berkas: 'contoh_wirid.html', bab: 'Wirid Satu', namaSumber: '', tanggal: '' });
 });
 
 test('an entry from a saved section is cut from that section only and names its wirid as the source', () => {
@@ -264,14 +264,125 @@ test('an entry from a saved section is cut from that section only and names its 
   assert.equal(hasil.judul, 'Label aplikasi');
 });
 
-test('a saved-page entry must name a plain file in data-src/nu, its section, wirid name and date', () => {
+test('a saved-page entry must name a plain file in data-src/nu, its section, source name and date', () => {
   const entri = { id: 'x', kelompok: 'zikir', judul: 'x', url: 'https://quran.nu.or.id/x', bagian: [{ arab: ['1', '1'] }] };
   assert.doesNotThrow(() => periksaEntri({ ...entri, simpanan: SIMPANAN }));
-  for (const salah of [{ ...SIMPANAN, berkas: '../rahasia.html' }, { ...SIMPANAN, bab: '' }, { ...SIMPANAN, namaWirid: undefined }, { ...SIMPANAN, tanggal: '20 Des' }]) {
+  for (const salah of [{ ...SIMPANAN, berkas: '../rahasia.html' }, { ...SIMPANAN, bab: '' }, { ...SIMPANAN, namaSumber: undefined }, { ...SIMPANAN, tanggal: '20 Des' }]) {
     assert.throws(() => periksaEntri({ ...entri, simpanan: salah }), /simpanan/);
   }
 });
 
 test('the Arabic summary counts characters and combining marks', () => {
   assert.equal(ringkasanArab({ id: 'x', bagian: [{ arab: '1\u0301 2\u0301\u0302' }] }), 'x: teks arab 6 karakter, 3 tanda harakat');
+});
+
+// A category page shaped like the saved doa pages: the address it was saved from in a comment, each
+// doa under its own h2, a link to each doa's own page whose text is the doa's title. Digits stand
+// in for the Arabic.
+const KATEGORI = `<!DOCTYPE html>
+<!-- saved from url=(0039)https://quran.nu.or.id/doa/doa-contoh -->
+<html><body><h1>Doa Contoh</h1>
+<nav><a href="https://quran.nu.or.id/doa/doa-contoh/doa-satu"></a><a href="https://quran.nu.or.id/doa/doa-contoh/doa-satu">Doa Satu</a>
+<a href="https://quran.nu.or.id/doa/doa-contoh#bagian-doa-dua">Doa Dua</a><a href="https://quran.nu.or.id/doa/doa-contoh/doa-dua-lagi">Doa Dua</a>
+<a href="https://quran.nu.or.id/doa/lain/doa-tiga">Doa Tiga</a></nav>
+<h2 id="bagian-doa-satu-title">Doa Satu</h2>
+<p class="fk" dir="rtl">11 ×3 22 ×7</p><p class="mt-2 text-primary-600">Satu (dibaca 3 kali). Dua (dibaca 7 kali).</p><p class="mt-2 text-neutral-700">Arti satu (dibaca tiga kali), arti dua (dibaca 7 kali).</p>
+<h2>Doa Dua</h2>
+<p class="fk" dir="rtl">33 44</p><p class="mt-2 text-primary-600">Tiga empat</p><p class="mt-2 text-neutral-700">Arti tiga empat.</p>
+<p class="fk" dir="rtl">55</p><p class="mt-2 text-primary-600">Lima</p><p class="mt-2 text-neutral-700">Arti lima. (QS Contoh: 5)</p>
+<h2>Doa Tiga</h2>
+<p class="fk" dir="rtl">66</p><p class="mt-2 text-primary-600">Enam</p><p class="mt-2 text-neutral-700">Arti enam.</p>
+<h2>Doa Empat</h2>
+<p class="fk" dir="rtl">77</p><p class="fk" dir="rtl">88</p><p class="mt-2 text-primary-600">Tujuh</p><p class="mt-2 text-primary-600">Delapan</p><p class="mt-2 text-neutral-700">Arti.</p>
+<h2>Doa Lima</h2>
+<h3>Bagian pertama</h3>
+<p class="fk" dir="rtl">99</p><p class="mt-2 text-primary-600">Sembilan</p><p class="mt-2 text-neutral-700">Arti sembilan.</p>
+<h2>Doa Enam</h2>
+<p class="fk" dir="rtl">10</p><p class="mt-2 text-primary-600">Sepuluh</p>
+<p class="judul">Daftar isi</p><p class="kaki">Hak cipta</p>
+</body></html>`;
+
+test('a saved page names the address it was saved from and its links', () => {
+  assert.equal(alamatSimpanan(KATEGORI), 'https://quran.nu.or.id/doa/doa-contoh');
+  assert.equal(alamatSimpanan('<html></html>'), null);
+  assert.deepEqual(tautanHalaman(KATEGORI).slice(0, 2), [
+    { alamat: 'https://quran.nu.or.id/doa/doa-contoh/doa-satu', teks: '' },
+    { alamat: 'https://quran.nu.or.id/doa/doa-contoh/doa-satu', teks: 'Doa Satu' },
+  ]);
+});
+
+test('a category page gives one draft per doa, its parts in page order and its own link', () => {
+  const hasil = usulHalamanDoa(KATEGORI, 'contoh_doa.html');
+  assert.deepEqual(hasil.map((h) => h.judul), ['Doa Satu', 'Doa Dua', 'Doa Tiga', 'Doa Empat', 'Doa Lima', 'Doa Enam']);
+  const [satu, dua, tiga] = hasil;
+  assert.deepEqual(satu.usul.simpanan, { berkas: 'contoh_doa.html', bab: 'Doa Satu', namaSumber: 'Doa Contoh', tanggal: '' });
+  assert.deepEqual([satu.usul.id, satu.usul.kelompok, satu.usul.url, satu.usul.judul, satu.usul.tasbih], ['doa-satu', 'doa', 'https://quran.nu.or.id/doa/doa-contoh/doa-satu', 'Doa Satu', false]);
+  assert.equal(satu.tautanSendiri, true);
+  assert.equal(dua.usul.url, 'https://quran.nu.or.id/doa/doa-contoh/doa-dua-lagi', 'an in-page anchor is not the doa page');
+  assert.deepEqual([tiga.usul.id, tiga.usul.url, tiga.tautanSendiri], ['', 'https://quran.nu.or.id/doa/doa-contoh', false], 'no link under this category: the category page');
+
+  const potongan = (h) => potongBacaan({ ...h.usul, id: 'x' }, teksHalaman(htmlBab(KATEGORI, h.judul))).bagian.map((b) => [b.arab, b.latin, b.terjemah]);
+  assert.deepEqual(potongan(satu), [['11 ×3 22 ×7', 'Satu (dibaca 3 kali). Dua (dibaca 7 kali).', 'Arti satu (dibaca tiga kali), arti dua (dibaca 7 kali).']]);
+  assert.deepEqual(potongan(dua), [['33 44', 'Tiga empat', 'Arti tiga empat.'], ['55', 'Lima', 'Arti lima. (QS Contoh: 5)']]);
+});
+
+test('a doa whose lines do not come as Arabic, Latin, translation, or that holds other text, is left out with the reason', () => {
+  const masalah = Object.fromEntries(usulHalamanDoa(KATEGORI, 'contoh_doa.html').filter((h) => h.masalah !== undefined).map((h) => [h.judul, h.masalah]));
+  assert.deepEqual(Object.keys(masalah), ['Doa Empat', 'Doa Lima', 'Doa Enam']);
+  assert.match(masalah['Doa Empat'], /urutan/);
+  assert.match(masalah['Doa Lima'], /teks lain.*h3/);
+  assert.match(masalah['Doa Enam'], /urutan/);
+});
+
+test('a category page must say which NU address it was saved from', () => {
+  assert.throws(() => usulHalamanDoa(KATEGORI.replace(/<!-- saved from[^>]*-->/, ''), 'contoh_doa.html'), /alamat/);
+});
+
+test('an entry may name its category, as plain text', () => {
+  const entri = { id: 'x', kelompok: 'doa', judul: 'x', url: 'https://quran.nu.or.id/x', bagian: [{ arab: ['1', '1'] }] };
+  assert.equal(periksaEntri({ ...entri, kategori: 'Keseharian' }).kategori, 'Keseharian');
+  assert.throws(() => periksaEntri({ ...entri, kategori: ' ' }), /kategori/);
+  assert.equal(potongBacaan({ ...entri, kategori: 'Keseharian', simpanan: SIMPANAN }, '1').kategori, 'Keseharian');
+  assert.equal(potongBacaan({ ...entri, simpanan: SIMPANAN }, '1').kategori, null);
+});
+
+const DOA_PER_KATEGORI = [
+  ['Keseharian', 'disimpan-pemilik_doa_doa-keseharian.html', 'https://quran.nu.or.id/doa/doa-keseharian', 19],
+  ['Rezeki', 'disimpan-pemilik_doa_doa-rezeki.html', 'https://quran.nu.or.id/doa/doa-rezeki', 9],
+  ['Kesehatan', 'disimpan-pemilik_doa_doa-kesehatan.html', 'https://quran.nu.or.id/doa/doa-kesehatan', 5],
+  ['Pernikahan & rumah tangga', 'disimpan-pemilik_doa_doa-pernikahan.html', 'https://quran.nu.or.id/doa/doa-pernikahan-rumah-tangga', 6],
+];
+const BUKAN_DOA = ['Contoh Khutbah Lamaran', 'Contoh Khutbah Nikah', 'Lafal Ijab Qabul Nikah', 'Amalan Menempati Rumah Baru'];
+
+test('the doa group holds the doa of the four saved category pages, under their page titles and own links', () => {
+  const doaData = doa.filter((b) => b.kelompok === 'doa');
+  assert.deepEqual([...new Set(doaData.map((b) => b.kategori))], DOA_PER_KATEGORI.map(([k]) => k));
+  for (const [kategori, berkas, alamat, jumlah] of DOA_PER_KATEGORI) {
+    const isi = doaData.filter((b) => b.kategori === kategori);
+    assert.equal(isi.length, jumlah, kategori);
+    for (const b of isi) {
+      const entri = sumber.find((e) => e.id === b.id);
+      assert.equal(entri.simpanan.berkas, berkas, b.id);
+      assert.equal(b.judul, entri.simpanan.bab, `${b.id}: the page's own title`);
+      assert.equal(b.url, `${alamat}/${b.id}`, b.id);
+      assert.deepEqual([b.tasbih, b.target], [false, null], b.id);
+    }
+  }
+  for (const judul of BUKAN_DOA) assert.ok(!doa.some((b) => b.judul === judul), judul);
+  const orangTua = doa.find((b) => b.id === 'doa-untuk-kedua-orang-tua');
+  assert.deepEqual([orangTua.judul, orangTua.sumber], ['Doa untuk Kedua Orang Tua', 'NU Online, Doa Keseharian']);
+  assert.equal(doa.find((b) => b.id === 'doa-mudah-raih-rezeki').bagian.length, 2);
+  assert.match(doa.find((b) => b.id === 'doa-kesembuhan-diri-sendiri').bagian[0].latin, /^Bismillâh \(dibaca 3 kali\)\. .*\(dibaca 7 kali\)\.$/);
+  assert.match(doa.find((b) => b.id === 'doa-mendekatkan-jodoh').bagian[0].terjemah, /\(QS al-Qashash: ?\d+\)$/);
+});
+
+test('the doa entries match the drafts of their saved category pages', { skip: adaCache ? false : `cache tidak ada: ${FOLDER_CACHE}` }, () => {
+  for (const [, berkas] of DOA_PER_KATEGORI) {
+    const usul = usulHalamanDoa(readFileSync(join(FOLDER_CACHE, berkas), 'utf8'), berkas);
+    for (const entri of sumber.filter((e) => e.simpanan?.berkas === berkas)) {
+      const draf = usul.find((h) => h.judul === entri.judul);
+      assert.equal(draf?.tautanSendiri, true, entri.id);
+      assert.deepEqual([entri.id, entri.url, entri.bagian, entri.simpanan.namaSumber], [draf.usul.id, draf.usul.url, draf.usul.bagian, draf.usul.simpanan.namaSumber], entri.id);
+    }
+  }
 });

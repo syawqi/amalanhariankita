@@ -77,7 +77,12 @@ Teks doa, zikir, dan sholawat hanya dari quran.nu.or.id, hadits.nu.or.id, atau q
 Halaman yang memuat beberapa wirid sekaligus (misalnya halaman Wirid Harian, disimpan pemilik sebagai `data-src/nu/disimpan-pemilik_wirid_wirid-harian.html`) dibaca per bagian, menurut judul wiridnya:
 
 - `npm run data:doa -- --tinjau <berkas.html> "<judul bagian>"` menampilkan blok bernomor bagian itu dan bacaan yang ditemukan di dalamnya, masing-masing dengan jumlah ulangan yang ditulis halaman.
-- `npm run data:doa -- --usul <berkas.html> "<judul bagian>"` mencetak satu draf per bacaan, dengan `simpanan` (berkas dan bagian) dan `target` dari jumlah ulangan halaman. Pilih draf yang dipakai, lalu isi `id`, `kelompok`, `judul`, `url` (alamat wirid itu sendiri, sebagai tautan untuk pembaca), `simpanan.namaWirid` (nama di baris sumber), dan `simpanan.tanggal` (tanggal halaman disimpan).
+- `npm run data:doa -- --usul <berkas.html> "<judul bagian>"` mencetak satu draf per bacaan, dengan `simpanan` (berkas dan bagian) dan `target` dari jumlah ulangan halaman. Pilih draf yang dipakai, lalu isi `id`, `kelompok`, `judul`, `url` (alamat wirid itu sendiri, sebagai tautan untuk pembaca), `simpanan.namaSumber` (nama di baris sumber), dan `simpanan.tanggal` (tanggal halaman disimpan).
+
+Halaman kategori doa (misalnya https://quran.nu.or.id/doa/doa-keseharian, disimpan pemilik sebagai `data-src/nu/disimpan-pemilik_doa_doa-keseharian.html`) dibaca satu doa per judul, tanpa judul bagian di perintah:
+
+- `npm run data:doa -- --tinjau <berkas.html>` menampilkan blok bernomor halaman itu, lalu untuk setiap doa jumlah bagiannya dan tautannya, atau alasan doa itu dilewati.
+- `npm run data:doa -- --usul <berkas.html>` mencetak satu draf per doa, dengan judul halaman, `id` dari alamat doa itu, `url` dari tautan halaman ke doa itu, dan `simpanan.namaSumber` dari judul halaman. Pilih draf yang dipakai, lalu isi `kategori` (judul kelompok di daftar Doa) dan `simpanan.tanggal`.
 
 Skrip membaca halaman dari `data-src/nu/` dan berhenti dengan pesan "halaman belum tersimpan di data-src/nu/<nama>" bila halaman belum disimpan. Pilihan `--ambil` (misalnya `npm run data:doa -- --ambil --usul <alamat>`) membuat skrip mengambil sendiri halaman yang belum tersimpan; pilihan itu hanya untuk dijalankan oleh orang, tidak oleh asisten AI. Skrip juga gagal bila teks hasil tidak sama persis dengan halaman. Rincian: `src/data/SUMBER-doa.md`.
 
@@ -102,6 +107,6 @@ Header cache di `firebase.json`: `index.html`, `sw.js`, `workbox-*.js`, dan `man
 ## Yang masih di tangan pemilik
 
 - Izin tertulis LPMQ untuk teks dan terjemahan Qur'an Kemenag.
-- Penggunaan teks NU Online (10 sholawat dan 6 zikir; lihat `src/data/SUMBER-doa.md`), dan daftar doa yang menunggu persetujuan. Tab Doa masih kosong.
+- Penggunaan teks NU Online (39 doa, 10 sholawat, dan 6 zikir; lihat `src/data/SUMBER-doa.md`).
 - Ikon dan logo aplikasi. Ikon sekarang hanya pengganti sementara ("AAM").
 - Uji di ponsel sungguhan: pasang di iPhone dan Android, kompas, izin lokasi. Daftarnya di `docs/uji-luring.md`.

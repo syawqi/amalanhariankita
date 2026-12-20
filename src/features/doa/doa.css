@@ -47,6 +47,16 @@
   flex-direction: column;
 }
 
+/* Category headings in a long group, spaced like the month headings of the archive. */
+.doa-kategori h2 {
+  margin: var(--jarak-5) 0 var(--jarak-2);
+  font-size: 1.125rem;
+}
+
+.doa-kategori .doa-daftar {
+  margin-top: 0;
+}
+
 /* Reading: the Arabic is the focal point, centred like the account's cards; everything after it is quieter. */
 
 .doa-jenis {

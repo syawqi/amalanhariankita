@@ -76,6 +76,29 @@ halaman (Istighfar dan Sayyidul Istighfar) tidak punya target.
 Halaman tidak memberi bacaan-bacaan ini judul sendiri. Judul di aplikasi (Istighfar, Tasbih, Tahmid,
 Takbir, Tahlil, Sayyidul Istighfar) adalah label aplikasi, bukan teks halaman.
 
+## Halaman doa yang disimpan pemilik
+
+Empat halaman kategori doa disimpan pemilik dari perambannya pada 20 Desember 2026:
+`data-src/nu/disimpan-pemilik_doa_doa-keseharian.html` (https://quran.nu.or.id/doa/doa-keseharian),
+`disimpan-pemilik_doa_doa-rezeki.html` (.../doa/doa-rezeki), `disimpan-pemilik_doa_doa-kesehatan.html`
+(.../doa/doa-kesehatan), dan `disimpan-pemilik_doa_doa-pernikahan.html` (.../doa/doa-pernikahan-rumah-tangga).
+Alamat setiap halaman dibaca dari catatan "saved from url" yang ditulis peramban di awal berkas.
+
+Setiap doa di halaman itu punya judul `h2` sendiri. Entri dipotong dari bagiannya saja (dari judul doa
+sampai judul doa berikutnya), dengan langkah 1–5 di atas, dan judulnya adalah judul halaman tanpa
+perubahan. Setiap paragraf Arab bersama paragraf Latin dan terjemah sesudahnya menjadi satu `bagian`,
+disalin utuh: keterangan seperti "(dibaca 3 kali)", tanda × dengan angka di teks Arab, dan rujukan
+"(QS …)" atau "(HR …)" tetap di tempat halaman menulisnya, dan tidak menjadi `target`. Doa yang
+barisnya tidak berurutan Arab, Latin, terjemah, atau yang memuat teks lain di antara bacaannya, tidak
+ditebak: `--tinjau` menyebutnya "dilewati" dan `--usul` tidak membuat drafnya. Tautan sumber di aplikasi
+adalah tautan halaman itu ke halaman doa itu sendiri (`/doa/<kategori>/<slug>`, teks tautannya sama
+dengan judul doa), hanya untuk pembaca; skrip tidak mengambil alamat itu. `kategori` (judul kelompok di
+daftar Doa: Keseharian, Rezeki, Kesehatan, Pernikahan & rumah tangga) diisi tangan.
+
+Semua doa dari halaman Keseharian (19), Rezeki (9), dan Kesehatan (5) dipakai. Dari halaman
+Pernikahan & Rumah Tangga dipakai 6 dari 10; "Contoh Khutbah Lamaran", "Contoh Khutbah Nikah",
+"Lafal Ijab Qabul Nikah", dan "Amalan Menempati Rumah Baru" tidak dipakai karena bukan bacaan doa.
+
 ## Ayat pilihan
 
 Teks Arab, Latin, terjemah, dan catatan kaki disalin apa adanya dari
@@ -105,3 +128,42 @@ layar memangkasnya saat menampilkan. Ayat ditampilkan utuh, tidak dipotong di te
 | takbir | zikir | Takbir | https://quran.nu.or.id/wirid/wirid-harian/wirid-bakda-shalat-fardhu (bagian "Wirid Bakda Shalat Fardhu" di `data-src/nu/disimpan-pemilik_wirid_wirid-harian.html`) | 2026-12-20, disimpan pemilik |
 | tahlil | zikir | Tahlil | https://quran.nu.or.id/wirid/wirid-harian/wirid-bakda-shalat-fardhu (bagian "Wirid Bakda Shalat Fardhu" di `data-src/nu/disimpan-pemilik_wirid_wirid-harian.html`) | 2026-12-20, disimpan pemilik |
 | sayyidul-istighfar | zikir | Sayyidul Istighfar | https://quran.nu.or.id/wirid/wirid-harian/wirdul-lathif-pagi (bagian "Wirdul Lathif (Dzikir Pagi)" di `data-src/nu/disimpan-pemilik_wirid_wirid-harian.html`) | 2026-12-20, disimpan pemilik |
+| doa-masuk-rumah | doa | Doa Masuk Rumah | https://quran.nu.or.id/doa/doa-keseharian/doa-masuk-rumah (bagian "Doa Masuk Rumah" di `data-src/nu/disimpan-pemilik_doa_doa-keseharian.html`) | 2026-12-20, disimpan pemilik |
+| doa-keluar-rumah | doa | Doa Keluar Rumah | https://quran.nu.or.id/doa/doa-keseharian/doa-keluar-rumah (bagian "Doa Keluar Rumah" di `data-src/nu/disimpan-pemilik_doa_doa-keseharian.html`) | 2026-12-20, disimpan pemilik |
+| doa-hendak-tidur | doa | Doa Sebelum Tidur | https://quran.nu.or.id/doa/doa-keseharian/doa-hendak-tidur (bagian "Doa Sebelum Tidur" di `data-src/nu/disimpan-pemilik_doa_doa-keseharian.html`) | 2026-12-20, disimpan pemilik |
+| doa-bangun-tidur | doa | Doa Bangun Tidur | https://quran.nu.or.id/doa/doa-keseharian/doa-bangun-tidur (bagian "Doa Bangun Tidur" di `data-src/nu/disimpan-pemilik_doa_doa-keseharian.html`) | 2026-12-20, disimpan pemilik |
+| doa-masuk-kamar-mandi | doa | Doa Masuk Kamar Mandi | https://quran.nu.or.id/doa/doa-keseharian/doa-masuk-kamar-mandi (bagian "Doa Masuk Kamar Mandi" di `data-src/nu/disimpan-pemilik_doa_doa-keseharian.html`) | 2026-12-20, disimpan pemilik |
+| doa-keluar-kamar-mandi | doa | Doa Keluar Kamar Mandi | https://quran.nu.or.id/doa/doa-keseharian/doa-keluar-kamar-mandi (bagian "Doa Keluar Kamar Mandi" di `data-src/nu/disimpan-pemilik_doa_doa-keseharian.html`) | 2026-12-20, disimpan pemilik |
+| doa-sebelum-makan | doa | Doa Sebelum Makan | https://quran.nu.or.id/doa/doa-keseharian/doa-sebelum-makan (bagian "Doa Sebelum Makan" di `data-src/nu/disimpan-pemilik_doa_doa-keseharian.html`) | 2026-12-20, disimpan pemilik |
+| doa-sesudah-makan | doa | Doa Sesudah Makan | https://quran.nu.or.id/doa/doa-keseharian/doa-sesudah-makan (bagian "Doa Sesudah Makan" di `data-src/nu/disimpan-pemilik_doa_doa-keseharian.html`) | 2026-12-20, disimpan pemilik |
+| doa-masuk-masjid | doa | Doa Masuk Masjid | https://quran.nu.or.id/doa/doa-keseharian/doa-masuk-masjid (bagian "Doa Masuk Masjid" di `data-src/nu/disimpan-pemilik_doa_doa-keseharian.html`) | 2026-12-20, disimpan pemilik |
+| doa-keluar-masjid | doa | Doa Keluar Masjid | https://quran.nu.or.id/doa/doa-keseharian/doa-keluar-masjid (bagian "Doa Keluar Masjid" di `data-src/nu/disimpan-pemilik_doa_doa-keseharian.html`) | 2026-12-20, disimpan pemilik |
+| doa-sesudah-adzan | doa | Doa Sesudah Adzan | https://quran.nu.or.id/doa/doa-keseharian/doa-sesudah-adzan (bagian "Doa Sesudah Adzan" di `data-src/nu/disimpan-pemilik_doa_doa-keseharian.html`) | 2026-12-20, disimpan pemilik |
+| doa-bercermin | doa | Doa Bercermin | https://quran.nu.or.id/doa/doa-keseharian/doa-bercermin (bagian "Doa Bercermin" di `data-src/nu/disimpan-pemilik_doa_doa-keseharian.html`) | 2026-12-20, disimpan pemilik |
+| doa-mengenakan-pakaian-baru | doa | Doa Mengenakan Pakaian Baru | https://quran.nu.or.id/doa/doa-keseharian/doa-mengenakan-pakaian-baru (bagian "Doa Mengenakan Pakaian Baru" di `data-src/nu/disimpan-pemilik_doa_doa-keseharian.html`) | 2026-12-20, disimpan pemilik |
+| doa-memakai-pakaian | doa | Doa Memakai Pakaian | https://quran.nu.or.id/doa/doa-keseharian/doa-memakai-pakaian (bagian "Doa Memakai Pakaian" di `data-src/nu/disimpan-pemilik_doa_doa-keseharian.html`) | 2026-12-20, disimpan pemilik |
+| doa-melepas-pakaian | doa | Doa Melepas Pakaian | https://quran.nu.or.id/doa/doa-keseharian/doa-melepas-pakaian (bagian "Doa Melepas Pakaian" di `data-src/nu/disimpan-pemilik_doa_doa-keseharian.html`) | 2026-12-20, disimpan pemilik |
+| doa-saat-turun-hujan | doa | Doa saat Turun Hujan | https://quran.nu.or.id/doa/doa-keseharian/doa-saat-turun-hujan (bagian "Doa saat Turun Hujan" di `data-src/nu/disimpan-pemilik_doa_doa-keseharian.html`) | 2026-12-20, disimpan pemilik |
+| doa-setelah-hujan-reda | doa | Doa setelah Hujan Reda | https://quran.nu.or.id/doa/doa-keseharian/doa-setelah-hujan-reda (bagian "Doa setelah Hujan Reda" di `data-src/nu/disimpan-pemilik_doa_doa-keseharian.html`) | 2026-12-20, disimpan pemilik |
+| doa-untuk-kedua-orang-tua | doa | Doa untuk Kedua Orang Tua | https://quran.nu.or.id/doa/doa-keseharian/doa-untuk-kedua-orang-tua (bagian "Doa untuk Kedua Orang Tua" di `data-src/nu/disimpan-pemilik_doa_doa-keseharian.html`) | 2026-12-20, disimpan pemilik |
+| doa-masuk-pasar-atau-mal | doa | Doa Masuk Pasar atau Mal | https://quran.nu.or.id/doa/doa-keseharian/doa-masuk-pasar-atau-mal (bagian "Doa Masuk Pasar atau Mal" di `data-src/nu/disimpan-pemilik_doa_doa-keseharian.html`) | 2026-12-20, disimpan pemilik |
+| doa-berangkat-kerja | doa | Doa Berangkat Kerja | https://quran.nu.or.id/doa/doa-rezeki/doa-berangkat-kerja (bagian "Doa Berangkat Kerja" di `data-src/nu/disimpan-pemilik_doa_doa-rezeki.html`) | 2026-12-20, disimpan pemilik |
+| doa-mudah-raih-rezeki | doa | Doa Mudah Raih Rezeki | https://quran.nu.or.id/doa/doa-rezeki/doa-mudah-raih-rezeki (bagian "Doa Mudah Raih Rezeki" di `data-src/nu/disimpan-pemilik_doa_doa-rezeki.html`) | 2026-12-20, disimpan pemilik |
+| doa-mudah-urusan | doa | Doa Mudah Urusan | https://quran.nu.or.id/doa/doa-rezeki/doa-mudah-urusan (bagian "Doa Mudah Urusan" di `data-src/nu/disimpan-pemilik_doa_doa-rezeki.html`) | 2026-12-20, disimpan pemilik |
+| doa-agar-bisa-membayar-utang | doa | Doa agar Bisa Membayar Utang | https://quran.nu.or.id/doa/doa-rezeki/doa-agar-bisa-membayar-utang (bagian "Doa agar Bisa Membayar Utang" di `data-src/nu/disimpan-pemilik_doa_doa-rezeki.html`) | 2026-12-20, disimpan pemilik |
+| doa-terhindar-dari-lilitan-utang | doa | Doa Terhindar dari Lilitan Utang | https://quran.nu.or.id/doa/doa-rezeki/doa-terhindar-dari-lilitan-utang (bagian "Doa Terhindar dari Lilitan Utang" di `data-src/nu/disimpan-pemilik_doa_doa-rezeki.html`) | 2026-12-20, disimpan pemilik |
+| doa-terhindar-dari-harta-haram | doa | Doa Terhindar dari Harta Haram | https://quran.nu.or.id/doa/doa-rezeki/doa-terhindar-dari-harta-haram (bagian "Doa Terhindar dari Harta Haram" di `data-src/nu/disimpan-pemilik_doa_doa-rezeki.html`) | 2026-12-20, disimpan pemilik |
+| doa-saat-mengalami-kerugian | doa | Doa saat Mengalami Kerugian | https://quran.nu.or.id/doa/doa-rezeki/doa-saat-mengalami-kerugian (bagian "Doa saat Mengalami Kerugian" di `data-src/nu/disimpan-pemilik_doa_doa-rezeki.html`) | 2026-12-20, disimpan pemilik |
+| doa-berjumpa-pedagang | doa | Doa Berjumpa Pedagang | https://quran.nu.or.id/doa/doa-rezeki/doa-berjumpa-pedagang (bagian "Doa Berjumpa Pedagang" di `data-src/nu/disimpan-pemilik_doa_doa-rezeki.html`) | 2026-12-20, disimpan pemilik |
+| doa-rezeki-jelang-pensiun | doa | Doa Rezeki Jelang Pensiun | https://quran.nu.or.id/doa/doa-rezeki/doa-rezeki-jelang-pensiun (bagian "Doa Rezeki Jelang Pensiun" di `data-src/nu/disimpan-pemilik_doa_doa-rezeki.html`) | 2026-12-20, disimpan pemilik |
+| doa-kesembuhan-diri-sendiri | doa | Doa Kesembuhan Diri Sendiri | https://quran.nu.or.id/doa/doa-kesehatan/doa-kesembuhan-diri-sendiri (bagian "Doa Kesembuhan Diri Sendiri" di `data-src/nu/disimpan-pemilik_doa_doa-kesehatan.html`) | 2026-12-20, disimpan pemilik |
+| doa-menjenguk-orang-sakit | doa | Doa Menjenguk Orang Sakit | https://quran.nu.or.id/doa/doa-kesehatan/doa-menjenguk-orang-sakit (bagian "Doa Menjenguk Orang Sakit" di `data-src/nu/disimpan-pemilik_doa_doa-kesehatan.html`) | 2026-12-20, disimpan pemilik |
+| doa-kesehatan-senantiasa | doa | Doa Mohon Sehat Senantiasa | https://quran.nu.or.id/doa/doa-kesehatan/doa-kesehatan-senantiasa (bagian "Doa Mohon Sehat Senantiasa" di `data-src/nu/disimpan-pemilik_doa_doa-kesehatan.html`) | 2026-12-20, disimpan pemilik |
+| doa-terhindar-dari-wabah | doa | Doa Terhindar dari Wabah | https://quran.nu.or.id/doa/doa-kesehatan/doa-terhindar-dari-wabah (bagian "Doa Terhindar dari Wabah" di `data-src/nu/disimpan-pemilik_doa_doa-kesehatan.html`) | 2026-12-20, disimpan pemilik |
+| doa-terhindar-dari-penyakit-ain | doa | Doa Terhindar dari Penyakit Ain | https://quran.nu.or.id/doa/doa-kesehatan/doa-terhindar-dari-penyakit-ain (bagian "Doa Terhindar dari Penyakit Ain" di `data-src/nu/disimpan-pemilik_doa_doa-kesehatan.html`) | 2026-12-20, disimpan pemilik |
+| doa-mendekatkan-jodoh | doa | Doa Mendekatkan Jodoh | https://quran.nu.or.id/doa/doa-pernikahan-rumah-tangga/doa-mendekatkan-jodoh (bagian "Doa Mendekatkan Jodoh" di `data-src/nu/disimpan-pemilik_doa_doa-pernikahan.html`) | 2026-12-20, disimpan pemilik |
+| mendoakan-pengantin-baru | doa | Mendoakan Pengantin Baru | https://quran.nu.or.id/doa/doa-pernikahan-rumah-tangga/mendoakan-pengantin-baru (bagian "Mendoakan Pengantin Baru" di `data-src/nu/disimpan-pemilik_doa_doa-pernikahan.html`) | 2026-12-20, disimpan pemilik |
+| mohon-rumah-tangga-berkah | doa | Mohon Rumah Tangga Berkah | https://quran.nu.or.id/doa/doa-pernikahan-rumah-tangga/mohon-rumah-tangga-berkah (bagian "Mohon Rumah Tangga Berkah" di `data-src/nu/disimpan-pemilik_doa_doa-pernikahan.html`) | 2026-12-20, disimpan pemilik |
+| doa-terhindar-dari-rumah-tangga-toksik | doa | Doa Terhindar dari Rumah Tangga Toksik | https://quran.nu.or.id/doa/doa-pernikahan-rumah-tangga/doa-terhindar-dari-rumah-tangga-toksik (bagian "Doa Terhindar dari Rumah Tangga Toksik" di `data-src/nu/disimpan-pemilik_doa_doa-pernikahan.html`) | 2026-12-20, disimpan pemilik |
+| saat-terjadi-konflik-rumah-tangga | doa | Saat Terjadi Konflik Rumah Tangga | https://quran.nu.or.id/doa/doa-pernikahan-rumah-tangga/saat-terjadi-konflik-rumah-tangga (bagian "Saat Terjadi Konflik Rumah Tangga" di `data-src/nu/disimpan-pemilik_doa_doa-pernikahan.html`) | 2026-12-20, disimpan pemilik |
+| doa-dikaruniai-keturunan-salehsalehah | doa | Doa Dikaruniai Keturunan Saleh(ah) | https://quran.nu.or.id/doa/doa-pernikahan-rumah-tangga/doa-dikaruniai-keturunan-salehsalehah (bagian "Doa Dikaruniai Keturunan Saleh(ah)" di `data-src/nu/disimpan-pemilik_doa_doa-pernikahan.html`) | 2026-12-20, disimpan pemilik |

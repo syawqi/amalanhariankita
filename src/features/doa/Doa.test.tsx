@@ -8,6 +8,7 @@ import { Doa } from './Doa'
 const SHOLAWAT: Bacaan = {
   id: 'uji-sholawat',
   kelompok: 'sholawat',
+  kategori: null,
   judul: 'Shalawat Uji',
   bagian: [{ arab: '[arab sholawat]', latin: 'latin sholawat', terjemah: 'terjemah sholawat', catatan: null }],
   sumber: 'NU Online',
@@ -21,6 +22,7 @@ const SHOLAWAT: Bacaan = {
 const AYAT: Bacaan = {
   id: 'uji-ayat',
   kelompok: 'ayat',
+  kategori: null,
   judul: 'Ayat Uji',
   bagian: [
     { arab: ' [arab 255] ', latin: ' latin 255 ', terjemah: ' terjemah 255 ', catatan: null, ayat: 255 },
@@ -84,6 +86,43 @@ describe('list', () => {
     tampil('/doa?kelompok=zikir')
     expect(screen.getByText('Belum ada bacaan zikir.')).toBeInTheDocument()
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+})
+
+describe('a group with categories', () => {
+  const doa = (id: string, judul: string, kategori: string): Bacaan => ({ ...SHOLAWAT, id, judul, kelompok: 'doa', kategori, tasbih: false })
+  const DAFTAR_DOA = [doa('a', 'Doa A', 'Pagi'), doa('b', 'Doa B', 'Malam'), doa('c', 'Doa C', 'Pagi')]
+
+  it('lists each category under its own h2, keeping one h1', () => {
+    tampil('/doa?kelompok=doa', DAFTAR_DOA)
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(['Pagi', 'Malam'])
+    expect(within(screen.getByRole('list', { name: 'Pagi' })).getAllByRole('link').map((a) => a.textContent)).toEqual(['Doa A', 'Doa C'])
+    expect(within(screen.getByRole('list', { name: 'Malam' })).getAllByRole('link').map((a) => a.textContent)).toEqual(['Doa B'])
+  })
+
+  it('shows no category heading for a group without categories', () => {
+    tampil('/doa?kelompok=sholawat')
+    expect(screen.queryByRole('heading', { level: 2 })).not.toBeInTheDocument()
+    expect(screen.getByRole('list', { name: 'Sholawat' })).toBeInTheDocument()
+  })
+})
+
+describe('the doa of the app data', () => {
+  it('opens on the Doa group, listed under the four category headings of the saved pages', () => {
+    tampil('/doa', semuaBacaan)
+    expect(screen.getByRole('link', { name: 'Doa' })).toHaveAttribute('aria-current', 'page')
+    const kategori = ['Keseharian', 'Rezeki', 'Kesehatan', 'Pernikahan & rumah tangga']
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(kategori)
+    expect(kategori.map((k) => within(screen.getByRole('list', { name: k })).getAllByRole('link').length)).toEqual([19, 9, 5, 6])
+  })
+
+  it('shows a doa with its parts and source, without the tasbih button', () => {
+    tampil('/doa/doa-mudah-raih-rezeki', semuaBacaan)
+    expect(screen.getByRole('heading', { level: 1, name: 'Doa Mudah Raih Rezeki' })).toBeInTheDocument()
+    expect(document.querySelectorAll('.doa-bagian')).toHaveLength(2)
+    expect(screen.getByRole('link', { name: /NU Online, Doa Rezeki/ })).toHaveAttribute('href', 'https://quran.nu.or.id/doa/doa-rezeki/doa-mudah-raih-rezeki')
+    expect(screen.queryByRole('link', { name: 'Hitung dengan tasbih' })).not.toBeInTheDocument()
   })
 })
 

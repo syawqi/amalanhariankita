@@ -21,6 +21,8 @@ export type Bagian = {
 export type Bacaan = {
   id: string
   kelompok: Kelompok
+  /** The list heading within the group, for doa taken from a category page; null elsewhere. */
+  kategori: string | null
   judul: string
   bagian: Bagian[]
   sumber: string
@@ -74,6 +76,7 @@ export function bacaanSah(nilai: unknown): nilai is Bacaan {
     asalSah(b.asal) &&
     teks(b.kelompok) &&
     ID_KELOMPOK.includes(b.kelompok) &&
+    (b.kategori === null || teksTerisi(b.kategori)) &&
     Array.isArray(b.bagian) &&
     b.bagian.length > 0 &&
     b.bagian.every(bagianSah) &&
@@ -91,6 +94,13 @@ export const kelompokDikenal = (x: string | null): x is Kelompok => x !== null &
 /** The group the menu opens on: the first, in tab order, that has entries. */
 export function kelompokAwal(daftar: Bacaan[]): Kelompok {
   return KELOMPOK.find((k) => daftar.some((b) => b.kelompok === k.id))?.id ?? KELOMPOK[0].id
+}
+
+/** Entries grouped by category, categories in order of first appearance; entries keep their order. */
+export function menurutKategori(daftar: Bacaan[]): { kategori: string | null; isi: Bacaan[] }[] {
+  const kelompok = new Map<string | null, Bacaan[]>()
+  for (const b of daftar) kelompok.set(b.kategori, [...(kelompok.get(b.kategori) ?? []), b])
+  return [...kelompok].map(([kategori, isi]) => ({ kategori, isi }))
 }
 
 // Past about 1000 Arabic characters the page would open on a wall of text, so it starts with the first parts.

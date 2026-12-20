@@ -929,7 +929,7 @@
   "simpanan": {
    "berkas": "disimpan-pemilik_wirid_wirid-harian.html",
    "bab": "Wirid Bakda Shalat Fardhu",
-   "namaWirid": "Wirid Bakda Shalat Fardhu",
+   "namaSumber": "Wirid Bakda Shalat Fardhu",
    "tanggal": "2026-12-20"
   },
   "bagian": [
@@ -959,7 +959,7 @@
   "simpanan": {
    "berkas": "disimpan-pemilik_wirid_wirid-harian.html",
    "bab": "Wirid Bakda Shalat Fardhu",
-   "namaWirid": "Wirid Bakda Shalat Fardhu",
+   "namaSumber": "Wirid Bakda Shalat Fardhu",
    "tanggal": "2026-12-20"
   },
   "bagian": [
@@ -989,7 +989,7 @@
   "simpanan": {
    "berkas": "disimpan-pemilik_wirid_wirid-harian.html",
    "bab": "Wirid Bakda Shalat Fardhu",
-   "namaWirid": "Wirid Bakda Shalat Fardhu",
+   "namaSumber": "Wirid Bakda Shalat Fardhu",
    "tanggal": "2026-12-20"
   },
   "bagian": [
@@ -1019,7 +1019,7 @@
   "simpanan": {
    "berkas": "disimpan-pemilik_wirid_wirid-harian.html",
    "bab": "Wirid Bakda Shalat Fardhu",
-   "namaWirid": "Wirid Bakda Shalat Fardhu",
+   "namaSumber": "Wirid Bakda Shalat Fardhu",
    "tanggal": "2026-12-20"
   },
   "bagian": [
@@ -1049,7 +1049,7 @@
   "simpanan": {
    "berkas": "disimpan-pemilik_wirid_wirid-harian.html",
    "bab": "Wirid Bakda Shalat Fardhu",
-   "namaWirid": "Wirid Bakda Shalat Fardhu",
+   "namaSumber": "Wirid Bakda Shalat Fardhu",
    "tanggal": "2026-12-20"
   },
   "bagian": [
@@ -1079,7 +1079,7 @@
   "simpanan": {
    "berkas": "disimpan-pemilik_wirid_wirid-harian.html",
    "bab": "Wirdul Lathif (Dzikir Pagi)",
-   "namaWirid": "Wirdul Lathif",
+   "namaSumber": "Wirdul Lathif",
    "tanggal": "2026-12-20"
   },
   "bagian": [
@@ -1100,5 +1100,1189 @@
   ],
   "tasbih": true,
   "target": null
+ },
+ {
+  "id": "doa-masuk-rumah",
+  "kelompok": "doa",
+  "kategori": "Keseharian",
+  "url": "https://quran.nu.or.id/doa/doa-keseharian/doa-masuk-rumah",
+  "judul": "Doa Masuk Rumah",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-keseharian.html",
+   "bab": "Doa Masuk Rumah",
+   "namaSumber": "Doa Keseharian",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "اَللّٰهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ",
+     "اللهِ رَبِّنَا تَوَكَّلْنَا"
+    ],
+    "latin": [
+     "Allâhumma innî as’aluka",
+     "‘ala-Llâhi rabbinâ tawakkalnâ"
+    ],
+    "terjemah": [
+     "“Ya Allah, aku",
+     "kami, kami bertawakal.”"
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "doa-keluar-rumah",
+  "kelompok": "doa",
+  "kategori": "Keseharian",
+  "url": "https://quran.nu.or.id/doa/doa-keseharian/doa-keluar-rumah",
+  "judul": "Doa Keluar Rumah",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-keseharian.html",
+   "bab": "Doa Keluar Rumah",
+   "namaSumber": "Doa Keseharian",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "بِسْمِ اللهِ تَوَكَّلْتُ",
+     "قُوَّةَ إِلَّا بِاللهِ"
+    ],
+    "latin": [
+     "Bismillâhi tawakkaltu ‘alallâhi",
+     "quwwata illâ billâh(i)"
+    ],
+    "terjemah": [
+     "“Dengan nama Allah,",
+     "dengan (pertolongan) Allah.”"
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "doa-hendak-tidur",
+  "kelompok": "doa",
+  "kategori": "Keseharian",
+  "url": "https://quran.nu.or.id/doa/doa-keseharian/doa-hendak-tidur",
+  "judul": "Doa Sebelum Tidur",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-keseharian.html",
+   "bab": "Doa Sebelum Tidur",
+   "namaSumber": "Doa Keseharian",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "اَللّٰهُمَّ بِسْمِكَ أَحْيَا",
+     "أَحْيَا وَبِسْمِكَ أَمُوْتُ"
+    ],
+    "latin": [
+     "Allâhumma bismika aḫyâ",
+     "wa bismika amût(u)"
+    ],
+    "terjemah": [
+     "“Ya Allah, dengan",
+     "pula aku mati.”"
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "doa-bangun-tidur",
+  "kelompok": "doa",
+  "kategori": "Keseharian",
+  "url": "https://quran.nu.or.id/doa/doa-keseharian/doa-bangun-tidur",
+  "judul": "Doa Bangun Tidur",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-keseharian.html",
+   "bab": "Doa Bangun Tidur",
+   "namaSumber": "Doa Keseharian",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "اَلْحَمْدُ ِللّٰهِ الَّذِيْ",
+     "أَمَاتَنَا وَإِلَيْهِ النُّشُوْرُ"
+    ],
+    "latin": [
+     "Alḫamdulillâhil ladzî aḫyânâ",
+     "wa ilaihin nusyûr(u)"
+    ],
+    "terjemah": [
+     "“Segala puji bagi",
+     "kepada-Nya akan bangkit.”"
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "doa-masuk-kamar-mandi",
+  "kelompok": "doa",
+  "kategori": "Keseharian",
+  "url": "https://quran.nu.or.id/doa/doa-keseharian/doa-masuk-kamar-mandi",
+  "judul": "Doa Masuk Kamar Mandi",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-keseharian.html",
+   "bab": "Doa Masuk Kamar Mandi",
+   "namaSumber": "Doa Keseharian",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "بِسْمِ اللهِ اَللّٰهُمَّ",
+     "مِنَ الْخُبُثِ وَالْخَبَائِثِ"
+    ],
+    "latin": [
+     "Bismillâhi allâhumma innî",
+     "khubutsi wal khabâits(i)"
+    ],
+    "terjemah": [
+     "\"Dengan nama Allah,",
+     "keji dan menjijikkan).”"
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "doa-keluar-kamar-mandi",
+  "kelompok": "doa",
+  "kategori": "Keseharian",
+  "url": "https://quran.nu.or.id/doa/doa-keseharian/doa-keluar-kamar-mandi",
+  "judul": "Doa Keluar Kamar Mandi",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-keseharian.html",
+   "bab": "Doa Keluar Kamar Mandi",
+   "namaSumber": "Doa Keseharian",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "غُفْرَانَكَ الْحَمْدُ لِلّٰهِ",
+     "عَنِّيْ الْأَذَى وَعَافَانِيْ"
+    ],
+    "latin": [
+     "Ghufrânaka alḫamdulillâhil-ladzî adzhaba",
+     "adzâ wa ‘âfânî"
+    ],
+    "terjemah": [
+     "“Dengan mengharap ampunan-Mu,",
+     "dan menyehatkan aku.”"
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "doa-sebelum-makan",
+  "kelompok": "doa",
+  "kategori": "Keseharian",
+  "url": "https://quran.nu.or.id/doa/doa-keseharian/doa-sebelum-makan",
+  "judul": "Doa Sebelum Makan",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-keseharian.html",
+   "bab": "Doa Sebelum Makan",
+   "namaSumber": "Doa Keseharian",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "اَللّٰهُمَّ بَارِكْ لَنَا",
+     "وَقِنَا عَذَابَ النَّارِ"
+    ],
+    "latin": [
+     "Allâhumma bârik lanâ",
+     "waqinâ ‘adzâban nâr(i)"
+    ],
+    "terjemah": [
+     "“Ya Allah, berkahilah apa",
+     "dari siksa neraka.”"
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "doa-sesudah-makan",
+  "kelompok": "doa",
+  "kategori": "Keseharian",
+  "url": "https://quran.nu.or.id/doa/doa-keseharian/doa-sesudah-makan",
+  "judul": "Doa Sesudah Makan",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-keseharian.html",
+   "bab": "Doa Sesudah Makan",
+   "namaSumber": "Doa Keseharian",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "اَلْحَمْدُ لِلّٰهِ الَّذِيْ",
+     "وَجَعَلَنَا مِنَ الْمُسْلِمِيْنَ"
+    ],
+    "latin": [
+     "Alḫamdulillâhilladzî ath‘amanâ wa",
+     "ja‘alanâ minal muslimîn(a)"
+    ],
+    "terjemah": [
+     "“Segala puji bagi",
+     "yang berserah diri.”"
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "doa-masuk-masjid",
+  "kelompok": "doa",
+  "kategori": "Keseharian",
+  "url": "https://quran.nu.or.id/doa/doa-keseharian/doa-masuk-masjid",
+  "judul": "Doa Masuk Masjid",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-keseharian.html",
+   "bab": "Doa Masuk Masjid",
+   "namaSumber": "Doa Keseharian",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "اَللّٰهُمَّ اغْفِرْ لِيْ",
+     "لِيْ أَبْوَابَ رَحْمَتِكَ"
+    ],
+    "latin": [
+     "Allâhummaghfir lî dzunûbî",
+     "lî abwâba raḫmatik(a)"
+    ],
+    "terjemah": [
+     "“Ya Allah, ampuni",
+     "segala pintu rahmat-Mu.”"
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "doa-keluar-masjid",
+  "kelompok": "doa",
+  "kategori": "Keseharian",
+  "url": "https://quran.nu.or.id/doa/doa-keseharian/doa-keluar-masjid",
+  "judul": "Doa Keluar Masjid",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-keseharian.html",
+   "bab": "Doa Keluar Masjid",
+   "namaSumber": "Doa Keseharian",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "اَللّٰهُمَّ اغْفِرْ لِيْ",
+     "لِيْ أَبْوَابَ فَضْلِكَ"
+    ],
+    "latin": [
+     "Allâhummaghfirlî dzunûbî waftaḫ",
+     "lî abwâba fadl-lik(a)"
+    ],
+    "terjemah": [
+     "“Ya Allah, ampuni",
+     "segala pintu anugerahmu-Mu.”"
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "doa-sesudah-adzan",
+  "kelompok": "doa",
+  "kategori": "Keseharian",
+  "url": "https://quran.nu.or.id/doa/doa-keseharian/doa-sesudah-adzan",
+  "judul": "Doa Sesudah Adzan",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-keseharian.html",
+   "bab": "Doa Sesudah Adzan",
+   "namaSumber": "Doa Keseharian",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "اَللّٰهُمَّ رَبَّ هٰذِهِ",
+     "لَا تُخْلِفُ الْمِيْعَادَ"
+    ],
+    "latin": [
+     "Allâhumma Rabba hâdzihid-da‘watit-tâmmati,",
+     "innaka lâ tukhliful-mî‘âd(a)"
+    ],
+    "terjemah": [
+     "Ya Allah Tuhan",
+     "yang paling Penyayang."
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "doa-bercermin",
+  "kelompok": "doa",
+  "kategori": "Keseharian",
+  "url": "https://quran.nu.or.id/doa/doa-keseharian/doa-bercermin",
+  "judul": "Doa Bercermin",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-keseharian.html",
+   "bab": "Doa Bercermin",
+   "namaSumber": "Doa Keseharian",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "اَللّٰهُمَّ كَمَا حَسَّنْتَ",
+     "خَلْقِيْ فَحَسِّنْ خُلُقِيْ"
+    ],
+    "latin": [
+     "Allâhumma kamâ ḫassanta",
+     "khalqî faḫassin khuluqî"
+    ],
+    "terjemah": [
+     "“Hai Tuhanku, sebagaimana",
+     "maka baguskanlah perangaiku.”"
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "doa-mengenakan-pakaian-baru",
+  "kelompok": "doa",
+  "kategori": "Keseharian",
+  "url": "https://quran.nu.or.id/doa/doa-keseharian/doa-mengenakan-pakaian-baru",
+  "judul": "Doa Mengenakan Pakaian Baru",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-keseharian.html",
+   "bab": "Doa Mengenakan Pakaian Baru",
+   "namaSumber": "Doa Keseharian",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "اَللّٰهُمَّ لَكَ الْحَمْدُ أَنْتَ",
+     "وَشَرِّ مَا صُنِعَ لَهُ"
+    ],
+    "latin": [
+     "Allâhumma lakal ḫamdu anta",
+     "syarri mâ shuni‘a lahû"
+    ],
+    "terjemah": [
+     "“Ya Allah bagi-Mu",
+     "ia dijadikan untuknya.”"
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "doa-memakai-pakaian",
+  "kelompok": "doa",
+  "kategori": "Keseharian",
+  "url": "https://quran.nu.or.id/doa/doa-keseharian/doa-memakai-pakaian",
+  "judul": "Doa Memakai Pakaian",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-keseharian.html",
+   "bab": "Doa Memakai Pakaian",
+   "namaSumber": "Doa Keseharian",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "اَللّٰهُمَّ إِنِّي أَسْأَلُكَ مِنْ",
+     "وَشَرِّ مَا هُوَ لَهُ"
+    ],
+    "latin": [
+     "Allâhumma innî as’aluka min",
+     "syarri mâ huwa lahu"
+    ],
+    "terjemah": [
+     "“Ya Allah, sungguh",
+     "ada di dalamnya.”"
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "doa-melepas-pakaian",
+  "kelompok": "doa",
+  "kategori": "Keseharian",
+  "url": "https://quran.nu.or.id/doa/doa-keseharian/doa-melepas-pakaian",
+  "judul": "Doa Melepas Pakaian",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-keseharian.html",
+   "bab": "Doa Melepas Pakaian",
+   "namaSumber": "Doa Keseharian",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "بِسْمِ اللهِ الَّذِيْ",
+     "إِلٰهَ إِلَّا هُوَ"
+    ],
+    "latin": [
+     "Bismillâhil ladzî lâilâha",
+     "lâilâha illâ huwa"
+    ],
+    "terjemah": [
+     "“Dengan nama Allah",
+     "tuhan selain Dia.”"
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "doa-saat-turun-hujan",
+  "kelompok": "doa",
+  "kategori": "Keseharian",
+  "url": "https://quran.nu.or.id/doa/doa-keseharian/doa-saat-turun-hujan",
+  "judul": "Doa saat Turun Hujan",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-keseharian.html",
+   "bab": "Doa saat Turun Hujan",
+   "namaSumber": "Doa Keseharian",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "اَللّٰهُمَّ صَيِّبًا نَافِعًا",
+     "اَللّٰهُمَّ صَيِّبًا نَافِعًا"
+    ],
+    "latin": [
+     "Allâhummâ shayyiban nâfi'an",
+     "Allâhummâ shayyiban nâfi'an"
+    ],
+    "terjemah": [
+     "“Ya Allah, turunkanlah",
+     "hujan yang bermanfaat.”"
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "doa-setelah-hujan-reda",
+  "kelompok": "doa",
+  "kategori": "Keseharian",
+  "url": "https://quran.nu.or.id/doa/doa-keseharian/doa-setelah-hujan-reda",
+  "judul": "Doa setelah Hujan Reda",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-keseharian.html",
+   "bab": "Doa setelah Hujan Reda",
+   "namaSumber": "Doa Keseharian",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "مُطِرْنَا بِفَضْلِ اللهِ",
+     "بِفَضْلِ اللهِ وَرَحْمَتِهِ"
+    ],
+    "latin": [
+     "Muthirnâ bi fadhlillâhi",
+     "fadhlillâhi wa raḫmatih."
+    ],
+    "terjemah": [
+     "“Semoga kita dihujani",
+     "dan rahmat Allah.”"
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "doa-untuk-kedua-orang-tua",
+  "kelompok": "doa",
+  "kategori": "Keseharian",
+  "url": "https://quran.nu.or.id/doa/doa-keseharian/doa-untuk-kedua-orang-tua",
+  "judul": "Doa untuk Kedua Orang Tua",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-keseharian.html",
+   "bab": "Doa untuk Kedua Orang Tua",
+   "namaSumber": "Doa Keseharian",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "رَبِّ اغْفِرْ لِيْ",
+     "كَمَا رَبَّيَانِيْ صَغِيْرًا"
+    ],
+    "latin": [
+     "Rabbighfir lî  wa",
+     "kamâ rabbayânî shaghîrâ."
+    ],
+    "terjemah": [
+     "“Tuhanku, ampunilah diriku",
+     "waktu aku kecil.”"
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "doa-masuk-pasar-atau-mal",
+  "kelompok": "doa",
+  "kategori": "Keseharian",
+  "url": "https://quran.nu.or.id/doa/doa-keseharian/doa-masuk-pasar-atau-mal",
+  "judul": "Doa Masuk Pasar atau Mal",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-keseharian.html",
+   "bab": "Doa Masuk Pasar atau Mal",
+   "namaSumber": "Doa Keseharian",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "بِاسْمِ اللّٰهِ، اَللّٰهُمَّ",
+     "أَوْ صَفْقَةً خَاسِرَةً"
+    ],
+    "latin": [
+     "Bismillâh allâhumma innî",
+     "au shafqatan khâsiratan"
+    ],
+    "terjemah": [
+     "Dengan nama Allah,",
+     "transaksi yang merugikan."
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "doa-berangkat-kerja",
+  "kelompok": "doa",
+  "kategori": "Rezeki",
+  "url": "https://quran.nu.or.id/doa/doa-rezeki/doa-berangkat-kerja",
+  "judul": "Doa Berangkat Kerja",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-rezeki.html",
+   "bab": "Doa Berangkat Kerja",
+   "namaSumber": "Doa Rezeki",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "بِسْمِ اللهِ عَلَى",
+     "تَأْخِيْرَ مَا عَجَّلْتَ"
+    ],
+    "latin": [
+     "Bismillâhi ‘alâ nafsî",
+     "ta’khîra mâ ‘ajjalta"
+    ],
+    "terjemah": [
+     "Dengan menyebut nama",
+     "(HR Ibnu as-Sunni)."
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "doa-mudah-raih-rezeki",
+  "kelompok": "doa",
+  "kategori": "Rezeki",
+  "url": "https://quran.nu.or.id/doa/doa-rezeki/doa-mudah-raih-rezeki",
+  "judul": "Doa Mudah Raih Rezeki",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-rezeki.html",
+   "bab": "Doa Mudah Raih Rezeki",
+   "namaSumber": "Doa Rezeki",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "اَللّٰهُ لَطِيْفٌۢ بِعِبَادِهٖ",
+     "وَهُوَ الْقَوِيُّ الْعَزِيْزُ"
+    ],
+    "latin": [
+     "Allâhu lathîfun bi",
+     "huwal qawiyyul ‘azîz(u)"
+    ],
+    "terjemah": [
+     "Allah Mahalembut terhadap",
+     "Dia Mahakuat, Mahaperkasa."
+    ]
+   },
+   {
+    "arab": [
+     "اَللّٰهُمَّ إِنِّي أَسْأَلُكَ",
+     "كُلِّ شَيْءٍ قَدِيْرٌ"
+    ],
+    "latin": [
+     "Allâhumma innî as-aluka",
+     "kulli syai-in qadîr(un)"
+    ],
+    "terjemah": [
+     "Ya Allah aku",
+     "atas segala sesuatu."
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "doa-mudah-urusan",
+  "kelompok": "doa",
+  "kategori": "Rezeki",
+  "url": "https://quran.nu.or.id/doa/doa-rezeki/doa-mudah-urusan",
+  "judul": "Doa Mudah Urusan",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-rezeki.html",
+   "bab": "Doa Mudah Urusan",
+   "namaSumber": "Doa Rezeki",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "اَللّٰهُمَّ إِنَّكَ تَعْلَمُ",
+     "وَاٰلِهِ وَصَحْبِهِ وَسَلَّمَ"
+    ],
+    "latin": [
+     "Allâhumma innaka ta‘lamu",
+     "shaḫbihi wa sallam(a)"
+    ],
+    "terjemah": [
+     "Ya Allah, sungguh",
+     "keluarganya, dan sahabat-sahabatnya."
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "doa-agar-bisa-membayar-utang",
+  "kelompok": "doa",
+  "kategori": "Rezeki",
+  "url": "https://quran.nu.or.id/doa/doa-rezeki/doa-agar-bisa-membayar-utang",
+  "judul": "Doa agar Bisa Membayar Utang",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-rezeki.html",
+   "bab": "Doa agar Bisa Membayar Utang",
+   "namaSumber": "Doa Rezeki",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "اَللّٰهُمَّ يَا فَارِجَ",
+     "بِهَا عَمَّنْ سِوَاكَ"
+    ],
+    "latin": [
+     "Yâ fârijal hammi",
+     "‘an man siwâka"
+    ],
+    "terjemah": [
+     "Ya Allah yang",
+     "kepada selain Diri-Mu."
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "doa-terhindar-dari-lilitan-utang",
+  "kelompok": "doa",
+  "kategori": "Rezeki",
+  "url": "https://quran.nu.or.id/doa/doa-rezeki/doa-terhindar-dari-lilitan-utang",
+  "judul": "Doa Terhindar dari Lilitan Utang",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-rezeki.html",
+   "bab": "Doa Terhindar dari Lilitan Utang",
+   "namaSumber": "Doa Rezeki",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "اَللّٰهُمَّ إِنِّيْ أَعُوْذُ",
+     "الدَّيْنِ وَقَهْرِ الرِّجَالِ"
+    ],
+    "latin": [
+     "Allâhumma innî a‘ûdzu",
+     "wa qahrir rijâl(i)"
+    ],
+    "terjemah": [
+     "Ya Allah, aku",
+     "dan tekanan orang-orang."
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "doa-terhindar-dari-harta-haram",
+  "kelompok": "doa",
+  "kategori": "Rezeki",
+  "url": "https://quran.nu.or.id/doa/doa-rezeki/doa-terhindar-dari-harta-haram",
+  "judul": "Doa Terhindar dari Harta Haram",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-rezeki.html",
+   "bab": "Doa Terhindar dari Harta Haram",
+   "namaSumber": "Doa Rezeki",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "اَللّٰهُمَّ اكْفِنِيْ بِحَلَالِكَ",
+     "بِفَضْلِكَ عَمَّنْ سِوَاكَ"
+    ],
+    "latin": [
+     "Allâhumma-kfinî biḫalâlika ‘an",
+     "‘am man siwâka"
+    ],
+    "terjemah": [
+     "Ya Allah, cukupkanlah",
+     "(bergantung pada) selain-Mu."
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "doa-saat-mengalami-kerugian",
+  "kelompok": "doa",
+  "kategori": "Rezeki",
+  "url": "https://quran.nu.or.id/doa/doa-rezeki/doa-saat-mengalami-kerugian",
+  "judul": "Doa saat Mengalami Kerugian",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-rezeki.html",
+   "bab": "Doa saat Mengalami Kerugian",
+   "namaSumber": "Doa Rezeki",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "عَسٰى رَبُّنَآ اَنْ",
+     "اِلٰى رَبِّنَا رَاغِبُوْنَ"
+    ],
+    "latin": [
+     "‘asâ rabbunâ ay",
+     "ilâ rabbinâ râghibûn"
+    ],
+    "terjemah": [
+     "Semoga Tuhan memberikan",
+     "(QS al-Qalam: 32)."
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "doa-berjumpa-pedagang",
+  "kelompok": "doa",
+  "kategori": "Rezeki",
+  "url": "https://quran.nu.or.id/doa/doa-rezeki/doa-berjumpa-pedagang",
+  "judul": "Doa Berjumpa Pedagang",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-rezeki.html",
+   "bab": "Doa Berjumpa Pedagang",
+   "namaSumber": "Doa Rezeki",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "اَللّٰهُمَّ بَارِكْ لَهُ",
+     "لَهُ فِيْ تِجَارَتِهِ"
+    ],
+    "latin": [
+     "Allâhumma bârik lahû",
+     "lahû fî tijâratihi"
+    ],
+    "terjemah": [
+     "Ya Allah, berilah",
+     "dalam usaha berdagangnya"
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "doa-rezeki-jelang-pensiun",
+  "kelompok": "doa",
+  "kategori": "Rezeki",
+  "url": "https://quran.nu.or.id/doa/doa-rezeki/doa-rezeki-jelang-pensiun",
+  "judul": "Doa Rezeki Jelang Pensiun",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-rezeki.html",
+   "bab": "Doa Rezeki Jelang Pensiun",
+   "namaSumber": "Doa Rezeki",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "اَللّٰهُمَّ اجْعَلْ أَوْسَعَ",
+     "سِنِّيْ وَانْقِطَاعِ عُمُرِيْ"
+    ],
+    "latin": [
+     "Allâhummaj‘al ausa‘a rizqika",
+     "sinnî wa-nqithâ‘i ‘umurî"
+    ],
+    "terjemah": [
+     "Ya Allah, jadikan",
+     "hampir habisnya umurku."
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "doa-kesembuhan-diri-sendiri",
+  "kelompok": "doa",
+  "kategori": "Kesehatan",
+  "url": "https://quran.nu.or.id/doa/doa-kesehatan/doa-kesembuhan-diri-sendiri",
+  "judul": "Doa Kesembuhan Diri Sendiri",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-kesehatan.html",
+   "bab": "Doa Kesembuhan Diri Sendiri",
+   "namaSumber": "Doa Kesehatan",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "بِسْمِ اللهِ ×٣",
+     "أَجِدُ وَأُحَاذِرُ ×٧"
+    ],
+    "latin": [
+     "Bismillâh (dibaca 3",
+     "(dibaca 7 kali)."
+    ],
+    "terjemah": [
+     "Dengan nama Allah",
+     "kukhawatirkan (dibaca 7 kali)."
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "doa-menjenguk-orang-sakit",
+  "kelompok": "doa",
+  "kategori": "Kesehatan",
+  "url": "https://quran.nu.or.id/doa/doa-kesehatan/doa-menjenguk-orang-sakit",
+  "judul": "Doa Menjenguk Orang Sakit",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-kesehatan.html",
+   "bab": "Doa Menjenguk Orang Sakit",
+   "namaSumber": "Doa Kesehatan",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "اَللّٰهُمَّ رَبَّ النَّاسِ",
+     "لَا يُغَادِرُ سَقَمًا"
+    ],
+    "latin": [
+     "Allâhumma rabban nâsi",
+     "lâ yughâdiru saqaman"
+    ],
+    "terjemah": [
+     "Ya Allah, Tuhan",
+     "tidak menyisakan penyakit."
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "doa-kesehatan-senantiasa",
+  "kelompok": "doa",
+  "kategori": "Kesehatan",
+  "url": "https://quran.nu.or.id/doa/doa-kesehatan/doa-kesehatan-senantiasa",
+  "judul": "Doa Mohon Sehat Senantiasa",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-kesehatan.html",
+   "bab": "Doa Mohon Sehat Senantiasa",
+   "namaSumber": "Doa Kesehatan",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "اَللّٰهُمَّ إِنِّيْ أَسْأَلُكَ",
+     "عَوْرَاتِيْ وَاٰمِنْ رَوْعَاتِيْ"
+    ],
+    "latin": [
+     "Allâhumma innî as-alukal",
+     "wa âmin rau‘âtî"
+    ],
+    "terjemah": [
+     "Ya Allah, sesungguhnya",
+     "tenteramkanlah segala ketakutanku."
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "doa-terhindar-dari-wabah",
+  "kelompok": "doa",
+  "kategori": "Kesehatan",
+  "url": "https://quran.nu.or.id/doa/doa-kesehatan/doa-terhindar-dari-wabah",
+  "judul": "Doa Terhindar dari Wabah",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-kesehatan.html",
+   "bab": "Doa Terhindar dari Wabah",
+   "namaSumber": "Doa Kesehatan",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "اَللّٰهُمَّ إِنِّيْ أَعُوْذُ",
+     "وَالْجُذَامِ، وَسَيِّئِ الأَسْقَامِ"
+    ],
+    "latin": [
+     "Allâhumma innî a‘ûdzu",
+     "wa sayyi’il asqâmi"
+    ],
+    "terjemah": [
+     "Ya Allah, aku",
+     "dan penyakit-penyakit lainnya."
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "doa-terhindar-dari-penyakit-ain",
+  "kelompok": "doa",
+  "kategori": "Kesehatan",
+  "url": "https://quran.nu.or.id/doa/doa-kesehatan/doa-terhindar-dari-penyakit-ain",
+  "judul": "Doa Terhindar dari Penyakit Ain",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-kesehatan.html",
+   "bab": "Doa Terhindar dari Penyakit Ain",
+   "namaSumber": "Doa Kesehatan",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "أَعُوْذُ بِكَلِمَاتِ اللهِ",
+     "كُلِّ عَيْنٍ لَامَّةٍ"
+    ],
+    "latin": [
+     "A'ûdzu bi kalimâtillâhit",
+     "kulli 'ainin lâmmatin"
+    ],
+    "terjemah": [
+     "Aku berlindung dengan",
+     "menyakitkan (HR al-Bukhari)."
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "doa-mendekatkan-jodoh",
+  "kelompok": "doa",
+  "kategori": "Pernikahan & rumah tangga",
+  "url": "https://quran.nu.or.id/doa/doa-pernikahan-rumah-tangga/doa-mendekatkan-jodoh",
+  "judul": "Doa Mendekatkan Jodoh",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-pernikahan.html",
+   "bab": "Doa Mendekatkan Jodoh",
+   "namaSumber": "Doa Pernikahan & Rumah Tangga",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "رَبِّ اِنِّيْ لِمَآ",
+     "مِنْ خَيْرٍ فَقِيْرٌ"
+    ],
+    "latin": [
+     "rabbi innî lima",
+     "min khairin faqîr"
+    ],
+    "terjemah": [
+     "Ya Tuhanku, sesungguhnya",
+     "(QS al-Qashash: 24)"
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "mendoakan-pengantin-baru",
+  "kelompok": "doa",
+  "kategori": "Pernikahan & rumah tangga",
+  "url": "https://quran.nu.or.id/doa/doa-pernikahan-rumah-tangga/mendoakan-pengantin-baru",
+  "judul": "Mendoakan Pengantin Baru",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-pernikahan.html",
+   "bab": "Mendoakan Pengantin Baru",
+   "namaSumber": "Doa Pernikahan & Rumah Tangga",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "بَارَكَ اللهُ لَكَ وَجَمَعَ بَيْنَكُمَا",
+     "صَاحِبِهِ وَجَمَعَ بَيْنَكُمَا فِيْ خَيْرٍ"
+    ],
+    "latin": [
+     "Bârakallâhu laka wa jama’a bainakumâ fî",
+     "shâḫibihi wa jama’a bainakumâ fî khairin"
+    ],
+    "terjemah": [
+     "Berkah Allah (semoga tercurahkan) bagimu. Dan (semoga) Allah",
+     "dan (semoga) Allah mengumpulkan kalian berdua dalam kebaikan."
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "mohon-rumah-tangga-berkah",
+  "kelompok": "doa",
+  "kategori": "Pernikahan & rumah tangga",
+  "url": "https://quran.nu.or.id/doa/doa-pernikahan-rumah-tangga/mohon-rumah-tangga-berkah",
+  "judul": "Mohon Rumah Tangga Berkah",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-pernikahan.html",
+   "bab": "Mohon Rumah Tangga Berkah",
+   "namaSumber": "Doa Pernikahan & Rumah Tangga",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "اَللّٰهُمَّ بَارِكْ لِيْ",
+     "فَرَّقْتَ إِلَى خَيْرٍ"
+    ],
+    "latin": [
+     "Allâhumma bârik lî",
+     "farraqta ilâ khairin"
+    ],
+    "terjemah": [
+     "Ya Allah, berkahilah",
+     "pisahkan menuju kebaikan."
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "doa-terhindar-dari-rumah-tangga-toksik",
+  "kelompok": "doa",
+  "kategori": "Pernikahan & rumah tangga",
+  "url": "https://quran.nu.or.id/doa/doa-pernikahan-rumah-tangga/doa-terhindar-dari-rumah-tangga-toksik",
+  "judul": "Doa Terhindar dari Rumah Tangga Toksik",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-pernikahan.html",
+   "bab": "Doa Terhindar dari Rumah Tangga Toksik",
+   "namaSumber": "Doa Pernikahan & Rumah Tangga",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "اَللّٰهُمَّ إِنِّيْ أَعُوْذُ",
+     "وَمِنْ زَوْجٍ يُؤْذِيْ"
+    ],
+    "latin": [
+     "Allâḥumma innî a‘ûdzu",
+     "min zawjin yu’dzî"
+    ],
+    "terjemah": [
+     "Ya Allah, aku",
+     "pasangan yang menyakiti."
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "saat-terjadi-konflik-rumah-tangga",
+  "kelompok": "doa",
+  "kategori": "Pernikahan & rumah tangga",
+  "url": "https://quran.nu.or.id/doa/doa-pernikahan-rumah-tangga/saat-terjadi-konflik-rumah-tangga",
+  "judul": "Saat Terjadi Konflik Rumah Tangga",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-pernikahan.html",
+   "bab": "Saat Terjadi Konflik Rumah Tangga",
+   "namaSumber": "Doa Pernikahan & Rumah Tangga",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "اَللّٰهُمَّ أَدْنِ كُلَّ",
+     "مِنْهُمَا مِنْ صَاحِبِهِ"
+    ],
+    "latin": [
+     "Allâhumma adni kulla",
+     "minhumâ min shâḫibihi"
+    ],
+    "terjemah": [
+     "Ya Allah, dekatkanlah",
+     "ini dengan pasangannya."
+    ]
+   }
+  ],
+  "tasbih": false
+ },
+ {
+  "id": "doa-dikaruniai-keturunan-salehsalehah",
+  "kelompok": "doa",
+  "kategori": "Pernikahan & rumah tangga",
+  "url": "https://quran.nu.or.id/doa/doa-pernikahan-rumah-tangga/doa-dikaruniai-keturunan-salehsalehah",
+  "judul": "Doa Dikaruniai Keturunan Saleh(ah)",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_doa_doa-pernikahan.html",
+   "bab": "Doa Dikaruniai Keturunan Saleh(ah)",
+   "namaSumber": "Doa Pernikahan & Rumah Tangga",
+   "tanggal": "2026-12-20"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "اَللّٰهُمَّ بَارِكْ لَنَا",
+     "تَضُرَّهُمْ وَارْزُقْنَا بِرَّهُمْ"
+    ],
+    "latin": [
+     "Allâhumma bârik lanâ",
+     "tadlurrahum warzuqnâ birrahum"
+    ],
+    "terjemah": [
+     "Ya Allah berkahilah",
+     "kami kebaikan mereka."
+    ]
+   }
+  ],
+  "tasbih": false
  }
 ]

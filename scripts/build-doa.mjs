@@ -9,13 +9,17 @@
 //   npm run data:doa -- --tinjau <berkas.html> "<judul bagian>"   blocks of that section and the readings found in it
 //   npm run data:doa -- --usul <berkas.html> "<judul bagian>"     one draft entry per reading, with its target
 //   Pick the drafts wanted, set id, kelompok, judul, url (the wirid's own address, a link for readers),
-//   simpanan.namaWirid and simpanan.tanggal (the day the page was saved).
+//   simpanan.namaSumber and simpanan.tanggal (the day the page was saved).
+// A category page of doa (quran.nu.or.id/doa/<kategori>), saved by a person, is read one doa per h2:
+//   npm run data:doa -- --tinjau <berkas.html>    blocks of the page and, per doa, its parts or why it is left out
+//   npm run data:doa -- --usul <berkas.html>      one draft per doa, title and link from the page
+//   Set kategori (the list heading) and simpanan.tanggal in the drafts wanted.
 // Pages are read from data-src/nu/, saved there by a person from their browser. `--ambil` (anywhere in the
 // arguments) lets the script fetch a missing page itself; it is for a person to run, never an AI agent.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
-import { ambilHalaman, blokHalaman, cariPotongan, htmlBab, nfc, tanggalAmbil, teksHalaman } from './lib/teks.mjs';
+import { alamatSimpanan, ambilHalaman, blokHalaman, cariPotongan, htmlBab, nfc, tanggalAmbil, tautanHalaman, teksHalaman } from './lib/teks.mjs';
 
 const akar = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const FOLDER_CACHE = join(akar, 'data-src/nu');
@@ -58,11 +62,12 @@ export function periksaEntri(entri) {
     for (const k of ['latin', 'terjemah']) if (b[k] !== undefined && !pasanganPenanda(b[k])) throw salah(`penanda ${k} harus [awal, akhir]`);
   }
   if (entri.simpanan !== undefined) {
-    const { berkas, bab, namaWirid, tanggal } = entri.simpanan;
-    if (!NAMA_SIMPANAN.test(berkas ?? '') || !teksTerisi(bab) || !teksTerisi(namaWirid) || !TANGGAL.test(tanggal ?? '')) {
-      throw salah('simpanan harus { berkas: nama.html di data-src/nu, bab, namaWirid, tanggal: YYYY-MM-DD }');
+    const { berkas, bab, namaSumber, tanggal } = entri.simpanan;
+    if (!NAMA_SIMPANAN.test(berkas ?? '') || !teksTerisi(bab) || !teksTerisi(namaSumber) || !TANGGAL.test(tanggal ?? '')) {
+      throw salah('simpanan harus { berkas: nama.html di data-src/nu, bab, namaSumber, tanggal: YYYY-MM-DD }');
     }
   }
+  if (entri.kategori !== undefined && !teksTerisi(entri.kategori)) throw salah('kategori harus teks');
   if (entri.asal !== undefined && !(LABEL_ASAL.includes(entri.asal.label) && pasanganPenanda(entri.asal.penanda))) {
     throw salah(`asal harus { label: ${LABEL_ASAL.join(' | ')}, penanda: [awal, akhir] }`);
   }
@@ -70,10 +75,10 @@ export function periksaEntri(entri) {
 }
 
 /**
- * Slices an NU entry out of its page text, or out of its section's text for a saved wirid page.
+ * Slices an NU entry out of its page text, or out of its section's text for a saved page.
  * Parts are taken in page order; a missing Latin or translation marker leaves that field empty
- * rather than filled from anywhere else. A section's readings have no title of their own on the
- * page, so only a whole-page entry has its title checked against the page.
+ * rather than filled from anywhere else. A section's text starts after its heading, so only a
+ * whole-page entry has its title checked against the text.
  */
 export function potongBacaan(entri, teks) {
   if (entri.simpanan === undefined && !teks.includes(nfc(entri.judul))) throw new Error(`${entri.id}: judul tidak ada di halaman: ${entri.judul}`);
@@ -91,9 +96,10 @@ export function potongBacaan(entri, teks) {
   return {
     id: entri.id,
     kelompok: entri.kelompok,
+    kategori: entri.kategori ?? null,
     judul: entri.judul,
     bagian,
-    sumber: entri.simpanan === undefined ? SUMBER_NU : `${SUMBER_NU}, ${entri.simpanan.namaWirid}`,
+    sumber: entri.simpanan === undefined ? SUMBER_NU : `${SUMBER_NU}, ${entri.simpanan.namaSumber}`,
     asal: entri.asal === undefined ? null : { label: entri.asal.label, teks: ambil(entri.asal.penanda) },
     url: entri.url,
     quran: null,
@@ -117,6 +123,7 @@ export function bacaanQuran(entri, ambilSurah, daftarSurah) {
   return {
     id: entri.id,
     kelompok: entri.kelompok,
+    kategori: null,
     judul: entri.judul,
     bagian,
     sumber: `QS ${meta.nama} : ${rentang}`,
@@ -280,7 +287,72 @@ export function usulBab(html, { berkas, bab }) {
       return hasil.penanda;
     };
     const bagian = { arab: penanda(b.arab), latin: penanda(b.latin), terjemah: penanda(b.terjemah) };
-    return { id: '', kelompok: '', url: '', judul: '', simpanan: { berkas, bab, namaWirid: '', tanggal: '' }, bagian: [bagian], target: b.target, tasbih: false };
+    return { id: '', kelompok: '', url: '', judul: '', simpanan: { berkas, bab, namaSumber: '', tanggal: '' }, bagian: [bagian], target: b.target, tasbih: false };
+  });
+}
+
+const URUTAN_BACAAN = ['arab', 'latin', 'terjemah'];
+
+/**
+ * The parts of one doa of a category page: each Arabic paragraph with the Latin and translation
+ * paragraphs that follow it, copied whole (a note such as "(dibaca 3 kali)" stays where the page
+ * writes it). Lines that do not come as Arabic, Latin, translation, or other text between them,
+ * are not guessed at: the result is `{ masalah }`. Text after the last reading (the page's own
+ * explanation, or its footer for the last doa) is not copied.
+ */
+function bagianDoa(html) {
+  const blok = blokHalaman(html).map((b) => ({ ...b, jenis: jenisBlok(b) }));
+  const akhir = blok.findLastIndex((b) => b.jenis !== null);
+  if (akhir < 0) return { masalah: 'tanpa bacaan' };
+  const lain = blok.slice(0, akhir).find((b) => b.jenis === null);
+  if (lain !== undefined) return { masalah: `teks lain di antara bacaan: ${lain.tag} "${lain.teks.slice(0, 40)}"` };
+  const urutan = blok.slice(0, akhir + 1).map((b) => b.jenis);
+  if (urutan.length % 3 !== 0 || urutan.some((j, i) => j !== URUTAN_BACAAN[i % 3])) {
+    return { masalah: `urutan blok bukan arab, latin, terjemah: ${urutan.join(', ')}` };
+  }
+  const teks = teksHalaman(html);
+  const bagian = [];
+  let posisi = 0;
+  for (const b of blok.slice(0, akhir + 1)) {
+    if (b.jenis === 'arab') bagian.push({});
+    const hasil = penandaBlok(teks, b.teks, posisi);
+    bagian.at(-1)[b.jenis] = hasil.penanda;
+    posisi = hasil.sampai;
+  }
+  return { bagian };
+}
+
+/**
+ * One draft per doa of a saved category page, in page order. The title is the doa's h2, unchanged.
+ * The link is the page's link to that doa's own page (`<kategori>/<slug>`, link text equal to the
+ * title), and the slug is the draft id; with no such link, or several, the draft points to the
+ * category page and `tautanSendiri` is false. A doa that cannot be mapped comes back as
+ * `{ judul, masalah }`.
+ */
+export function usulHalamanDoa(html, berkas) {
+  const alamatKategori = alamatSimpanan(html);
+  if (alamatKategori === null || !SITUS_NU.test(alamatKategori)) throw new Error(`${berkas}: alamat halaman NU tidak tertulis di simpanan`);
+  const blok = blokHalaman(html);
+  const namaSumber = blok.find((b) => b.tag === 'h1')?.teks;
+  if (namaSumber === undefined) throw new Error(`${berkas}: halaman tanpa h1`);
+  const polaTautan = new RegExp(`^${alamatKategori.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/([a-z0-9-]+)$`);
+  const tautan = tautanHalaman(html).filter((t) => polaTautan.test(t.alamat));
+  return blok.filter((b) => b.tag === 'h2').map(({ teks: judul }) => {
+    const hasil = bagianDoa(htmlBab(html, judul));
+    if (hasil.masalah !== undefined) return { judul, masalah: hasil.masalah };
+    const alamat = [...new Set(tautan.filter((t) => t.teks === judul).map((t) => t.alamat))];
+    const tautanSendiri = alamat.length === 1;
+    const usul = {
+      id: tautanSendiri ? polaTautan.exec(alamat[0])[1] : '',
+      kelompok: 'doa',
+      kategori: '',
+      url: tautanSendiri ? alamat[0] : alamatKategori,
+      judul,
+      simpanan: { berkas, bab: judul, namaSumber, tanggal: '' },
+      bagian: hasil.bagian,
+      tasbih: false,
+    };
+    return { judul, tautanSendiri, usul };
   });
 }
 
@@ -295,6 +367,14 @@ function tinjau(html, bab) {
     if (b.masalah !== undefined) return console.log(`bacaan ${i + 1} (blok ${b.blok}) dilewati: ${b.masalah}\n`);
     console.log(`bacaan ${i + 1} (blok ${b.blok}), target ${b.target ?? 'tidak ada'}\n  arab: ${b.arab}\n  latin: ${b.latin}\n  terjemah: ${b.terjemah}\n`);
   });
+}
+
+function tinjauHalamanDoa(html, berkas) {
+  tinjau(html);
+  for (const h of usulHalamanDoa(html, berkas)) {
+    if (h.masalah !== undefined) console.log(`${h.judul}: dilewati: ${h.masalah}`);
+    else console.log(`${h.judul}: ${h.usul.bagian.length} bagian, ${h.tautanSendiri ? 'tautan' : 'tautan entri tidak ada, memakai halaman kategori:'} ${h.usul.url}`);
+  }
 }
 
 /** Length and combining-mark count of an entry's Arabic, printed after the build for a harakat check. */
@@ -392,6 +472,29 @@ halaman (Istighfar dan Sayyidul Istighfar) tidak punya target.
 Halaman tidak memberi bacaan-bacaan ini judul sendiri. Judul di aplikasi (Istighfar, Tasbih, Tahmid,
 Takbir, Tahlil, Sayyidul Istighfar) adalah label aplikasi, bukan teks halaman.
 
+## Halaman doa yang disimpan pemilik
+
+Empat halaman kategori doa disimpan pemilik dari perambannya pada 20 Desember 2026:
+\`data-src/nu/disimpan-pemilik_doa_doa-keseharian.html\` (https://quran.nu.or.id/doa/doa-keseharian),
+\`disimpan-pemilik_doa_doa-rezeki.html\` (.../doa/doa-rezeki), \`disimpan-pemilik_doa_doa-kesehatan.html\`
+(.../doa/doa-kesehatan), dan \`disimpan-pemilik_doa_doa-pernikahan.html\` (.../doa/doa-pernikahan-rumah-tangga).
+Alamat setiap halaman dibaca dari catatan "saved from url" yang ditulis peramban di awal berkas.
+
+Setiap doa di halaman itu punya judul \`h2\` sendiri. Entri dipotong dari bagiannya saja (dari judul doa
+sampai judul doa berikutnya), dengan langkah 1–5 di atas, dan judulnya adalah judul halaman tanpa
+perubahan. Setiap paragraf Arab bersama paragraf Latin dan terjemah sesudahnya menjadi satu \`bagian\`,
+disalin utuh: keterangan seperti "(dibaca 3 kali)", tanda × dengan angka di teks Arab, dan rujukan
+"(QS …)" atau "(HR …)" tetap di tempat halaman menulisnya, dan tidak menjadi \`target\`. Doa yang
+barisnya tidak berurutan Arab, Latin, terjemah, atau yang memuat teks lain di antara bacaannya, tidak
+ditebak: \`--tinjau\` menyebutnya "dilewati" dan \`--usul\` tidak membuat drafnya. Tautan sumber di aplikasi
+adalah tautan halaman itu ke halaman doa itu sendiri (\`/doa/<kategori>/<slug>\`, teks tautannya sama
+dengan judul doa), hanya untuk pembaca; skrip tidak mengambil alamat itu. \`kategori\` (judul kelompok di
+daftar Doa: Keseharian, Rezeki, Kesehatan, Pernikahan & rumah tangga) diisi tangan.
+
+Semua doa dari halaman Keseharian (19), Rezeki (9), dan Kesehatan (5) dipakai. Dari halaman
+Pernikahan & Rumah Tangga dipakai 6 dari 10; "Contoh Khutbah Lamaran", "Contoh Khutbah Nikah",
+"Lafal Ijab Qabul Nikah", dan "Amalan Menempati Rumah Baru" tidak dipakai karena bukan bacaan doa.
+
 ## Ayat pilihan
 
 Teks Arab, Latin, terjemah, dan catatan kaki disalin apa adanya dari
@@ -483,11 +586,13 @@ async function jalankan(argumen) {
   const [mode, url, asal] = argumen.filter((a) => a !== '--ambil');
   // A saved file name instead of an address: a page holding several wirid, read by section.
   const simpanan = mode !== undefined && url !== undefined && !url.startsWith('http');
-  if (simpanan && mode === '--tinjau') return tinjau(bacaSimpanan(url), asal);
-  if (simpanan && mode === '--usul') {
-    if (asal === undefined) throw new Error('sebutkan judul bagiannya: --usul <berkas.html> "<judul bagian>"');
-    return console.log(JSON.stringify(usulBab(bacaSimpanan(url), { berkas: url, bab: asal }), null, 1));
+  // Without a section title, a saved file is a category page of doa, one doa per h2.
+  if (simpanan && asal === undefined && mode === '--tinjau') return tinjauHalamanDoa(bacaSimpanan(url), url);
+  if (simpanan && asal === undefined && mode === '--usul') {
+    return console.log(JSON.stringify(usulHalamanDoa(bacaSimpanan(url), url).filter((h) => h.usul !== undefined).map((h) => h.usul), null, 1));
   }
+  if (simpanan && mode === '--tinjau') return tinjau(bacaSimpanan(url), asal);
+  if (simpanan && mode === '--usul') return console.log(JSON.stringify(usulBab(bacaSimpanan(url), { berkas: url, bab: asal }), null, 1));
   if (mode === '--tinjau') return tinjau(await ambilHalaman(url, FOLDER_CACHE, opsiAmbil));
   if (mode === '--usul') return console.log(JSON.stringify(usulEntri(await ambilHalaman(url, FOLDER_CACHE, opsiAmbil), url, bacaAsal(asal)), null, 1));
   return bangun(opsiAmbil);

@@ -39,7 +39,7 @@ export function Tentang() {
 
       <h2>Doa, zikir, dan sholawat</h2>
       <p>
-        Sholawat di menu Doa disalin dari NU Online,{' '}
+        Doa, zikir, dan sholawat di menu Doa disalin dari NU Online,{' '}
         <TautanLuar href="https://quran.nu.or.id/">quran.nu.or.id</TautanLuar>. Setiap bacaan menautkan halaman sumbernya
         sendiri dan menyebut asal teks yang ditulis di halaman itu. Teks disalin oleh skrip, tidak diketik ulang.
       </p>

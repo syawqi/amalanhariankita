@@ -84,6 +84,6 @@ it('states privacy, and that a mistake can be reported', () => {
 
 it('names where the Doa menu takes its text from', () => {
   tampil()
-  expect(screen.getByText(/Sholawat di menu Doa disalin dari NU Online/)).toBeInTheDocument()
+  expect(screen.getByText(/^Doa, zikir, dan sholawat di menu Doa disalin dari NU Online/)).toBeInTheDocument()
   expect(screen.getByText("Ayat pilihan di menu Doa diambil dari data Qur'an Kemenag di atas.")).toBeInTheDocument()
 })
