@@ -4,3 +4,4 @@ data-src
 .superpowers
 .DS_Store
 *.local
+.firebase
