@@ -1,21 +1,3 @@
-.pengantar {
-  margin: 0 0 var(--jarak-3);
-  color: var(--warna-teks-redup);
-}
-
-.gps {
-  margin-bottom: var(--jarak-4);
-}
-
-.gps p {
-  margin: var(--jarak-2) 0 0;
-  color: var(--warna-teks-redup);
-}
-
-.salat > .batal {
-  margin-bottom: var(--jarak-4);
-}
-
 .salat h2 {
   margin: var(--jarak-4) 0 var(--jarak-2);
   font-size: 1.125rem;
@@ -27,19 +9,6 @@
 }
 
 /* Location and date */
-
-.lokasi-baris {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--jarak-3);
-}
-
-.lokasi-nama {
-  margin: 0;
-  font-size: 1.125rem;
-  font-weight: 700;
-}
 
 .lokasi-hari {
   margin: 0;
@@ -143,34 +112,4 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-}
-
-/* City picker */
-
-.pilih-kota label {
-  display: block;
-  font-weight: 600;
-  margin-bottom: var(--jarak-1);
-}
-
-.pilih-kota input {
-  width: 100%;
-  min-height: 44px;
-  padding: var(--jarak-2) var(--jarak-3);
-  border: 1px solid var(--warna-teks-redup);
-  border-radius: var(--sudut-kecil);
-  background: var(--warna-permukaan);
-  color: var(--warna-teks);
-  font: inherit;
-}
-
-.baris-kota {
-  margin: var(--jarak-3) 0 0;
-}
-
-.baris-kota button {
-  flex-direction: column;
-  align-items: flex-start;
-  min-height: 48px;
-  padding: var(--jarak-2) var(--jarak-1);
 }

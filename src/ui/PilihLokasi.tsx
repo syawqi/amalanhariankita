@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
-import type { HasilGps, Lokasi } from './lokasi'
+import type { HasilGps, Lokasi } from '../lib/lokasi'
+import { Ikon } from './Ikon'
 import { PilihKota } from './PilihKota'
-import { Ikon } from '../../ui/Ikon'
-import './salat.css'
 
 const PESAN_GPS: Record<Exclude<HasilGps, 'ok'>, string> = {
   ditolak: 'Izin lokasi ditolak. Pilih kota di bawah, atau izinkan lokasi di pengaturan peramban lalu coba lagi.',

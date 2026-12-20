@@ -1,4 +1,5 @@
 import kontenJson from '../../data/konten.json'
+import { AKUN_INSTAGRAM } from '../../lib/instagram'
 
 export type Konten = {
   tanggal: string
@@ -14,9 +15,6 @@ export type Konten = {
 
 // Generated and checked by scripts/build-konten.mjs: ascending by date, a day's cards in their published order.
 export const semuaKonten = kontenJson as Konten[]
-
-export const AKUN_INSTAGRAM = '@ayatayat_motivasi'
-export const URL_INSTAGRAM = 'https://www.instagram.com/ayatayat_motivasi/'
 
 export const LABEL_JENIS: Record<Konten['jenis'], string> = { ayat: 'Ayat', hadis: 'Hadis', doa: 'Doa' }
 

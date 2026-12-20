@@ -8,10 +8,6 @@
   outline: none;
 }
 
-.kiblat > .batal {
-  margin-bottom: var(--jarak-4);
-}
-
 .kiblat p {
   margin: 0 0 var(--jarak-2);
 }

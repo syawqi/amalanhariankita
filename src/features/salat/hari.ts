@@ -1,5 +1,5 @@
 import { hitungJadwal, jadwalLengkap, waktuBerikutnya, type Jadwal } from './hitung'
-import type { Lokasi } from './lokasi'
+import type { Lokasi } from '../../lib/lokasi'
 
 /** Display names in the order the day runs. */
 export const NAMA_WAKTU: Record<keyof Jadwal, string> = {

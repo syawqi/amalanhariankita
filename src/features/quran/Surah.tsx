@@ -1,16 +1,15 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { KREDIT_AUDIO, KREDIT_TEKS_KEMENAG } from '../../lib/kredit'
 import { useTersimpan } from '../../lib/store'
 import { Ikon } from '../../ui/Ikon'
 import { TidakDitemukan } from '../../ui/TidakDitemukan'
 import { Ayat } from './Ayat'
 import { alamatAudio, tandaiGagalAudio, useAudioGagal } from './audio'
-import { ambilSurah, daftarSurah, type SurahFile, type SurahMeta } from './data'
+import { ambilSurah, daftarSurah, JUMLAH_SURAH, type SurahFile, type SurahMeta } from './data'
 import { catatTerakhir, daftarBookmark, terakhirDibaca, ubahBookmark } from './penanda'
 import './quran.css'
 
-const SUMBER_TEKS = "Teks dan terjemahan: Qur'an Kemenag (LPMQ)"
-const SUMBER_AUDIO = 'Qari: Mishary Rashid Alafasy · Audio: Quran Foundation (Quran.com)'
 
 type Tampilan = { latin: boolean; terjemah: boolean; ukuranArab: number }
 const TAMPILAN_AWAL: Tampilan = { latin: true, terjemah: true, ukuranArab: 1 }
@@ -42,7 +41,7 @@ export function Surah() {
     return (
       <TidakDitemukan
         judul="Surah tidak ditemukan"
-        keterangan="Nomor surah di alamat ini tidak ada. Al-Qur'an terdiri dari 114 surah."
+        keterangan={`Nomor surah di alamat ini tidak ada. Al-Qur'an terdiri dari ${JUMLAH_SURAH} surah.`}
         kembaliKe="/quran"
         labelKembali="Kembali ke daftar surah"
       />
@@ -297,8 +296,8 @@ function BacaSurah({ meta }: { meta: SurahMeta }) {
       </nav>
 
       <footer className="sumber">
-        <p>{SUMBER_TEKS}</p>
-        <p>{SUMBER_AUDIO}</p>
+        <p>{KREDIT_TEKS_KEMENAG}</p>
+        <p>{KREDIT_AUDIO}</p>
       </footer>
 
       <audio

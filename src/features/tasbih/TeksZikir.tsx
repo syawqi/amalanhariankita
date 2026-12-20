@@ -1,12 +1,11 @@
 import { useId, useState } from 'react'
-import { Ikon } from '../../ui/Ikon'
+import { ARAB_PENDEK } from '../../lib/teks-arab'
+import { TautanLuar } from '../../ui/TautanLuar'
 import type { Zikir } from './zikir'
-
-// About three lines of Arabic at 360px. Anything longer would push the counter below the first screen.
-const ARAB_PENDEK = 120
 
 export function TeksZikir({ zikir }: { zikir: Zikir }) {
   const idTeks = useId()
+  // Longer text starts collapsed, so it does not push the counter below the first screen.
   const panjang = zikir.arab.trim().length > ARAB_PENDEK
   const [terbuka, setTerbuka] = useState(!panjang)
 
@@ -42,12 +41,7 @@ export function TeksZikir({ zikir }: { zikir: Zikir }) {
 export function SumberZikir({ zikir }: { zikir: Zikir }) {
   return (
     <p className="sumber zikir-sumber">
-      Sumber:{' '}
-      <a href={zikir.url} target="_blank" rel="noopener noreferrer" className="dengan-ikon">
-        <Ikon nama="tautan-luar" ukuran={20} />
-        {zikir.sumber}
-        <span className="hanya-pembaca-layar"> (membuka tab baru)</span>
-      </a>
+      Sumber: <TautanLuar href={zikir.url}>{zikir.sumber}</TautanLuar>
     </p>
   )
 }

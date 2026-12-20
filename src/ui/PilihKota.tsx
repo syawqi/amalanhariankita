@@ -1,16 +1,9 @@
 import { useEffect, useId, useMemo, useState } from 'react'
-import type { Lokasi } from './lokasi'
+import { sederhanakan } from '../lib/cari'
+import type { Lokasi } from '../lib/lokasi'
 
 type Kota = Lokasi & { provinsi: string }
 type Muatan = { tahap: 'memuat' } | { tahap: 'gagal' } | { tahap: 'siap'; daftar: Kota[] }
-
-// "Kota Makassar", "kota  makassar" and "Makassar" all reduce to a string containing "makassar".
-function sederhanakan(teks: string): string {
-  return teks
-    .normalize('NFD')
-    .toLowerCase()
-    .replace(/[^a-z0-9]/g, '')
-}
 
 export function PilihKota({ onPilih }: { onPilih(l: Lokasi): void }) {
   const [muatan, setMuatan] = useState<Muatan>({ tahap: 'memuat' })
@@ -21,7 +14,7 @@ export function PilihKota({ onPilih }: { onPilih(l: Lokasi): void }) {
   // Loaded on demand: the 55 kB list is not needed until someone opens the picker.
   useEffect(() => {
     let batal = false
-    import('../../data/kota.json').then(
+    import('../data/kota.json').then(
       (modul) => !batal && setMuatan({ tahap: 'siap', daftar: modul.default as Kota[] }),
       () => !batal && setMuatan({ tahap: 'gagal' }),
     )
@@ -42,7 +35,7 @@ export function PilihKota({ onPilih }: { onPilih(l: Lokasi): void }) {
   }, [muatan, indeks, cari])
 
   return (
-    <div className="pilih-kota">
+    <div className="kolom-cari">
       <label htmlFor={idCari}>Cari kota atau kabupaten</label>
       <input
         id={idCari}

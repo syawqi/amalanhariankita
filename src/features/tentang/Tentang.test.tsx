@@ -1,5 +1,5 @@
 import { render, screen, within } from '@testing-library/react'
-import { CATATAN_SELISIH_JADWAL } from '../salat/catatan'
+import { CATATAN_SELISIH_JADWAL } from '../../lib/catatan-jadwal'
 import { Tentang } from './Tentang'
 
 function tampil() {
@@ -51,7 +51,8 @@ it('opens every external link safely in a new tab', () => {
 
 it('links each source to its public address', () => {
   tampil()
-  const alamat = (nama: string | RegExp) => screen.getAllByRole('link', { name: nama })[0].getAttribute('href')
+  // Every external link tells a screen reader that it opens a new tab.
+  const alamat = (nama: string) => screen.getAllByRole('link', { name: `${nama} (membuka tab baru)` })[0].getAttribute('href')
   expect(alamat('quran.nu.or.id')).toBe('https://quran.nu.or.id/')
   expect(alamat('hadits.nu.or.id')).toBe('https://hadits.nu.or.id/')
   expect(alamat('Quran Foundation')).toBe('https://quran.foundation/')

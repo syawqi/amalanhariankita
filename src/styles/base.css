@@ -234,6 +234,73 @@ input[type='radio']:not(:disabled) {
   margin-top: var(--jarak-2);
 }
 
+/* A search field with its label above and a hint below: surah search and city picker. */
+.kolom-cari label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: var(--jarak-1);
+}
+
+.kolom-cari input {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--jarak-2) var(--jarak-3);
+  border: 1px solid var(--warna-teks-redup);
+  border-radius: var(--sudut-kecil);
+  background: var(--warna-permukaan);
+  color: var(--warna-teks);
+  font: inherit;
+}
+
+.bantuan {
+  margin: var(--jarak-1) 0 0;
+  color: var(--warna-teks-redup);
+  font-size: 0.875rem;
+}
+
+/* Choosing a location, shared by the prayer times and qibla pages. */
+.pengantar {
+  margin: 0 0 var(--jarak-3);
+  color: var(--warna-teks-redup);
+}
+
+.gps {
+  margin-bottom: var(--jarak-4);
+}
+
+.gps p {
+  margin: var(--jarak-2) 0 0;
+  color: var(--warna-teks-redup);
+}
+
+.batal {
+  margin-bottom: var(--jarak-4);
+}
+
+.lokasi-baris {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--jarak-3);
+}
+
+.lokasi-nama {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.baris-kota {
+  margin: var(--jarak-3) 0 0;
+}
+
+.baris-kota button {
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 48px;
+  padding: var(--jarak-2) var(--jarak-1);
+}
+
 .tidak-ditemukan a {
   min-height: 44px;
 }

@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState, type Ref } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { KREDIT_TEKS_KEMENAG } from '../../lib/kredit'
 import { Ikon } from '../../ui/Ikon'
+import { TautanLuar } from '../../ui/TautanLuar'
 import { TidakDitemukan } from '../../ui/TidakDitemukan'
 import { jumlahBagianAwal, KELOMPOK, semuaBacaan, type Bacaan, type Bagian } from './bacaan'
 import './doa.css'
 
-const SUMBER_KEMENAG = "Teks dan terjemahan: Qur'an Kemenag (LPMQ)"
 
 function KembaliKeDaftar({ ke }: { ke: string }) {
   return (
@@ -45,7 +46,7 @@ function Sumber({ bacaan }: { bacaan: Bacaan }) {
     return (
       <div className="sumber doa-sumber">
         <p>Sumber: {bacaan.sumber}</p>
-        <p>{SUMBER_KEMENAG}</p>
+        <p>{KREDIT_TEKS_KEMENAG}</p>
         <p>
           <Link to={`/quran/${surah}?ayat=${ayat[0]}`} className="dengan-ikon">
             <Ikon nama="quran" ukuran={20} />
@@ -58,12 +59,7 @@ function Sumber({ bacaan }: { bacaan: Bacaan }) {
   return (
     <div className="sumber doa-sumber">
       <p>
-        Sumber:{' '}
-        <a href={bacaan.url ?? undefined} target="_blank" rel="noopener noreferrer" className="dengan-ikon">
-          <Ikon nama="tautan-luar" ukuran={20} />
-          {bacaan.sumber}
-          <span className="hanya-pembaca-layar"> (membuka tab baru)</span>
-        </a>
+        Sumber: {bacaan.url === null ? bacaan.sumber : <TautanLuar href={bacaan.url}>{bacaan.sumber}</TautanLuar>}
       </p>
       {bacaan.asal !== null && (
         <p>

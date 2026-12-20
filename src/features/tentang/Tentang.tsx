@@ -1,6 +1,7 @@
-import { AKUN_INSTAGRAM, URL_INSTAGRAM } from '../beranda/konten'
-import { CATATAN_SELISIH_JADWAL } from '../salat/catatan'
-import { TautanLuar } from './TautanLuar'
+import { CATATAN_SELISIH_JADWAL } from '../../lib/catatan-jadwal'
+import { AKUN_INSTAGRAM, URL_INSTAGRAM } from '../../lib/instagram'
+import { KREDIT_AUDIO, KREDIT_TEKS_KEMENAG } from '../../lib/kredit'
+import { TautanLuar } from '../../ui/TautanLuar'
 import './tentang.css'
 
 const LISENSI_KARLA = `${import.meta.env.BASE_URL}fonts/OFL-Karla.txt`
@@ -16,7 +17,7 @@ export function Tentang() {
       </p>
 
       <h2>Al-Qur'an</h2>
-      <p>Teks dan terjemahan: Qur'an Kemenag (LPMQ).</p>
+      <p>{KREDIT_TEKS_KEMENAG}.</p>
       <p>
         Data diambil dari salinan di repositori pihak ketiga,{' '}
         <TautanLuar href="https://github.com/dyazincahya/quran-json-kemenag">dyazincahya/quran-json-kemenag</TautanLuar>
@@ -29,7 +30,7 @@ export function Tentang() {
       </p>
 
       <h2>Audio</h2>
-      <p>Qari: Mishary Rashid Alafasy · Audio: Quran Foundation (Quran.com)</p>
+      <p>{KREDIT_AUDIO}</p>
       <p>
         Suara diputar langsung dari verses.quran.com saat Anda menekan tombol putar. Berkas suara tidak disimpan di aplikasi.
         Lihat <TautanLuar href="https://quran.foundation/">Quran Foundation</TautanLuar> dan{' '}

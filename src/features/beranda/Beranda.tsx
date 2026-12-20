@@ -1,13 +1,15 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { AKUN_INSTAGRAM, URL_INSTAGRAM } from '../../lib/instagram'
+import { useLokasi, type Lokasi } from '../../lib/lokasi'
 import { useHariIni, useSekarang } from '../../lib/tanggal'
 import { Ikon } from '../../ui/Ikon'
+import { TautanLuar } from '../../ui/TautanLuar'
 import { daftarSurah } from '../quran/data'
 import { terakhirDibaca } from '../quran/penanda'
 import { jadwalHari, NAMA_WAKTU, singkatanZona } from '../salat/hari'
 import { formatJam } from '../salat/hitung'
-import { useLokasi, type Lokasi } from '../salat/lokasi'
-import { AKUN_INSTAGRAM, formatTanggal, kontenHariIni, semuaKonten, URL_INSTAGRAM } from './konten'
+import { formatTanggal, kontenHariIni, semuaKonten } from './konten'
 import { KontenHarian } from './KontenHarian'
 import { KontenLain } from './KontenLain'
 import { sisaWaktu } from './sisa'
@@ -100,11 +102,7 @@ export function Beranda() {
       )}
       <Pintasan />
       <p className="beranda-instagram">
-        <a href={URL_INSTAGRAM} target="_blank" rel="noopener noreferrer" className="dengan-ikon">
-          <Ikon nama="tautan-luar" ukuran={20} />
-          Instagram {AKUN_INSTAGRAM}
-          <span className="hanya-pembaca-layar"> (membuka tab baru)</span>
-        </a>
+        <TautanLuar href={URL_INSTAGRAM}>Instagram {AKUN_INSTAGRAM}</TautanLuar>
       </p>
     </div>
   )

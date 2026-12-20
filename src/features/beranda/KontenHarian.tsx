@@ -1,10 +1,10 @@
+import { KREDIT_TEKS_KEMENAG } from '../../lib/kredit'
+import { ARAB_PENDEK } from '../../lib/teks-arab'
 import { Ikon } from '../../ui/Ikon'
+import { TautanLuar } from '../../ui/TautanLuar'
 import { Bagikan } from './Bagikan'
 import { LABEL_JENIS, teksBagikan, type Konten } from './konten'
 import './beranda.css'
-
-// Up to about three lines at 360px; a short text gets the larger size the account's cards give it.
-const ARAB_PENDEK = 120
 
 // Items made from a reel carry no address: their text comes from the Kemenag data in this app.
 function Sumber({ konten }: { konten: Konten }) {
@@ -12,18 +12,13 @@ function Sumber({ konten }: { konten: Konten }) {
     return (
       <div className="sumber konten-sumber">
         <p>Sumber: {konten.sumber}</p>
-        <p>Teks dan terjemahan: Qur'an Kemenag (LPMQ)</p>
+        <p>{KREDIT_TEKS_KEMENAG}</p>
       </div>
     )
   }
   return (
     <p className="sumber konten-sumber">
-      Sumber:{' '}
-      <a href={konten.url} target="_blank" rel="noopener noreferrer" className="dengan-ikon">
-        <Ikon nama="tautan-luar" ukuran={20} />
-        {konten.sumber}
-        <span className="hanya-pembaca-layar"> (membuka tab baru)</span>
-      </a>
+      Sumber: <TautanLuar href={konten.url}>{konten.sumber}</TautanLuar>
     </p>
   )
 }
@@ -43,8 +38,8 @@ export function KontenHarian({ konten }: { konten: Konten }) {
             <Ikon nama="catatan" ukuran={20} />
             Catatan kaki
           </summary>
-          {konten.catatan.map((c) => (
-            <p key={c}>{c}</p>
+          {konten.catatan.map((c, i) => (
+            <p key={i}>{c}</p>
           ))}
         </details>
       )}

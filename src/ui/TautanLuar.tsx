@@ -1,11 +1,14 @@
 import type { ReactNode } from 'react'
-import { Ikon } from '../../ui/Ikon'
+import { Ikon } from './Ikon'
 
+/** A link to another site: opens in a new tab, with the icon before the label and the new tab announced. */
 export function TautanLuar({ href, children }: { href: string; children: ReactNode }) {
   return (
     <a href={href} target="_blank" rel="noopener noreferrer" className="dengan-ikon">
-      {children}
       <Ikon nama="tautan-luar" ukuran={20} />
+      <span>
+        {children} <span className="hanya-pembaca-layar">(membuka tab baru)</span>
+      </span>
     </a>
   )
 }

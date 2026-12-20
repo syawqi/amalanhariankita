@@ -56,29 +56,6 @@
   min-height: 44px;
 }
 
-.cari-surah label {
-  display: block;
-  font-weight: 600;
-  margin-bottom: var(--jarak-1);
-}
-
-.cari-surah input {
-  width: 100%;
-  min-height: 44px;
-  padding: var(--jarak-2) var(--jarak-3);
-  border: 1px solid var(--warna-teks-redup);
-  border-radius: var(--sudut-kecil);
-  background: var(--warna-permukaan);
-  color: var(--warna-teks);
-  font: inherit;
-}
-
-.bantuan {
-  margin: var(--jarak-1) 0 0;
-  color: var(--warna-teks-redup);
-  font-size: 0.875rem;
-}
-
 .baris-surah {
   margin: var(--jarak-4) 0 0;
 }

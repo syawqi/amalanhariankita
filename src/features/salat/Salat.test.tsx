@@ -2,7 +2,7 @@ import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { hitungJadwal, formatJam } from './hitung'
-import { CATATAN_SELISIH_JADWAL } from './catatan'
+import { CATATAN_SELISIH_JADWAL } from '../../lib/catatan-jadwal'
 import { Salat } from './Salat'
 
 const JAKARTA = { nama: 'Kota Jakarta Pusat', lat: -6.17, lon: 106.82, zona: 'Asia/Jakarta' }

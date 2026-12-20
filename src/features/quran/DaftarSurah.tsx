@@ -1,20 +1,11 @@
 import { useEffect, useId, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { sederhanakan } from '../../lib/cari'
+import { KREDIT_TEKS_KEMENAG } from '../../lib/kredit'
 import { Ikon } from '../../ui/Ikon'
-import { daftarSurah, jumlahTersimpan, unduhSemua, UKURAN_UNDUHAN } from './data'
+import { daftarSurah, JUMLAH_SURAH, jumlahTersimpan, unduhSemua, UKURAN_UNDUHAN } from './data'
 import { daftarBookmark } from './penanda'
 import './quran.css'
-
-const JUMLAH_SURAH = 114
-const SUMBER_TEKS = "Teks dan terjemahan: Qur'an Kemenag (LPMQ)"
-
-// "Al-Baqarah", "al baqarah" and "Albaqarah" all reduce to "albaqarah".
-function sederhanakan(teks: string): string {
-  return teks
-    .normalize('NFD')
-    .toLowerCase()
-    .replace(/[^a-z0-9]/g, '')
-}
 
 const indeksCari = daftarSurah.map((s) => ({ nama: sederhanakan(s.nama), arti: sederhanakan(s.arti) }))
 
@@ -145,7 +136,7 @@ export function DaftarSurah() {
       <h1>Baca Al-Qur'an</h1>
       <UnduhLuring />
       <Bookmark />
-      <div className="cari-surah">
+      <div className="kolom-cari">
         <label htmlFor={idCari}>Cari surah</label>
         <input
           id={idCari}
@@ -182,7 +173,7 @@ export function DaftarSurah() {
           ))}
         </ol>
       )}
-      <p className="sumber">{SUMBER_TEKS}</p>
+      <p className="sumber">{KREDIT_TEKS_KEMENAG}</p>
     </div>
   )
 }

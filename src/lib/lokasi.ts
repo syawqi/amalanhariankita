@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useRef } from 'react'
-import { useTersimpan } from '../../lib/store'
+import { useTersimpan } from './store'
 
 export type Lokasi = { nama: string; lat: number; lon: number; zona: string }
 export type HasilGps = 'ok' | 'ditolak' | 'tidak-ada'
