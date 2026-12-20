@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { createHashRouter, NavLink, Outlet, RouterProvider, useLocation } from 'react-router-dom'
+import { Pasang } from './features/pwa/Pasang'
+import { VersiBaru } from './features/pwa/VersiBaru'
 import { pageRoutes } from './routes'
 import { Ikon, type NamaIkon } from './ui/Ikon'
 
@@ -34,6 +36,7 @@ function Layout() {
       <a href="#isi" className="lewati-ke-isi" onClick={lewatiKeIsi}>
         Lewati ke isi
       </a>
+      <VersiBaru />
       <header className="kepala-aplikasi">
         <NavLink to="/tentang" className="tautan-sumber">
           <Ikon nama="sumber" ukuran={20} />
@@ -43,6 +46,7 @@ function Layout() {
         </NavLink>
       </header>
       <main id="isi" className="isi" tabIndex={-1}>
+        <Pasang diBeranda={pathname === '/'} />
         <Outlet />
       </main>
       <nav className="bilah-bawah" aria-label="Navigasi utama">

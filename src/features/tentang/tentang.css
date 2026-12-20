@@ -1,0 +1,18 @@
+.tentang h2 {
+  margin: var(--jarak-4) 0 var(--jarak-2);
+  font-size: 1.25rem;
+}
+
+.tentang p {
+  margin: 0 0 var(--jarak-3);
+}
+
+/* A link in running prose stays inline so a long address can wrap with the sentence. */
+.tentang p .dengan-ikon {
+  display: inline;
+}
+
+.tentang p .dengan-ikon .ikon {
+  margin-left: var(--jarak-1);
+  vertical-align: -0.2em;
+}

@@ -1,0 +1,69 @@
+/* Quiet blocks in the shell: in the page flow, never over the content. */
+.blok-pwa,
+.versi-baru {
+  display: flex;
+  align-items: center;
+  gap: var(--jarak-2);
+  max-width: var(--lebar-baca);
+  margin: 0 auto var(--jarak-3);
+  padding: var(--jarak-2) var(--jarak-3);
+  background: var(--warna-permukaan);
+  border: 1px solid var(--warna-garis);
+  border-radius: var(--sudut-sedang);
+}
+
+.blok-pwa {
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.blok-pwa-isi {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--jarak-2);
+}
+
+.blok-pwa p,
+.versi-baru p {
+  margin: 0;
+}
+
+.blok-pwa ol {
+  margin: 0;
+  padding-left: var(--jarak-4);
+}
+
+.versi-baru-wadah {
+  max-width: var(--lebar-baca);
+  margin: 0 auto;
+  padding: 0 var(--jarak-3);
+}
+
+.versi-baru {
+  flex-wrap: wrap;
+  margin: var(--jarak-2) 0 0;
+}
+
+.versi-baru p {
+  flex: 1 1 auto;
+}
+
+.tombol-ikon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: calc(-1 * var(--jarak-2)) calc(-1 * var(--jarak-3)) calc(-1 * var(--jarak-2)) 0;
+  border: 0;
+  border-radius: var(--sudut-pil);
+  background: transparent;
+  color: var(--warna-teks-redup);
+}
+
+.tombol-ikon:hover {
+  background: var(--warna-aksen-lembut);
+  color: var(--warna-teks);
+}
