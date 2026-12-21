@@ -15,6 +15,7 @@ describe('indukRute', () => {
     ['/arsip/2026-12-20/2', '/arsip'],
     ['/kiblat', '/salat'],
     ['/tentang', '/'],
+    ['/privasi', '/tentang'],
   ])('sends %s up to %s', (jalur, induk) => {
     expect(indukRute(jalur)).toBe(induk)
   })

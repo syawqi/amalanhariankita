@@ -404,6 +404,34 @@ a.tombol-kecil {
   text-decoration: none;
 }
 
+/* Prose pages (credits, privacy policy): short sections under h2, with links that stay inline so a long address wraps with the sentence. */
+.halaman-teks h2 {
+  margin: var(--jarak-4) 0 var(--jarak-2);
+  font-size: 1.25rem;
+}
+
+.halaman-teks p {
+  margin: 0 0 var(--jarak-3);
+}
+
+.halaman-teks ul {
+  margin: 0 0 var(--jarak-3);
+  padding-left: var(--jarak-4);
+}
+
+.halaman-teks li + li {
+  margin-top: var(--jarak-2);
+}
+
+.halaman-teks :where(p, li) .dengan-ikon {
+  display: inline;
+}
+
+.halaman-teks :where(p, li) .dengan-ikon .ikon {
+  margin-left: var(--jarak-1);
+  vertical-align: -0.2em;
+}
+
 /* Read by screen readers, not shown: completes a visible short label into the full accessible name. */
 .hanya-pembaca-layar {
   position: absolute;

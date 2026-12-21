@@ -60,6 +60,7 @@ describe('back control in the header', () => {
     ['#/arsip', '#/'],
     ['#/arsip/2026-12-20', '#/arsip'],
     ['#/tentang', '#/'],
+    ['#/privasi', '#/tentang'],
     ['#/tidak-ada', '#/'],
   ])('on %s is a link in the header to %s', (alamat, tujuan) => {
     window.location.hash = alamat
@@ -138,6 +139,13 @@ describe('route changes for screen readers', () => {
     expect(document.title).toBe('Tasbih · Amalan Harian Kita')
     await userEvent.click(screen.getByRole('link', { name: "Qur'an" }))
     expect(document.title).toBe("Baca Al-Qur'an · Amalan Harian Kita")
+  })
+
+  it('opens the privacy policy by its address, titled after its heading', async () => {
+    window.location.hash = '#/privasi'
+    render(<App />)
+    expect(screen.getByRole('heading', { level: 1, name: 'Kebijakan privasi' })).toBeInTheDocument()
+    await waitFor(() => expect(document.title).toBe('Kebijakan privasi · Amalan Harian Kita'))
   })
 
   it('restores the search title when returning to Beranda', async () => {

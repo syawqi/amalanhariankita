@@ -1,22 +1,3 @@
-.tentang h2 {
-  margin: var(--jarak-4) 0 var(--jarak-2);
-  font-size: 1.25rem;
-}
-
-.tentang p {
-  margin: 0 0 var(--jarak-3);
-}
-
-/* A link in running prose stays inline so a long address can wrap with the sentence. */
-.tentang p .dengan-ikon {
-  display: inline;
-}
-
-.tentang p .dengan-ikon .ikon {
-  margin-left: var(--jarak-1);
-  vertical-align: -0.2em;
-}
-
 /* The dedication opens the page; the wider gap after it keeps the introduction from reading as part of it. */
 .persembahan {
   margin-bottom: var(--jarak-5);
@@ -31,7 +12,8 @@
 }
 
 /* A link on its own line gets the full tap height. */
-.persembahan-doa a {
+.persembahan-doa a,
+.tautan-privasi a {
   display: inline-flex;
   align-items: center;
   min-height: var(--target-sentuh);

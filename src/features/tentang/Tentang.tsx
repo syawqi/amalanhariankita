@@ -13,7 +13,7 @@ const LISENSI_SCHEHERAZADE = `${import.meta.env.BASE_URL}fonts/OFL-ScheherazadeN
 
 export function Tentang() {
   return (
-    <div className="tentang">
+    <div className="tentang halaman-teks">
       <h1>Kredit dan sumber</h1>
 
       <section className="persembahan">
@@ -121,6 +121,10 @@ export function Tentang() {
       <p>
         Aplikasi ini gratis dan nirlaba, untuk syiar Islam dan motivasi harian, rumah akun{' '}
         <TautanLuar href={URL_INSTAGRAM}>{AKUN_INSTAGRAM}</TautanLuar>. Saran dan koreksi bisa dikirim lewat Instagram itu.
+      </p>
+
+      <p className="tautan-privasi">
+        <Link to="/privasi">Kebijakan privasi</Link>
       </p>
 
       <p className="versi-aplikasi">Versi {VERSI_APLIKASI}</p>

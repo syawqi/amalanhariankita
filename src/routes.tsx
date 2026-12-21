@@ -7,6 +7,7 @@ import { Doa } from './features/doa/Doa'
 import { Kiblat } from './features/kiblat/Kiblat'
 import { DaftarSurah } from './features/quran/DaftarSurah'
 import { Surah } from './features/quran/Surah'
+import { Privasi } from './features/privasi/Privasi'
 import { Salat } from './features/salat/Salat'
 import { Tasbih } from './features/tasbih/Tasbih'
 import { Tentang } from './features/tentang/Tentang'
@@ -25,6 +26,7 @@ export const pageRoutes: RouteObject[] = [
   { path: 'arsip/:tanggal', element: <ArsipKonten /> },
   { path: 'arsip/:tanggal/:urut', element: <ArsipKonten /> },
   { path: 'tentang', element: <Tentang /> },
+  { path: 'privasi', element: <Privasi /> },
   { path: '*', element: <TidakDitemukan /> },
 ]
 
@@ -38,6 +40,7 @@ const INDUK_TETAP: Record<string, string | null> = {
   '/arsip': '/',
   '/kiblat': '/salat',
   '/tentang': '/',
+  '/privasi': '/tentang',
 }
 
 /** Null on the five bottom-navigation pages, which have nothing above them. */

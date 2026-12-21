@@ -140,6 +140,13 @@ describe('the dedication', () => {
   })
 })
 
+it('links the privacy policy just before the version line', () => {
+  const { container } = tampil()
+  const tautan = screen.getByRole('link', { name: 'Kebijakan privasi' })
+  expect(tautan).toHaveAttribute('href', '/privasi')
+  expect(tautan.parentElement?.nextElementSibling).toBe(container.querySelector('.versi-aplikasi'))
+})
+
 it('ends with the app version', () => {
   const { container } = tampil()
   const terakhir = container.querySelector('.tentang')?.lastElementChild
