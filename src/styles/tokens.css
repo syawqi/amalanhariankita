@@ -45,6 +45,8 @@
 
   --huruf-latin: 'Karla', 'Helvetica Neue', Arial, sans-serif;
   --huruf-arab: 'Scheherazade New', 'Geeza Pro', serif;
+  /* Scheherazade New draws a kasra that follows a shadda above the letter, where it reads as a fatha to readers of the Indonesian mushaf. cv62 = 1 keeps it below the letter. */
+  --fitur-arab: 'cv62' 1;
   --ukuran-arab: 2rem;
   --tinggi-baris-arab: 2.1;
 

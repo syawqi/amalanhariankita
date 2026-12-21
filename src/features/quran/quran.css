@@ -80,6 +80,7 @@
 .baris-surah-arab {
   flex: none;
   font-family: var(--huruf-arab);
+  font-feature-settings: var(--fitur-arab);
   font-size: 1.5rem;
   line-height: 1.6;
 }

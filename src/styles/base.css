@@ -36,6 +36,7 @@ a {
 
 .teks-arab {
   font-family: var(--huruf-arab);
+  font-feature-settings: var(--fitur-arab);
   font-size: var(--ukuran-arab);
   line-height: var(--tinggi-baris-arab);
   font-weight: 400;
