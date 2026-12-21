@@ -53,7 +53,7 @@ describe('what stays on the device', () => {
   it('says how to delete it and which controls remove a part', () => {
     tampil()
     const isi = bagian('Yang disimpan di perangkat Anda')
-    expect(within(isi).getByText(/aplikasi itu menampilkan situs ini lewat Chrome, jadi datanya tersimpan oleh Chrome/)).toBeInTheDocument()
+    expect(within(isi).queryByText(/Android/)).not.toBeInTheDocument()
     expect(within(isi).getByText(/hapus data situs amalanhariankita\.web\.app/)).toBeInTheDocument()
     expect(within(isi).getByText(/tombol Ulang di Tasbih/)).toBeInTheDocument()
     expect(within(isi).getByText(/Tidak ada tombol untuk menghapus semuanya sekaligus/)).toBeInTheDocument()

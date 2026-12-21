@@ -42,9 +42,7 @@ export function Privasi() {
         </ul>
         <p>Semua itu tidak dikirim ke mana pun.</p>
         <p>
-          Untuk menghapus semuanya, hapus data situs amalanhariankita.web.app di pengaturan peramban. Bila Anda memakai
-          aplikasi Android, aplikasi itu menampilkan situs ini lewat Chrome, jadi datanya tersimpan oleh Chrome. Hapus
-          lewat pengaturan situs di Chrome untuk amalanhariankita.web.app.
+          Untuk menghapus semuanya, hapus data situs amalanhariankita.web.app di pengaturan peramban.
         </p>
         <p>
           Sebagian bisa dihapus dari dalam aplikasi: tombol Ulang di Tasbih mengembalikan hitungan satu bacaan ke nol,
