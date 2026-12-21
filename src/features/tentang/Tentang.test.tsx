@@ -81,13 +81,22 @@ it('makes no claim of approval or certification', () => {
   expect(container.textContent).not.toMatch(/disetujui|terverifikasi|bersertifikat|disahkan/i)
 })
 
-it('states privacy, and that a mistake can be reported', () => {
+it('summarises privacy in one sentence that points to the policy, and says a mistake can be reported', () => {
   tampil()
-  expect(within(screen.getByText(/tidak memakai akun, iklan, analitik, atau pelacakan/).parentElement!).getByText(/hapus data situs/)).toBeInTheDocument()
-  expect(screen.getByText(/surah yang Anda simpan untuk dibaca tanpa internet/)).toBeInTheDocument()
+  const ringkas = screen.getByText(/tidak memakai akun, iklan, atau pelacakan/)
+  expect(ringkas.textContent).toMatch(/datanya tetap di perangkat Anda/)
+  expect(within(ringkas).getByRole('link', { name: 'Kebijakan privasi' })).toHaveAttribute('href', '/privasi')
+  expect(screen.getAllByRole('link', { name: 'Kebijakan privasi' })).toHaveLength(1)
+  expect(bagian('Privasi').nextElementSibling).toBe(ringkas)
+  expect(bagian('Privasi').nextElementSibling?.nextElementSibling?.tagName).toBe('H2')
   expect(bagian('Tanpa biaya')).toBeInTheDocument()
   expect(screen.getByText(/gratis dan nirlaba/)).toBeInTheDocument()
   expect(screen.getByText(/Bila ada teks yang keliru, kabari lewat Instagram/)).toBeInTheDocument()
+})
+
+it('leaves the dedication list free of the prose list styling', () => {
+  const { container } = tampil()
+  expect(container.querySelector('.persembahan-nama')).not.toHaveClass('daftar-teks')
 })
 
 it('names where the Doa menu takes its text from', () => {
@@ -138,13 +147,6 @@ describe('the dedication', () => {
     expect(tautan.parentElement?.nextElementSibling).toBeNull()
     expect(tautan.closest('section')?.nextElementSibling).toBe(screen.getByText(/^Halaman ini menyebut asal setiap bahan/))
   })
-})
-
-it('links the privacy policy just before the version line', () => {
-  const { container } = tampil()
-  const tautan = screen.getByRole('link', { name: 'Kebijakan privasi' })
-  expect(tautan).toHaveAttribute('href', '/privasi')
-  expect(tautan.parentElement?.nextElementSibling).toBe(container.querySelector('.versi-aplikasi'))
 })
 
 it('ends with the app version', () => {

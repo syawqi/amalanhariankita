@@ -12,8 +12,7 @@
 }
 
 /* A link on its own line gets the full tap height. */
-.persembahan-doa a,
-.tautan-privasi a {
+.persembahan-doa a {
   display: inline-flex;
   align-items: center;
   min-height: var(--target-sentuh);

@@ -414,12 +414,12 @@ a.tombol-kecil {
   margin: 0 0 var(--jarak-3);
 }
 
-.halaman-teks ul {
+.halaman-teks .daftar-teks {
   margin: 0 0 var(--jarak-3);
   padding-left: var(--jarak-4);
 }
 
-.halaman-teks li + li {
+.halaman-teks .daftar-teks li + li {
   margin-top: var(--jarak-2);
 }
 

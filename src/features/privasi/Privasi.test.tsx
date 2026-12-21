@@ -53,6 +53,7 @@ describe('what stays on the device', () => {
   it('says how to delete it and which controls remove a part', () => {
     tampil()
     const isi = bagian('Yang disimpan di perangkat Anda')
+    expect(within(isi).getByText(/aplikasi itu menampilkan situs ini lewat Chrome, jadi datanya tersimpan oleh Chrome/)).toBeInTheDocument()
     expect(within(isi).getByText(/hapus data situs amalanhariankita\.web\.app/)).toBeInTheDocument()
     expect(within(isi).getByText(/tombol Ulang di Tasbih/)).toBeInTheDocument()
     expect(within(isi).getByText(/Tidak ada tombol untuk menghapus semuanya sekaligus/)).toBeInTheDocument()
@@ -62,6 +63,9 @@ describe('what stays on the device', () => {
 it('says location is used on the device only and may be refused', () => {
   tampil()
   const isi = bagian('Lokasi')
+  expect(within(isi).getByText(/Permintaan jaringan dari aplikasi hanya ke dua alamat yang disebut di bawah/)).toBeInTheDocument()
+  expect(within(isi).getByText(/Alamat permintaan suara hanya berisi nomor surah dan ayat/)).toBeInTheDocument()
+  expect(isi.textContent).not.toMatch(/Satu-satunya permintaan/)
   expect(within(isi).getByText(/hanya untuk menghitung waktu salat dan arah kiblat di perangkat Anda/)).toBeInTheDocument()
   expect(within(isi).getByText(/Koordinat tidak pernah dikirim ke server mana pun/)).toBeInTheDocument()
   expect(within(isi).getByText(/menolak izin lokasi dan memilih kota/)).toBeInTheDocument()
@@ -75,6 +79,7 @@ describe('what connects to the internet', () => {
     expect(within(isi).getByText(/Firebase Hosting/)).toBeInTheDocument()
     expect(within(isi).getByText(/verses\.quran\.com/)).toBeInTheDocument()
     expect(within(isi).getByText(/hanya saat Anda menekan tombol putar/)).toBeInTheDocument()
+    expect(within(isi).getByText(/Aplikasi tidak menyimpan berkas suara/)).toBeInTheDocument()
     expect(within(isi).getAllByText(/alamat IP/).length).toBeGreaterThanOrEqual(2)
   })
 

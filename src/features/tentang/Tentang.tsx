@@ -110,21 +110,15 @@ export function Tentang() {
       <p>Ikon digambar khusus untuk aplikasi ini.</p>
 
       <h2>Privasi</h2>
-      <p>Aplikasi ini tidak memakai akun, iklan, analitik, atau pelacakan.</p>
       <p>
-        Yang tersimpan hanya di perangkat Anda: pengaturan tampilan, penanda, ayat terakhir dibaca, hitungan tasbih,
-        lokasi yang Anda pilih, pilihan menutup ajakan memasang aplikasi, serta berkas aplikasi dan surah yang Anda simpan
-        untuk dibaca tanpa internet. Untuk menghapus semuanya, hapus data situs ini di pengaturan peramban.
+        Aplikasi ini tidak memakai akun, iklan, atau pelacakan, dan datanya tetap di perangkat Anda. Selengkapnya ada di{' '}
+        <Link to="/privasi">Kebijakan privasi</Link>.
       </p>
 
       <h2>Tanpa biaya</h2>
       <p>
         Aplikasi ini gratis dan nirlaba, untuk syiar Islam dan motivasi harian, rumah akun{' '}
         <TautanLuar href={URL_INSTAGRAM}>{AKUN_INSTAGRAM}</TautanLuar>. Saran dan koreksi bisa dikirim lewat Instagram itu.
-      </p>
-
-      <p className="tautan-privasi">
-        <Link to="/privasi">Kebijakan privasi</Link>
       </p>
 
       <p className="versi-aplikasi">Versi {VERSI_APLIKASI}</p>

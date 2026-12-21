@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { AKUN_INSTAGRAM, URL_INSTAGRAM } from '../../lib/instagram'
+import { AKUN_INSTAGRAM, TEKS_INSTAGRAM, URL_INSTAGRAM } from '../../lib/instagram'
 import { TautanLuar } from '../../ui/TautanLuar'
 
 export function Privasi() {
@@ -22,7 +22,7 @@ export function Privasi() {
       <section>
         <h2>Yang disimpan di perangkat Anda</h2>
         <p>Hanya hal berikut, dan hanya di perangkat Anda:</p>
-        <ul>
+        <ul className="daftar-teks">
           <li>
             Lokasi yang Anda pilih: nama kota atau &quot;Lokasi saya&quot;, garis lintang, garis bujur, dan zona waktu.
             Dari GPS, koordinat dibulatkan sampai empat angka di belakang koma (sekitar 11 meter). Dari daftar kota,
@@ -42,8 +42,9 @@ export function Privasi() {
         </ul>
         <p>Semua itu tidak dikirim ke mana pun.</p>
         <p>
-          Untuk menghapus semuanya, hapus data situs amalanhariankita.web.app di pengaturan peramban. Aplikasi Android
-          berjalan lewat Chrome, jadi di sana datanya dihapus lewat pengaturan Chrome.
+          Untuk menghapus semuanya, hapus data situs amalanhariankita.web.app di pengaturan peramban. Bila Anda memakai
+          aplikasi Android, aplikasi itu menampilkan situs ini lewat Chrome, jadi datanya tersimpan oleh Chrome. Hapus
+          lewat pengaturan situs di Chrome untuk amalanhariankita.web.app.
         </p>
         <p>
           Sebagian bisa dihapus dari dalam aplikasi: tombol Ulang di Tasbih mengembalikan hitungan satu bacaan ke nol,
@@ -58,8 +59,8 @@ export function Privasi() {
           dikirim ke server mana pun.
         </p>
         <p>
-          Satu-satunya permintaan jaringan dari aplikasi adalah berkas surah dan berkas suara ayat, dan alamatnya hanya
-          berisi nomor surah dan ayat.
+          Permintaan jaringan dari aplikasi hanya ke dua alamat yang disebut di bawah, dan alamatnya tidak memuat lokasi
+          Anda. Alamat permintaan suara hanya berisi nomor surah dan ayat.
         </p>
         <p>
           Anda boleh menolak izin lokasi dan memilih kota dari daftar. Arah kiblat memakai sensor arah perangkat; hasil
@@ -70,7 +71,7 @@ export function Privasi() {
       <section>
         <h2>Yang terhubung ke internet</h2>
         <p>Aplikasi ini menghubungi dua alamat:</p>
-        <ul>
+        <ul className="daftar-teks">
           <li>
             <strong>amalanhariankita.web.app</strong> menyajikan berkas aplikasi dan teks surah. Situs ini berjalan di
             Firebase Hosting milik Google. Peramban Anda juga memeriksa dari sana apakah ada versi baru. Seperti server
@@ -79,8 +80,8 @@ export function Privasi() {
           <li>
             <strong>verses.quran.com</strong>, server Quran Foundation, memberi suara ayat. Aplikasi menghubunginya
             hanya saat Anda menekan tombol putar; selama satu ayat diputar, ayat berikutnya ikut diambil lebih dulu.
-            Server itu menerima alamat IP perangkat Anda dan tahu surah serta ayat yang diminta. Berkas suara tidak
-            disimpan di aplikasi.
+            Server itu menerima alamat IP perangkat Anda dan tahu surah serta ayat yang diminta. Aplikasi tidak
+            menyimpan berkas suara.
           </li>
         </ul>
         <p>Aplikasi tidak membuat permintaan ke alamat lain.</p>
@@ -88,9 +89,9 @@ export function Privasi() {
           Hanya tautan yang Anda buka sendiri: aplikasi tidak menghubungi situs di bawah ini. Situs itu baru dihubungi
           bila Anda mengetuk tautannya, dan terbuka di tab baru.
         </p>
-        <ul>
+        <ul className="daftar-teks">
           <li>
-            Instagram akun kami: <TautanLuar href={URL_INSTAGRAM}>instagram.com/ayatayat_motivasi</TautanLuar>.
+            Instagram akun kami: <TautanLuar href={URL_INSTAGRAM}>{TEKS_INSTAGRAM}</TautanLuar>.
           </li>
           <li>
             Sumber teks, kredit, dan pustaka: quran.nu.or.id, hadits.nu.or.id, quran.kemenag.go.id, quran.foundation,
