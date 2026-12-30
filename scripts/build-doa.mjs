@@ -77,10 +77,22 @@ export function periksaEntri(entri) {
     }
   }
   if (entri.kategori !== undefined && !teksTerisi(entri.kategori)) throw salah('kategori harus teks');
+  for (const r of entri.ralatLatin ?? []) {
+    if (entri.bagian[r.bagian] === undefined || ![r.dari, r.menjadi, r.alasan].every(teksTerisi) || !TANGGAL.test(r.tanggal ?? '')) {
+      throw salah('ralatLatin harus [{ bagian: nomor dari 0, dari, menjadi, alasan, tanggal: YYYY-MM-DD }]');
+    }
+  }
   if (entri.asal !== undefined && !(LABEL_ASAL.includes(entri.asal.label) && pasanganPenanda(entri.asal.penanda))) {
     throw salah(`asal harus { label: ${LABEL_ASAL.join(' | ')}, penanda: [awal, akhir] }`);
   }
   return { ...entri, target, tasbih };
+}
+
+/** Swaps the one occurrence of `lama` in `teks` for `baru`; anything but exactly one occurrence is an error. */
+function gantiSekali(id, teks, lama, baru) {
+  const potongan = teks.split(lama);
+  if (potongan.length !== 2) throw new Error(`${id}: ralat Latin harus cocok tepat sekali, ditemukan ${potongan.length - 1}: ${lama}`);
+  return potongan.join(baru);
 }
 
 /** The text of a saved page, or of its section headed `bab`. */
@@ -91,6 +103,9 @@ const teksDariSimpanan = (html, bab) => teksHalaman(bab === undefined ? html : h
  * Parts are taken in page order; a missing Latin or translation marker leaves that field empty
  * rather than filled from anywhere else. A section's text starts after its heading, so only a
  * whole-page entry has its title checked against the text.
+ *
+ * `ralatLatin` is the only edit made to a source text: an owner-approved change to a transliteration
+ * that disagrees with the Arabic beside it. Arabic and translation are never corrected.
  */
 export function potongBacaan(entri, teks) {
   if (entri.simpanan === undefined && !teks.includes(nfc(entri.judul))) throw new Error(`${entri.id}: judul tidak ada di halaman: ${entri.judul}`);
@@ -102,6 +117,7 @@ export function potongBacaan(entri, teks) {
     return teks.slice(dari, sampai);
   };
   const bagian = entri.bagian.map((b) => ({ arab: ambil(b.arab), latin: ambil(b.latin), terjemah: ambil(b.terjemah), catatan: null }));
+  for (const r of entri.ralatLatin ?? []) bagian[r.bagian].latin = gantiSekali(entri.id, bagian[r.bagian].latin, r.dari, r.menjadi);
   for (const b of bagian) {
     if (ADA_HURUF_LATIN_ATAU_TAG.test(b.arab)) throw new Error(`${entri.id}: teks arab berisi huruf Latin atau tag: ${b.arab.slice(0, 40)}`);
   }
@@ -553,6 +569,14 @@ tanpa "Artinya:" dan tanpa nama penulis. Halaman tidak menyebut kitab untuk baca
 Judul "Doa Selamat" diisi tangan (nama yang dipakai pemilik) dan tidak disalin dari halamannya; di
 kelompok Doa hanya judul ini yang demikian. \`kategori\` "Keselamatan" juga diisi tangan.
 
+Satu ralat pada tulisan Latin bacaan ini, atas keputusan pemilik pada 30 Desember 2026: teks Arab di
+halaman memuat "Allahumma" dua kali (kata ke-1 dan ke-25), sedangkan tulisan Latin halaman itu hanya
+sekali, sehingga kalimat keduanya dibuka "Hawwin alaina". Di aplikasi bagian itu ditulis "Allahumma
+hawwin alaina" supaya Latinnya terbaca sama dengan Arabnya. Ralat dicatat di \`ralatLatin\` pada
+entri \`doa-selamat\` di \`scripts/doa-sumber.json\`; teks Arab dan terjemah tetap seperti di
+halaman, dan pemeriksaan tetap mencocokkan Latin aslinya dengan halaman. Selain ini tidak ada teks
+sumber yang diubah.
+
 ## Ayat pilihan
 
 Teks Arab, Latin, terjemah, dan catatan kaki disalin apa adanya dari
@@ -604,16 +628,17 @@ async function bangun(opsiAmbil) {
   const perKelompok = KELOMPOK.map((k) => `${k} ${hasil.filter((b) => b.kelompok === k).length}`).join(', ');
   console.log(`${hasil.length} bacaan (${perKelompok}); ${zikir.length} masuk tasbih`);
   const tertulis = JSON.parse(readFileSync(BERKAS_DOA, 'utf8'));
-  console.log(await periksaTertulis(tertulis, (b) => teksSumber(sumberPerId.get(b.id))));
+  console.log(await periksaTertulis(tertulis, (b) => teksSumber(sumberPerId.get(b.id)), (b) => sumberPerId.get(b.id).ralatLatin));
   for (const b of tertulis.filter((x) => sumberPerId.get(x.id).simpanan !== undefined)) console.log(ringkasanArab(b));
 }
 
 /**
  * Reads back the written file: every stored NU string must occur verbatim in the text it was cut
- * from (`ambilTeks(bacaan)`), and no stored Arabic may hold Latin letters or markup. Throws on the
- * first failure.
+ * from (`ambilTeks(bacaan)`), and no stored Arabic may hold Latin letters or markup. A Latin text
+ * with a correction (`ralatUntuk(bacaan)`) is checked as the page wrote it, with the correction undone.
+ * Throws on the first failure.
  */
-export async function periksaTertulis(doa, ambilTeks) {
+export async function periksaTertulis(doa, ambilTeks, ralatUntuk = () => undefined) {
   let teksNu = 0;
   let arab = 0;
   for (const b of doa) {
@@ -623,7 +648,9 @@ export async function periksaTertulis(doa, ambilTeks) {
     }
     if (b.url === null) continue;
     const halaman = await ambilTeks(b);
-    const isiNu = b.bagian.flatMap((x) => [x.arab, x.latin, x.terjemah]).concat(b.asal === null ? [] : [b.asal.teks]);
+    const latinHalaman = b.bagian.map((x) => x.latin);
+    for (const r of ralatUntuk(b) ?? []) latinHalaman[r.bagian] = gantiSekali(b.id, latinHalaman[r.bagian], r.menjadi, r.dari);
+    const isiNu = b.bagian.flatMap((x, n) => [x.arab, latinHalaman[n], x.terjemah]).concat(b.asal === null ? [] : [b.asal.teks]);
     for (const isi of isiNu.filter((x) => x !== '')) {
       if (!halaman.includes(isi)) throw new Error(`${b.id}: teks tidak ada di halaman sumber: ${isi.slice(0, 40)}`);
       teksNu++;

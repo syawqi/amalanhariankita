@@ -146,14 +146,10 @@ const teksSimpanan = (entri) => {
   const html = readFileSync(join(FOLDER_CACHE, entri.simpanan.berkas), 'utf8');
   return teksHalaman(entri.simpanan.bab === undefined ? html : htmlBab(html, entri.simpanan.bab));
 };
-test('stored NU text occurs verbatim in the cached page text (in its section, for a saved page read by section)', { skip: adaCache ? false : `cache tidak ada: ${FOLDER_CACHE}` }, () => {
-  for (const b of doa.filter((x) => x.url !== null)) {
-    const teks = teksSimpanan(sumber.find((e) => e.id === b.id));
-    for (const bagian of b.bagian) {
-      for (const isi of [bagian.arab, bagian.latin, bagian.terjemah]) assert.ok(teks.includes(isi), `${b.id}: ${isi.slice(0, 40)}`);
-    }
-    if (b.asal !== null) assert.ok(teks.includes(b.asal.teks), b.id);
-  }
+test('stored NU text occurs verbatim in the cached page text (in its section, for a saved page read by section), a corrected Latin as the page wrote it', { skip: adaCache ? false : `cache tidak ada: ${FOLDER_CACHE}` }, async () => {
+  const entri = (b) => sumber.find((e) => e.id === b.id);
+  assert.match(await periksaTertulis(doa, (b) => teksSimpanan(entri(b)), (b) => entri(b).ralatLatin), /^diperiksa: \d+ teks NU/);
+  assert.deepEqual(sumber.filter((e) => e.ralatLatin !== undefined).map((e) => e.id), ['doa-selamat']);
 });
 
 test('the zikir group holds the six readings from the saved wirid page, with the repetitions the page states', () => {
@@ -437,6 +433,29 @@ test('a block draft needs the address of an NU page and three blocks that exist'
   assert.throws(() => usulBlok(TANPA_JUDUL.replace(/<!-- saved from[^>]*-->/, ''), 'contoh.html', [7, 8, 9]), /alamat/);
 });
 
+test('a Latin correction changes the one place it names and is still checked against the page as written', async () => {
+  const usul = usulBlok(TANPA_JUDUL, 'contoh.html', [7, 8, 9]);
+  const ralat = { bagian: 0, dari: 'Lima', menjadi: 'Empat lima', alasan: 'contoh', tanggal: '2026-12-30' };
+  const entri = { ...usul, id: 'x', judul: 'Label', ralatLatin: [ralat] };
+  const teks = teksHalaman(TANPA_JUDUL);
+  const bacaan = potongBacaan(entri, teks);
+  assert.equal(bacaan.bagian[0].latin, 'Satu dua tiga. Empat lima enam.');
+  assert.equal(bacaan.bagian[0].terjemah, 'Ya Contoh, kedua (perhitungan).');
+  assert.match(await periksaTertulis([bacaan], () => teks, () => [ralat]), /3 teks NU/);
+  await assert.rejects(periksaTertulis([bacaan], () => teks), /tidak ada di halaman/);
+  assert.throws(() => potongBacaan({ ...entri, ralatLatin: [{ ...ralat, dari: 'Tujuh' }] }, teks), /tepat sekali, ditemukan 0/);
+  assert.throws(() => potongBacaan({ ...entri, ralatLatin: [{ ...ralat, dari: 'a' }] }, teks), /tepat sekali/);
+});
+
+test('a Latin correction must name its part, both wordings, a reason and a date', () => {
+  const dasar = { id: 'x', kelompok: 'doa', judul: 'Label', url: 'https://jabar.nu.or.id/doa/contoh', bagian: [{ arab: ['1', '2'] }] };
+  const ralat = { bagian: 0, dari: 'a', menjadi: 'b', alasan: 'c', tanggal: '2026-12-30' };
+  assert.doesNotThrow(() => periksaEntri({ ...dasar, ralatLatin: [ralat] }));
+  for (const rusak of [{ bagian: 1 }, { alasan: '' }, { tanggal: '30 Des' }, { menjadi: undefined }]) {
+    assert.throws(() => periksaEntri({ ...dasar, ralatLatin: [{ ...ralat, ...rusak }] }), /ralatLatin/);
+  }
+});
+
 const BERKAS_JABAR = 'disimpan-pemilik_jabar_doa-mohon-keselamatan.html';
 
 test('doa selamat is the one reading taken from the NU Online Jabar page, under its own heading', () => {
@@ -448,6 +467,8 @@ test('doa selamat is the one reading taken from the NU Online Jabar page, under 
   assert.equal(selamat.bagian.length, 1);
   const [{ latin, terjemah }] = selamat.bagian;
   assert.match(latin, /^Allahumma inna nas-aluka salamatan fiddin .* indal-hisab\.$/);
+  assert.equal(latin.match(/Allahumma/g).length, 2);
+  assert.match(latin, /maut\. Allahumma hawwin alaina fi sakaratil-maut/);
   assert.match(terjemah, /^Ya Allah, kami memohon .* \(perhitungan\)\.$/);
   assert.equal(doa.filter((b) => b.url === selamat.url).length, 1);
 });

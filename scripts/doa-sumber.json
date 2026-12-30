@@ -2311,6 +2311,15 @@
     ]
    }
   ],
+  "ralatLatin": [
+   {
+    "bagian": 0,
+    "dari": "Hawwin alaina",
+    "menjadi": "Allahumma hawwin alaina",
+    "alasan": "Teks Arab halaman memuat Allahumma dua kali, tulisan Latinnya sekali. Disesuaikan dengan Arabnya atas keputusan pemilik.",
+    "tanggal": "2026-12-30"
+   }
+  ],
   "tasbih": false
  }
 ]

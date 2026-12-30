@@ -118,6 +118,14 @@ tanpa "Artinya:" dan tanpa nama penulis. Halaman tidak menyebut kitab untuk baca
 Judul "Doa Selamat" diisi tangan (nama yang dipakai pemilik) dan tidak disalin dari halamannya; di
 kelompok Doa hanya judul ini yang demikian. `kategori` "Keselamatan" juga diisi tangan.
 
+Satu ralat pada tulisan Latin bacaan ini, atas keputusan pemilik pada 30 Desember 2026: teks Arab di
+halaman memuat "Allahumma" dua kali (kata ke-1 dan ke-25), sedangkan tulisan Latin halaman itu hanya
+sekali, sehingga kalimat keduanya dibuka "Hawwin alaina". Di aplikasi bagian itu ditulis "Allahumma
+hawwin alaina" supaya Latinnya terbaca sama dengan Arabnya. Ralat dicatat di `ralatLatin` pada
+entri `doa-selamat` di `scripts/doa-sumber.json`; teks Arab dan terjemah tetap seperti di
+halaman, dan pemeriksaan tetap mencocokkan Latin aslinya dengan halaman. Selain ini tidak ada teks
+sumber yang diubah.
+
 ## Ayat pilihan
 
 Teks Arab, Latin, terjemah, dan catatan kaki disalin apa adanya dari
