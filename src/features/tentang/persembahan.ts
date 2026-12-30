@@ -12,7 +12,7 @@ export const NAMA_PERSEMBAHAN = [
   'Salbiah Binti Marmo',
   'Siti Komariah Binti M Udin',
   'Ratna Ningsih Binti M Udin',
-  'Santoro Atmoju Bin Marsup',
+  'Suntoro Atmoju Bin Marsup',
   'Nunuk Siti Rohani Binti Arjo Boiran',
 ] as const
 
