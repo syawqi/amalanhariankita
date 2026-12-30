@@ -2284,5 +2284,33 @@
    }
   ],
   "tasbih": false
+ },
+ {
+  "id": "doa-selamat",
+  "kelompok": "doa",
+  "kategori": "Keselamatan",
+  "url": "https://jabar.nu.or.id/doa/kumpulan-doa-mohon-keselamatan-lengkap-arab-dan-artinya-FKTy6",
+  "judul": "Doa Selamat",
+  "simpanan": {
+   "berkas": "disimpan-pemilik_jabar_doa-mohon-keselamatan.html",
+   "tanggal": "2026-12-30"
+  },
+  "bagian": [
+   {
+    "arab": [
+     "اَللهُمَّ اِنَّا نَسْئَلُكَ",
+     "وَالْعَفْوَ عِنْدَ الْحِسَابِ"
+    ],
+    "latin": [
+     "Allahumma inna nas-aluka",
+     "minannaari, wal-afwa indal-hisab."
+    ],
+    "terjemah": [
+     "Ya Allah, kami",
+     "hari hisab (perhitungan)."
+    ]
+   }
+  ],
+  "tasbih": false
  }
 ]

@@ -68,7 +68,7 @@ Tanpa folder itu, uji skrip yang membandingkan dengan sumber dilewati dengan pes
 
 ## Menambah doa, zikir, atau sholawat
 
-Teks doa, zikir, dan sholawat hanya dari quran.nu.or.id, hadits.nu.or.id, atau quran.nu.or.id/doa. Ayat pilihan diambil dari data Qur'an Kemenag di `public/quran-kemenag/`, tidak dari situs NU. Teks Arab tidak pernah diketik.
+Teks doa, zikir, dan sholawat hanya dari quran.nu.or.id, hadits.nu.or.id, atau jabar.nu.or.id. Ayat pilihan diambil dari data Qur'an Kemenag di `public/quran-kemenag/`, tidak dari situs NU. Teks Arab tidak pernah diketik.
 
 `robots.txt` situs NU melarang agen AI (termasuk Claude) mengambil halamannya. Karena itu skrip tidak mengambil halaman NU sendiri: halaman disimpan oleh orang dari peramban.
 
@@ -86,6 +86,8 @@ Halaman kategori doa (misalnya https://quran.nu.or.id/doa/doa-keseharian, disimp
 
 - `npm run data:doa -- --tinjau <berkas.html>` menampilkan blok bernomor halaman itu, lalu untuk setiap doa jumlah bagiannya dan tautannya, atau alasan doa itu dilewati.
 - `npm run data:doa -- --usul <berkas.html>` mencetak satu draf per doa, dengan judul halaman, `id` dari alamat doa itu, `url` dari tautan halaman ke doa itu, dan `simpanan.namaSumber` dari judul halaman. Pilih draf yang dipakai, lalu isi `kategori` (judul kelompok di daftar Doa) dan `simpanan.tanggal`.
+
+Halaman yang bacaannya tidak punya judul sendiri (misalnya halaman NU Online Jabar, disimpan pemilik sebagai `data-src/nu/disimpan-pemilik_jabar_doa-mohon-keselamatan.html`) dipotong dari nomor blok: `npm run data:doa -- --usul <berkas.html> blok=<arab>,<latin>,<terjemah>` mencetak satu draf, dengan nomor blok menurut `--tinjau <berkas.html>`. Isi `id`, `kelompok`, `kategori`, `judul`, dan `simpanan.tanggal`.
 
 Skrip membaca halaman dari `data-src/nu/` dan berhenti dengan pesan "halaman belum tersimpan di data-src/nu/<nama>" bila halaman belum disimpan. Pilihan `--ambil` (misalnya `npm run data:doa -- --ambil --usul <alamat>`) membuat skrip mengambil sendiri halaman yang belum tersimpan; pilihan itu hanya untuk dijalankan oleh orang, tidak oleh asisten AI. Skrip juga gagal bila teks hasil tidak sama persis dengan halaman. Rincian: `src/data/SUMBER-doa.md`.
 
@@ -121,5 +123,5 @@ Naikkan versi dengan `npm version <patch|minor> --no-git-tag-version`, commit `p
 ## Yang masih di tangan pemilik
 
 - Izin tertulis LPMQ untuk teks dan terjemahan Qur'an Kemenag.
-- Penggunaan teks NU Online (39 doa, 10 sholawat, dan 6 zikir; lihat `src/data/SUMBER-doa.md`).
+- Penggunaan teks NU Online dan NU Online Jabar (40 doa, 10 sholawat, dan 6 zikir; lihat `src/data/SUMBER-doa.md`).
 - Uji di ponsel sungguhan: pasang di iPhone dan Android, kompas, izin lokasi. Daftarnya di `docs/uji-luring.md`.

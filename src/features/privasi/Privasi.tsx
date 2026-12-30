@@ -92,7 +92,7 @@ export function Privasi() {
             Instagram akun kami: <TautanLuar href={URL_INSTAGRAM}>{TEKS_INSTAGRAM}</TautanLuar>.
           </li>
           <li>
-            Sumber teks, kredit, dan pustaka: quran.nu.or.id, hadits.nu.or.id, quran.kemenag.go.id, quran.foundation,
+            Sumber teks, kredit, dan pustaka: quran.nu.or.id, hadits.nu.or.id, jabar.nu.or.id, quran.kemenag.go.id, quran.foundation,
             quran.com, github.com, dan wikidata.org. Daftarnya ada di <Link to="/tentang">Kredit dan sumber</Link>.
           </li>
         </ul>

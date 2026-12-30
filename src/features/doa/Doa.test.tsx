@@ -218,12 +218,12 @@ describe('search', () => {
 })
 
 describe('the doa of the app data', () => {
-  it('opens on the Doa group, listed under the four category headings of the saved pages', () => {
+  it('opens on the Doa group, listed under its five category headings', () => {
     tampil('/doa', semuaBacaan)
     expect(screen.getByRole('link', { name: 'Doa' })).toHaveAttribute('aria-current', 'page')
-    const kategori = ['Keseharian', 'Rezeki', 'Kesehatan', 'Pernikahan & rumah tangga']
+    const kategori = ['Keseharian', 'Rezeki', 'Kesehatan', 'Pernikahan & rumah tangga', 'Keselamatan']
     expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(kategori)
-    expect(kategori.map((k) => within(screen.getByRole('list', { name: k })).getAllByRole('link').length)).toEqual([19, 9, 5, 6])
+    expect(kategori.map((k) => within(screen.getByRole('list', { name: k })).getAllByRole('link').length)).toEqual([19, 9, 5, 6, 1])
   })
 
   it('shows a doa with its parts and source, without the tasbih button', () => {
@@ -232,6 +232,18 @@ describe('the doa of the app data', () => {
     expect(document.querySelectorAll('.doa-bagian')).toHaveLength(2)
     expect(screen.getByRole('link', { name: /NU Online, Doa Rezeki/ })).toHaveAttribute('href', 'https://quran.nu.or.id/doa/doa-rezeki/doa-mudah-raih-rezeki')
     expect(screen.queryByRole('link', { name: 'Hitung dengan tasbih' })).not.toBeInTheDocument()
+  })
+})
+
+describe('doa selamat', () => {
+  it('shows its text once and links to the NU Online Jabar page', () => {
+    tampil('/doa/doa-selamat', semuaBacaan)
+    expect(screen.getByRole('heading', { level: 1, name: 'Doa Selamat' })).toBeInTheDocument()
+    expect(document.querySelectorAll('.doa-bagian')).toHaveLength(1)
+    expect(screen.getByRole('link', { name: /NU Online Jabar/ })).toHaveAttribute(
+      'href',
+      'https://jabar.nu.or.id/doa/kumpulan-doa-mohon-keselamatan-lengkap-arab-dan-artinya-FKTy6',
+    )
   })
 })
 

@@ -63,6 +63,7 @@ it('links each source to its public address', () => {
   const alamat = (nama: string) => screen.getAllByRole('link', { name: `${nama}, membuka tab baru` })[0].getAttribute('href')
   expect(alamat('quran.nu.or.id')).toBe('https://quran.nu.or.id/')
   expect(alamat('hadits.nu.or.id')).toBe('https://hadits.nu.or.id/')
+  expect(alamat('jabar.nu.or.id')).toBe('https://jabar.nu.or.id/')
   expect(alamat('Quran Foundation')).toBe('https://quran.foundation/')
   expect(alamat('adhan')).toBe('https://github.com/batoulapps/adhan-js')
   expect(alamat('Wikidata')).toBe('https://www.wikidata.org/')
@@ -101,7 +102,8 @@ it('leaves the dedication list free of the prose list styling', () => {
 
 it('names where the Doa menu takes its text from', () => {
   tampil()
-  expect(screen.getByText(/^Doa, zikir, dan sholawat di menu Doa disalin dari NU Online/)).toBeInTheDocument()
+  const asal = screen.getByText(/^Doa, zikir, dan sholawat di menu Doa disalin dari NU Online/)
+  expect(asal.textContent).toMatch(/NU Online Jabar/)
   expect(screen.getByText("Ayat pilihan di menu Doa diambil dari data Qur'an Kemenag di atas.")).toBeInTheDocument()
 })
 

@@ -1474,5 +1474,25 @@
   "quran": null,
   "target": null,
   "tasbih": false
+ },
+ {
+  "id": "doa-selamat",
+  "kelompok": "doa",
+  "kategori": "Keselamatan",
+  "judul": "Doa Selamat",
+  "bagian": [
+   {
+    "arab": "اَللهُمَّ اِنَّا نَسْئَلُكَ سَلاَمَةً فِى الدِّيْنِ وَعَافِيَةً فِى الْجَسَدِ وَزِيَادَةً فِى الْعِلْمِ وَبَرَكَةً فِى الرِّزْقِ وَتَوْبَةً قَبْلَ الْمَوْتِ وَرَحْمَةً عِنْدَ الْمَوْتِ وَمَغْفِرَةً بَعْدَ الْمَوْتِ. اَللهُمَّ هَوِّنْ عَلَيْنَا فِىْ سَكَرَاتِ الْمَوْتِ وَالنَّجَاةَ مِنَ النَّارِ وَالْعَفْوَ عِنْدَ الْحِسَابِ",
+    "latin": "Allahumma inna nas-aluka salamatan fiddin wa afiyatan fil-jasadi wa ziyadatan fil-ilmi wa barakatan firrizqi, wa taubatan qablal-maut, wa rahmatan indal-maut, wa maghfiratan ba’dal-maut. Hawwin alaina fi sakaratil-maut, wannajata minannaari, wal-afwa indal-hisab.",
+    "terjemah": "Ya Allah, kami memohon kepada Engkau akan keselamatan agama, kesehatan badan, tambahnya pengetahuan, berkahnya rezeki, mendapatkan taubat sebelum mati, mendapat rahmat ketika mati, mendapat ampunan sesudah mati. Dan ringankanlah kiranya dalam sakaratul-maut, dan selamatkanlah kiranya dari siksaan neraka, dan dapatkanlah kami ampunan pada hari hisab (perhitungan).",
+    "catatan": null
+   }
+  ],
+  "sumber": "NU Online Jabar",
+  "asal": null,
+  "url": "https://jabar.nu.or.id/doa/kumpulan-doa-mohon-keselamatan-lengkap-arab-dan-artinya-FKTy6",
+  "quran": null,
+  "target": null,
+  "tasbih": false
  }
 ]

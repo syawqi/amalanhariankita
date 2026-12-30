@@ -88,6 +88,7 @@ describe('what connects to the internet', () => {
     const isi = bagian('Yang terhubung ke internet')
     expect(within(isi).getByText(/Hanya tautan yang Anda buka sendiri/)).toBeInTheDocument()
     expect(within(isi).getByRole('link', { name: /instagram\.com\/ayatayat_motivasi/ })).toHaveAttribute('href', URL_INSTAGRAM)
+    expect(within(isi).getByText(/quran\.nu\.or\.id, hadits\.nu\.or\.id, jabar\.nu\.or\.id,/)).toBeInTheDocument()
   })
 })
 

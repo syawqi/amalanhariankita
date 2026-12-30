@@ -65,8 +65,9 @@ export function Tentang() {
 
       <h2>Doa, zikir, dan sholawat</h2>
       <p>
-        Doa, zikir, dan sholawat di menu Doa disalin dari NU Online,{' '}
-        <TautanLuar href="https://quran.nu.or.id/">quran.nu.or.id</TautanLuar>. Setiap bacaan menautkan halaman sumbernya
+        Doa, zikir, dan sholawat di menu Doa disalin dari NU Online (
+        <TautanLuar href="https://quran.nu.or.id/">quran.nu.or.id</TautanLuar>) dan NU Online Jabar (
+        <TautanLuar href="https://jabar.nu.or.id/">jabar.nu.or.id</TautanLuar>). Setiap bacaan menautkan halaman sumbernya
         sendiri dan menyebut asal teks yang ditulis di halaman itu. Teks disalin oleh skrip, tidak diketik ulang.
       </p>
       <p>Ayat pilihan di menu Doa diambil dari data Qur'an Kemenag di atas.</p>

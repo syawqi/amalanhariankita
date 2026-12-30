@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { bacaanBab, bacaanQuran, keZikir, periksaEntri, periksaTertulis, pisahHitungan, potongBacaan, ringkasanArab, usulBab, usulEntri, usulHalamanDoa } from './build-doa.mjs';
+import { bacaanBab, bacaanQuran, keZikir, periksaEntri, periksaTertulis, pisahHitungan, potongBacaan, ringkasanArab, usulBab, usulBlok, usulEntri, usulHalamanDoa } from './build-doa.mjs';
 import { alamatSimpanan, htmlBab, namaCache, potong, tautanHalaman, teksHalaman } from './lib/teks.mjs';
 
 const doa = JSON.parse(readFileSync('src/data/doa.json', 'utf8'));
@@ -131,7 +131,7 @@ test('every built entry has arab, terjemah, sumber and an NU url (or a surah ref
       assert.ok(bagian.terjemah.trim() !== '', b.id);
     }
     assert.ok(b.sumber.trim() !== '', b.id);
-    if (b.quran === null) assert.match(b.url, /^https:\/\/(quran|hadits)\.nu\.or\.id\//, b.id);
+    if (b.quran === null) assert.match(b.url, /^https:\/\/(quran|hadits|jabar)\.nu\.or\.id\//, b.id);
     else assert.ok(Number.isInteger(b.quran.surah) && b.quran.ayat.length > 0, b.id);
   }
 });
@@ -143,9 +143,10 @@ test('stored Arabic has no Latin letters or markup', () => {
 const adaCache = existsSync(FOLDER_CACHE);
 const teksSimpanan = (entri) => {
   if (entri.simpanan === undefined) return teksHalaman(readFileSync(join(FOLDER_CACHE, namaCache(entri.url)), 'utf8'));
-  return teksHalaman(htmlBab(readFileSync(join(FOLDER_CACHE, entri.simpanan.berkas), 'utf8'), entri.simpanan.bab));
+  const html = readFileSync(join(FOLDER_CACHE, entri.simpanan.berkas), 'utf8');
+  return teksHalaman(entri.simpanan.bab === undefined ? html : htmlBab(html, entri.simpanan.bab));
 };
-test('stored NU text occurs verbatim in the cached page text (in its section, for a saved wirid page)', { skip: adaCache ? false : `cache tidak ada: ${FOLDER_CACHE}` }, () => {
+test('stored NU text occurs verbatim in the cached page text (in its section, for a saved page read by section)', { skip: adaCache ? false : `cache tidak ada: ${FOLDER_CACHE}` }, () => {
   for (const b of doa.filter((x) => x.url !== null)) {
     const teks = teksSimpanan(sumber.find((e) => e.id === b.id));
     for (const bagian of b.bagian) {
@@ -356,7 +357,7 @@ const BUKAN_DOA = ['Contoh Khutbah Lamaran', 'Contoh Khutbah Nikah', 'Lafal Ijab
 
 test('the doa group holds the doa of the four saved category pages, under their page titles and own links', () => {
   const doaData = doa.filter((b) => b.kelompok === 'doa');
-  assert.deepEqual([...new Set(doaData.map((b) => b.kategori))], DOA_PER_KATEGORI.map(([k]) => k));
+  assert.deepEqual([...new Set(doaData.map((b) => b.kategori))], [...DOA_PER_KATEGORI.map(([k]) => k), 'Keselamatan']);
   for (const [kategori, berkas, alamat, jumlah] of DOA_PER_KATEGORI) {
     const isi = doaData.filter((b) => b.kategori === kategori);
     assert.equal(isi.length, jumlah, kategori);
@@ -385,4 +386,74 @@ test('the doa entries match the drafts of their saved category pages', { skip: a
       assert.deepEqual([entri.id, entri.url, entri.bagian, entri.simpanan.namaSumber], [draf.usul.id, draf.usul.url, draf.usul.bagian, draf.usul.simpanan.namaSumber], entri.id);
     }
   }
+});
+
+test('only the listed NU hosts are accepted as a source', () => {
+  const entri = { id: 'x', kelompok: 'doa', judul: 'x', bagian: [{ arab: ['1', '1'] }] };
+  for (const host of ['quran.nu.or.id', 'hadits.nu.or.id', 'jabar.nu.or.id']) {
+    assert.doesNotThrow(() => periksaEntri({ ...entri, url: `https://${host}/doa/x` }), host);
+  }
+  for (const host of ['example.com', 'jabar.nu.or.id.example.com', 'xjabar.nu.or.id', 'jatim.nu.or.id', 'nu.or.id']) {
+    assert.throws(() => periksaEntri({ ...entri, url: `https://${host}/doa/x` }), /situs NU/, host);
+  }
+});
+
+test('the source line names the site the entry comes from', () => {
+  const sumberDari = (host, simpanan) =>
+    potongBacaan({ id: 'x', kelompok: 'doa', judul: '1', url: `https://${host}/x`, simpanan, bagian: [{ arab: ['1', '1'] }] }, '1').sumber;
+  assert.equal(sumberDari('quran.nu.or.id'), 'NU Online');
+  assert.equal(sumberDari('hadits.nu.or.id'), 'NU Online');
+  assert.equal(sumberDari('jabar.nu.or.id'), 'NU Online Jabar');
+  assert.equal(sumberDari('jabar.nu.or.id', { berkas: 'x.html', tanggal: '2026-12-30' }), 'NU Online Jabar');
+  assert.equal(sumberDari('quran.nu.or.id', SIMPANAN), 'NU Online, Wirid Dua');
+});
+
+test('a saved page read as a whole names only its file and date; a section also needs its source name', () => {
+  const entri = { id: 'x', kelompok: 'doa', judul: 'x', url: 'https://jabar.nu.or.id/x', bagian: [{ arab: ['1', '1'] }] };
+  assert.doesNotThrow(() => periksaEntri({ ...entri, simpanan: { berkas: 'x.html', tanggal: '2026-12-30' } }));
+  assert.throws(() => periksaEntri({ ...entri, simpanan: { berkas: 'x.html', namaSumber: 'X', tanggal: '2026-12-30' } }), /simpanan/);
+});
+
+// A page with several readings and no heading element per reading, quoting its Latin and translation.
+// Digits stand in for the Arabic; the first reading opens with the same words as the second.
+const TANPA_JUDUL = `<!-- saved from url=(0030)https://jabar.nu.or.id/doa/contoh -->
+<html><body><h1>Kumpulan Contoh</h1>
+<p>Doa Pertama</p>
+<p class="arabic">11 22 33 44</p><p>"Satu dua tiga empat."</p><p>Artinya: “Ya Contoh, pertama.”</p>
+<p>Doa Kedua</p>
+<p class="arabic">11 22 33. 55 66</p><p>"Satu dua tiga. Lima enam."</p><p>Artinya: "Ya Contoh, kedua (perhitungan)." (Nama Penulis)</p>
+</body></html>`;
+
+test('a draft from block numbers cuts that reading, taking only the quoted words where a paragraph quotes them', () => {
+  const usul = usulBlok(TANPA_JUDUL, 'contoh.html', [7, 8, 9]);
+  assert.deepEqual([usul.url, usul.simpanan], ['https://jabar.nu.or.id/doa/contoh', { berkas: 'contoh.html', tanggal: '' }]);
+  const [bagian] = potongBacaan({ ...usul, id: 'x', judul: 'Label' }, teksHalaman(TANPA_JUDUL)).bagian;
+  assert.deepEqual([bagian.arab, bagian.latin, bagian.terjemah], ['11 22 33. 55 66', 'Satu dua tiga. Lima enam.', 'Ya Contoh, kedua (perhitungan).']);
+});
+
+test('a block draft needs the address of an NU page and three blocks that exist', () => {
+  assert.throws(() => usulBlok(TANPA_JUDUL, 'contoh.html', [7, 8, 99]), /blok 99 tidak ada/);
+  assert.throws(() => usulBlok(TANPA_JUDUL, 'contoh.html', [7, 8]), /tiga nomor blok/);
+  assert.throws(() => usulBlok(TANPA_JUDUL.replace(/<!-- saved from[^>]*-->/, ''), 'contoh.html', [7, 8, 9]), /alamat/);
+});
+
+const BERKAS_JABAR = 'disimpan-pemilik_jabar_doa-mohon-keselamatan.html';
+
+test('doa selamat is the one reading taken from the NU Online Jabar page, under its own heading', () => {
+  const selamat = doa.find((b) => b.id === 'doa-selamat');
+  assert.deepEqual(
+    [selamat.judul, selamat.kelompok, selamat.kategori, selamat.sumber, selamat.url, selamat.asal, selamat.tasbih, selamat.target],
+    ['Doa Selamat', 'doa', 'Keselamatan', 'NU Online Jabar', 'https://jabar.nu.or.id/doa/kumpulan-doa-mohon-keselamatan-lengkap-arab-dan-artinya-FKTy6', null, false, null],
+  );
+  assert.equal(selamat.bagian.length, 1);
+  const [{ latin, terjemah }] = selamat.bagian;
+  assert.match(latin, /^Allahumma inna nas-aluka salamatan fiddin .* indal-hisab\.$/);
+  assert.match(terjemah, /^Ya Allah, kami memohon .* \(perhitungan\)\.$/);
+  assert.equal(doa.filter((b) => b.url === selamat.url).length, 1);
+});
+
+test('doa selamat matches the draft of its blocks on the saved page', { skip: adaCache ? false : `cache tidak ada: ${FOLDER_CACHE}` }, () => {
+  const usul = usulBlok(readFileSync(join(FOLDER_CACHE, BERKAS_JABAR), 'utf8'), BERKAS_JABAR, [30, 31, 32]);
+  const entri = sumber.find((e) => e.id === 'doa-selamat');
+  assert.deepEqual([entri.url, entri.bagian, entri.simpanan.berkas], [usul.url, usul.bagian, BERKAS_JABAR]);
 });

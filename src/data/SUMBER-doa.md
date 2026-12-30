@@ -31,7 +31,8 @@ disimpan sebagai satu `bagian`; di `zikir.json` bagian-bagian itu digabung denga
 
 Penanda awal dan akhir di `scripts/doa-sumber.json` dibuat oleh `npm run data:doa -- --usul <url>`
 dari teks halaman itu sendiri (kata pertama dan terakhir setiap paragraf), tidak diketik. Yang
-diisi tangan hanya `id`, `kelompok`, `tasbih`, `target`, dan pilihan nomor kata untuk `asal`.
+diisi tangan hanya `id`, `kelompok`, `tasbih`, `target`, dan pilihan nomor kata untuk `asal`
+(pengecualian lain ada di bagian halaman yang disimpan pemilik di bawah).
 Setelah menulis `doa.json`, skrip membacanya kembali dan memeriksa bahwa setiap teks NU ada apa
 adanya di halamannya; bila tidak, pembuatan data gagal.
 
@@ -98,6 +99,24 @@ daftar Doa: Keseharian, Rezeki, Kesehatan, Pernikahan & rumah tangga) diisi tang
 Semua doa dari halaman Keseharian (19), Rezeki (9), dan Kesehatan (5) dipakai. Dari halaman
 Pernikahan & Rumah Tangga dipakai 6 dari 10; "Contoh Khutbah Lamaran", "Contoh Khutbah Nikah",
 "Lafal Ijab Qabul Nikah", dan "Amalan Menempati Rumah Baru" tidak dipakai karena bukan bacaan doa.
+
+## Halaman NU Online Jabar yang disimpan pemilik
+
+`data-src/nu/disimpan-pemilik_jabar_doa-mohon-keselamatan.html` adalah halaman
+https://jabar.nu.or.id/doa/kumpulan-doa-mohon-keselamatan-lengkap-arab-dan-artinya-FKTy6 ("Kumpulan Doa
+Mohon Keselamatan Lengkap Arab dan Artinya"), disimpan pemilik dari perambannya pada 30 Desember 2026.
+`https://jabar.nu.or.id/robots.txt` (dibaca 30 Desember 2026) melarang antara lain ClaudeBot,
+anthropic-ai, dan Claude-Web, jadi halaman itu hanya dibaca dari simpanan ini.
+
+Yang dipakai hanya bacaan keempat (entri `doa-selamat`), di bawah baris "Doa Memohon Keselamatn Agama,
+Rezeki, dan Rahmat Serta Ampunan" (salah ketik itu ada di halaman). Halaman tidak memberi judul
+berupa `h2` pada bacaannya, jadi penanda dipotong dari teks seluruh halaman, dibuat oleh
+`npm run data:doa -- --usul <berkas.html> blok=30,31,32` (nomor blok Arab, Latin, terjemah menurut
+`--tinjau`). Halaman menulis Latin dan terjemah di antara tanda kutip: hanya isinya yang disimpan,
+tanpa "Artinya:" dan tanpa nama penulis. Halaman tidak menyebut kitab untuk bacaan ini.
+
+Judul "Doa Selamat" diisi tangan (nama yang dipakai pemilik) dan tidak disalin dari halamannya; di
+kelompok Doa hanya judul ini yang demikian. `kategori` "Keselamatan" juga diisi tangan.
 
 ## Ayat pilihan
 
@@ -167,3 +186,4 @@ layar memangkasnya saat menampilkan. Ayat ditampilkan utuh, tidak dipotong di te
 | doa-terhindar-dari-rumah-tangga-toksik | doa | Doa Terhindar dari Rumah Tangga Toksik | https://quran.nu.or.id/doa/doa-pernikahan-rumah-tangga/doa-terhindar-dari-rumah-tangga-toksik (bagian "Doa Terhindar dari Rumah Tangga Toksik" di `data-src/nu/disimpan-pemilik_doa_doa-pernikahan.html`) | 2026-12-20, disimpan pemilik |
 | saat-terjadi-konflik-rumah-tangga | doa | Saat Terjadi Konflik Rumah Tangga | https://quran.nu.or.id/doa/doa-pernikahan-rumah-tangga/saat-terjadi-konflik-rumah-tangga (bagian "Saat Terjadi Konflik Rumah Tangga" di `data-src/nu/disimpan-pemilik_doa_doa-pernikahan.html`) | 2026-12-20, disimpan pemilik |
 | doa-dikaruniai-keturunan-salehsalehah | doa | Doa Dikaruniai Keturunan Saleh(ah) | https://quran.nu.or.id/doa/doa-pernikahan-rumah-tangga/doa-dikaruniai-keturunan-salehsalehah (bagian "Doa Dikaruniai Keturunan Saleh(ah)" di `data-src/nu/disimpan-pemilik_doa_doa-pernikahan.html`) | 2026-12-20, disimpan pemilik |
+| doa-selamat | doa | Doa Selamat | https://jabar.nu.or.id/doa/kumpulan-doa-mohon-keselamatan-lengkap-arab-dan-artinya-FKTy6 (`data-src/nu/disimpan-pemilik_jabar_doa-mohon-keselamatan.html`) | 2026-12-30, disimpan pemilik |
