@@ -119,6 +119,8 @@ describe('the dedication', () => {
     'Salbiah Binti Marmo',
     'Siti Komariah Binti M Udin',
     'Ratna Ningsih Binti M Udin',
+    'Santoro Atmoju Bin Marsup',
+    'Nunuk Siti Rohani Binti Arjo Boiran',
   ]
 
   it('opens the page, before the introduction, with the twelve names in the order the owner gave them', () => {
