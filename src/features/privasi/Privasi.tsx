@@ -112,7 +112,7 @@ export function Privasi() {
 
       <section>
         <h2>Perubahan</h2>
-        <p>Berlaku sejak 22 Desember 2026.</p>
+        <p>Berlaku sejak 30 Desember 2026.</p>
         <p>Bila isinya berubah, kebijakan ini diperbarui di halaman ini dan tanggal di atas diganti.</p>
       </section>
 

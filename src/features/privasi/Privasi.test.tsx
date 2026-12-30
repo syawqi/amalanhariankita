@@ -94,7 +94,7 @@ describe('what connects to the internet', () => {
 
 it('states the policy date and where changes appear', () => {
   tampil()
-  expect(within(bagian('Perubahan')).getByText(/Berlaku sejak 22 Desember 2026/)).toBeInTheDocument()
+  expect(within(bagian('Perubahan')).getByText(/Berlaku sejak 30 Desember 2026/)).toBeInTheDocument()
   expect(within(bagian('Perubahan')).getByText(/diperbarui di halaman ini/)).toBeInTheDocument()
 })
 
