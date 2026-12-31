@@ -13,11 +13,19 @@
   margin: var(--jarak-3) 0 0;
 }
 
-/* A hairline closes the list, so the daily content below reads as a separate part. */
+/* The list sits on its own surface, so it reads as the reader's tool and the daily content below as the page. */
 .amalan {
   margin-top: var(--jarak-4);
-  padding-bottom: var(--jarak-5);
-  border-bottom: 1px solid var(--warna-garis);
+  padding: var(--jarak-2) var(--jarak-3) var(--jarak-3);
+  border: 1px solid var(--warna-garis);
+  border-radius: var(--sudut-sedang);
+  background: var(--warna-permukaan);
+}
+
+/* Hover fills elsewhere use the surface colour, which would vanish on this panel. */
+.amalan .tombol-kecil:hover:not(:disabled, [aria-pressed='true']),
+.amalan-daftar a:hover {
+  background: var(--warna-latar);
 }
 
 .amalan-kepala {
