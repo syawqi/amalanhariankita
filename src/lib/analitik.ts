@@ -47,6 +47,22 @@ function saatSenggang(kerja: () => void) {
   else window.setTimeout(kerja, BATAS_TUNGGU_MS)
 }
 
+/**
+ * The SDK loads Google's tag with the measurement id in its address, and the tag then sends a page
+ * view of its own, with the real address and title, before the SDK's config arrives. Queued ahead
+ * of the tag, this default turns that page view off (seen in a production build, 1 January 2027).
+ */
+function matikanTampilanHalamanOtomatis() {
+  const jendela = window as Window & { dataLayer?: unknown[] }
+  const lapisan = (jendela.dataLayer ??= [])
+  // Google's tag only reads `arguments` objects from the queue, not arrays.
+  function gtag(..._perintah: unknown[]) {
+    // eslint-disable-next-line prefer-rest-params
+    lapisan.push(arguments)
+  }
+  gtag('set', { send_page_view: false, page_location: `${window.location.origin}/`, page_title: NAMA_APLIKASI })
+}
+
 async function muat() {
   try {
     if (!boleh()) return
@@ -58,6 +74,7 @@ async function muat() {
     }
     // The visitor may have switched off while the SDK was on its way.
     if (!boleh()) return
+    matikanTampilanHalamanOtomatis()
     const analytics = sdk.initializeAnalytics(initializeApp(konfigFirebase), {
       config: {
         send_page_view: false,

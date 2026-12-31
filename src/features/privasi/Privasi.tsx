@@ -51,9 +51,9 @@ export function Privasi() {
           <li>Saat aplikasi dipasang.</li>
         </ul>
         <p>
-          Google Analytics juga mencatat sendiri jenis perangkat dan peramban, bahasa dan ukuran layar perangkat, alamat
-          halaman yang Anda buka sebelumnya, bila ada, perkiraan negara atau kota dari alamat IP, dan pengenal acak yang
-          disimpan di perangkat ini. Ia juga mencatat kapan dan berapa lama aplikasi dipakai: kunjungan pertama, awal
+          Google Analytics juga mencatat sendiri jenis perangkat dan peramban, bahasa dan ukuran layar perangkat,
+          perkiraan negara atau kota dari alamat IP, pengenal acak yang disimpan di perangkat ini, dan alamat halaman
+          yang Anda buka sebelum aplikasi ini bila ada. Ia juga mencatat kapan dan berapa lama aplikasi dipakai: kunjungan pertama, awal
           tiap kunjungan, dan lamanya aplikasi aktif.
         </p>
         <p>
@@ -93,7 +93,7 @@ export function Privasi() {
           </li>
           <li>Berkas aplikasi (halaman, skrip, huruf, dan ikon), supaya aplikasi bisa dibuka tanpa internet.</li>
         </ul>
-        <p>Daftar itu sendiri tidak dikirim. Halaman yang Anda buka tercatat seperti dijelaskan di Data pemakaian.</p>
+        <p>Isi penyimpanan itu sendiri tidak dikirim. Yang tercatat dijelaskan di Data pemakaian.</p>
         <p>
           Selain itu, bila data pemakaian hidup, peramban menyimpan cookie dan pengenal acak milik Google Analytics dan
           Firebase (cookie bernama _ga dan _ga_ diikuti kode aplikasi, serta basis data Firebase di penyimpanan

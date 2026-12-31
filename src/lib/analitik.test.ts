@@ -100,6 +100,13 @@ describe('loading', () => {
     catat('putar_ayat')
     expect(sdk.initializeApp).toHaveBeenCalledExactlyOnceWith(KONFIG)
     expect(sdk.initializeAnalytics).toHaveBeenCalledOnce()
+    // Queued for Google's tag ahead of the SDK's own commands, so the tag sends no page view of its own.
+    const [pertama] = (window as Window & { dataLayer?: ArrayLike<unknown>[] }).dataLayer ?? []
+    expect(Array.from(pertama)).toEqual([
+      'set',
+      { send_page_view: false, page_location: `${window.location.origin}/`, page_title: 'Amalan Harian Kita' },
+    ])
+    expect(Array.isArray(pertama)).toBe(false)
     expect(terkirim()).toEqual([
       ['simpan_amalan', { waktu: 'pagi', jenis: 'surah' }],
       ['centang_amalan', { waktu: 'petang' }],

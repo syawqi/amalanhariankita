@@ -55,7 +55,7 @@ describe('usage data', () => {
     /jenis perangkat dan peramban/,
     /perkiraan negara atau kota dari alamat IP/,
     /bahasa dan ukuran layar perangkat/,
-    /alamat halaman yang Anda buka sebelumnya, bila ada/,
+    /alamat halaman yang Anda buka sebelum aplikasi ini bila ada/,
     /kunjungan pertama, awal tiap kunjungan, dan lamanya aplikasi aktif/,
     /apa yang Anda simpan bisa disimpulkan/,
     /pengenal acak yang disimpan di perangkat ini/,
