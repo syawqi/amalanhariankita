@@ -84,8 +84,9 @@ it('makes no claim of approval or certification', () => {
 
 it('summarises privacy in one sentence that points to the policy, and says a mistake can be reported', () => {
   tampil()
-  const ringkas = screen.getByText(/tidak memakai akun, iklan, atau pelacakan/)
-  expect(ringkas.textContent).toMatch(/datanya tetap di perangkat Anda/)
+  const ringkas = screen.getByText(/tidak memakai akun atau iklan/)
+  expect(ringkas.textContent).toMatch(/mengirim data pemakaian ke Google Analytics, yang bisa Anda matikan/)
+  expect(ringkas.textContent).not.toMatch(/pelacakan|tetap di perangkat/)
   expect(within(ringkas).getByRole('link', { name: 'Kebijakan privasi' })).toHaveAttribute('href', '/privasi')
   expect(screen.getAllByRole('link', { name: 'Kebijakan privasi' })).toHaveLength(1)
   expect(bagian('Privasi').nextElementSibling).toBe(ringkas)

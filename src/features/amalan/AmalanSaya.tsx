@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { catat } from '../../lib/analitik'
 import { Ikon } from '../../ui/Ikon'
 import {
   alamatButir,
@@ -164,7 +165,10 @@ export function AmalanSaya({ hariIni }: { hariIni: string }) {
                       type="checkbox"
                       aria-label={`Sudah dibaca: ${nama}`}
                       checked={centang[waktu].includes(kunci)}
-                      onChange={() => ubahTanda(ubahCentang(centang, waktu, kunci))}
+                      onChange={(e) => {
+                        ubahTanda(ubahCentang(centang, waktu, kunci))
+                        if (e.target.checked) catat('centang_amalan', { waktu })
+                      }}
                     />
                   </label>
                 )}

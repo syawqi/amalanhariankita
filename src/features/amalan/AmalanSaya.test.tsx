@@ -4,8 +4,11 @@ import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import App from '../../App'
 import { pageRoutes } from '../../routes'
+import { catat } from '../../lib/analitik'
 import { semuaBacaan } from '../doa/bacaan'
-import { simpanDaftar, type Butir } from './daftar'
+import { judulButir, simpanDaftar, type Butir } from './daftar'
+
+vi.mock('../../lib/analitik', () => ({ catat: vi.fn() }))
 
 const BACAAN = semuaBacaan[0]
 const DOA: Butir = { jenis: 'bacaan', id: BACAAN.id }
@@ -235,4 +238,15 @@ describe('coming back from a reading', () => {
     render(<App />)
     expect(screen.getByRole('link', { name: 'Kembali' })).toHaveAttribute('href', '#/quran')
   })
+})
+
+it('reports a tick when it is set, not when it is cleared', async () => {
+  vi.mocked(catat).mockClear()
+  mulaiWaktu(16)
+  isiDua()
+  tampil()
+  await userEvent.click(kotak(judulButir(MULK)))
+  expect(vi.mocked(catat).mock.calls).toEqual([['centang_amalan', { waktu: 'petang' }]])
+  await userEvent.click(kotak(judulButir(MULK)))
+  expect(catat).toHaveBeenCalledOnce()
 })

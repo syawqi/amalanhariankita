@@ -2,6 +2,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { catat } from '../../lib/analitik'
 import { pageRoutes } from '../../routes'
 import { tanggalLokal } from '../../lib/tanggal'
 import { semuaBacaan } from '../doa/bacaan'
@@ -9,12 +10,15 @@ import { ambilSurah, type SurahFile } from '../quran/data'
 import surah1 from '../../../public/quran-kemenag/1.json'
 import { bacaCentang, bacaDaftar, simpanCentang, simpanDaftar } from './daftar'
 
+vi.mock('../../lib/analitik', () => ({ catat: vi.fn() }))
+
 vi.mock('../quran/data', async (asli) => ({
   ...(await asli<typeof import('../quran/data')>()),
   ambilSurah: vi.fn(),
 }))
 
 beforeEach(() => {
+  vi.mocked(catat).mockClear()
   vi.mocked(ambilSurah).mockReset().mockResolvedValue(surah1 as SurahFile)
 })
 
@@ -71,4 +75,15 @@ it('keeps both lists when Pagi and Petang are tapped before the screen redraws',
   fireEvent.click(petang)
   const butir = { jenis: 'bacaan', id: ID }
   expect(bacaDaftar()).toEqual({ pagi: [butir], petang: [butir] })
+})
+
+it.each([
+  ['bacaan', `/doa/${ID}`, 'Pagi', 'pagi'],
+  ['surah', '/quran/1', 'Petang', 'petang'],
+] as const)('reports a %s added to a list, without its id, and says nothing on removal', async (jenis, alamat, label, waktu) => {
+  tampil(alamat)
+  await userEvent.click(tombol(label))
+  expect(vi.mocked(catat).mock.calls).toEqual([['simpan_amalan', { waktu, jenis }]])
+  await userEvent.click(tombol(label))
+  expect(catat).toHaveBeenCalledOnce()
 })

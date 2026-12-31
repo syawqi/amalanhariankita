@@ -1,6 +1,9 @@
 import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { catat } from '../../lib/analitik'
 import { Pasang } from './Pasang'
+
+vi.mock('../../lib/analitik', () => ({ catat: vi.fn() }))
 
 const SAFARI_IPHONE =
   'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1'
@@ -59,6 +62,17 @@ describe('Chrome and Android', () => {
       window.dispatchEvent(new Event('appinstalled'))
     })
     expect(screen.queryByRole('button', { name: 'Pasang aplikasi' })).not.toBeInTheDocument()
+  })
+
+  it('reports an install once, when the browser says it happened', () => {
+    vi.mocked(catat).mockClear()
+    render(<Pasang diBeranda={false} />)
+    kirimPeristiwaPasang()
+    expect(catat).not.toHaveBeenCalled()
+    act(() => {
+      window.dispatchEvent(new Event('appinstalled'))
+    })
+    expect(vi.mocked(catat).mock.calls).toEqual([['pasang_aplikasi']])
   })
 
   it('stays hidden in standalone display mode', () => {

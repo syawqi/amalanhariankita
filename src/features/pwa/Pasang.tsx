@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { catat } from '../../lib/analitik'
 import { baca, tulis } from '../../lib/store'
 import { Ikon } from '../../ui/Ikon'
 import { kondisiIos, sudahTerpasang, type KondisiIos } from './lingkungan'
@@ -49,6 +50,7 @@ export function Pasang({ diBeranda }: { diBeranda: boolean }) {
     const catatTerpasang = () => {
       setTerpasang(true)
       setPeristiwa(null)
+      catat('pasang_aplikasi')
     }
     window.addEventListener('beforeinstallprompt', tangkap)
     window.addEventListener('appinstalled', catatTerpasang)

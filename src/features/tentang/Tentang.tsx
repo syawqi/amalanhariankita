@@ -112,8 +112,8 @@ export function Tentang() {
 
       <h2>Privasi</h2>
       <p>
-        Aplikasi ini tidak memakai akun, iklan, atau pelacakan, dan datanya tetap di perangkat Anda. Selengkapnya ada di{' '}
-        <Link to="/privasi">Kebijakan privasi</Link>.
+        Aplikasi ini tidak memakai akun atau iklan, dan mengirim data pemakaian ke Google Analytics, yang bisa Anda
+        matikan di <Link to="/privasi">Kebijakan privasi</Link>.
       </p>
 
       <h2>Tanpa biaya</h2>

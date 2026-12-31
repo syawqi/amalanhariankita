@@ -14,7 +14,7 @@ export function TidakDitemukan({
   labelKembali?: string
 }) {
   return (
-    <div className="tidak-ditemukan">
+    <div className="tidak-ditemukan" data-tidak-ditemukan>
       <h1>{judul}</h1>
       <p>{keterangan}</p>
       <Link to={kembaliKe} className="dengan-ikon">

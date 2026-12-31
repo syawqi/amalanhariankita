@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { createHashRouter, Link, NavLink, Outlet, RouterProvider, useLocation } from 'react-router-dom'
 import { asalAmalan } from './features/amalan/daftar'
+import { catat } from './lib/analitik'
 import { Pasang } from './features/pwa/Pasang'
 import { VersiBaru } from './features/pwa/VersiBaru'
 import { indukRute, pageRoutes } from './routes'
@@ -24,6 +25,12 @@ function lewatiKeIsi(event: MouseEvent<HTMLAnchorElement>) {
   document.getElementById('isi')?.focus()
 }
 
+// An address with nothing behind it is reported under one name, so what was typed stays on the device.
+function laporkanHalaman(pathname: string) {
+  const jalur = document.querySelector('#isi [data-tidak-ditemukan]') ? '/tidak-ditemukan' : pathname
+  catat('page_view', { page_path: jalur, page_title: document.title, page_location: window.location.origin + jalur })
+}
+
 function Layout() {
   const { pathname, search, state } = useLocation()
 
@@ -40,6 +47,7 @@ function Layout() {
     const awal = jalurTerakhir.current === null
     if (jalurTerakhir.current === pathname) return
     jalurTerakhir.current = pathname
+    laporkanHalaman(pathname)
     if (awal || new URLSearchParams(search).has('ayat') || (pathname === '/' && asalAmalan(state))) return
     document.documentElement.scrollTop = 0
     if (judul) {

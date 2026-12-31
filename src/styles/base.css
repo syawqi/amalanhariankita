@@ -414,6 +414,10 @@ a.tombol-kecil {
   margin: 0 0 var(--jarak-3);
 }
 
+.halaman-teks section > .tombol-kecil {
+  margin-bottom: var(--jarak-3);
+}
+
 .halaman-teks .daftar-teks {
   margin: 0 0 var(--jarak-3);
   padding-left: var(--jarak-4);

@@ -1,6 +1,23 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { analitikHidup, aturAnalitik } from '../../lib/analitik'
 import { AKUN_INSTAGRAM, TEKS_INSTAGRAM, URL_INSTAGRAM } from '../../lib/instagram'
 import { TautanLuar } from '../../ui/TautanLuar'
+
+function SakelarDataPemakaian() {
+  const [hidup, setHidup] = useState(analitikHidup)
+
+  function balik() {
+    aturAnalitik(!hidup)
+    setHidup(!hidup)
+  }
+
+  return (
+    <button type="button" className="tombol-kecil" aria-pressed={hidup} onClick={balik}>
+      Kirim data pemakaian: {hidup ? 'hidup' : 'mati'}
+    </button>
+  )
+}
 
 export function Privasi() {
   return (
@@ -10,18 +27,48 @@ export function Privasi() {
       <section>
         <h2>Ringkasnya</h2>
         <p>
-          Amalan Harian Kita tidak memakai akun, iklan, analitik, atau skrip pelacak. Aplikasi ini tidak meminta nama,
-          nomor telepon, atau surel Anda, dan tidak memakai cookie.
+          Amalan Harian Kita tidak memakai akun atau iklan. Aplikasi ini tidak meminta nama, nomor telepon, atau surel
+          Anda.
         </p>
         <p>
-          Pengaturan dan catatan Anda tersimpan di perangkat Anda sendiri. Huruf dan semua skrip dimuat dari situs ini,
-          bukan dari pihak lain.
+          Aplikasi mengirim data pemakaian tanpa nama Anda ke Google Analytics (Firebase) untuk mengetahui fitur mana
+          yang dipakai. Pengiriman itu bisa dimatikan di bagian Data pemakaian di bawah.
+        </p>
+        <p>
+          Pengaturan dan catatan Anda tersimpan di perangkat Anda sendiri. Huruf dan skrip aplikasi dimuat dari situs
+          ini. Skrip Google Analytics dimuat dari server Google, hanya selama pengiriman data pemakaian hidup.
+        </p>
+      </section>
+
+      <section>
+        <h2>Data pemakaian</h2>
+        <p>Selama pilihan di bawah hidup, aplikasi mengirim catatan berikut:</p>
+        <ul className="daftar-teks">
+          <li>Halaman yang dibuka, dengan alamat dan judulnya, misalnya surah atau doa yang sedang dibuka.</li>
+          <li>Saat Anda menyimpan bacaan atau surah ke amalan, dan ke daftar pagi atau petang.</li>
+          <li>Saat Anda mencentang amalan.</li>
+          <li>Saat Anda memutar suara ayat.</li>
+          <li>Saat aplikasi dipasang.</li>
+        </ul>
+        <p>
+          Google Analytics juga mencatat sendiri jenis perangkat dan peramban, perkiraan negara atau kota dari alamat IP,
+          dan pengenal acak yang disimpan di perangkat ini.
+        </p>
+        <p>
+          Yang tidak dikirim: lokasi untuk jadwal salat dan kiblat, isi daftar amalan Anda, bookmark, dan apa pun yang
+          Anda ketik.
+        </p>
+        <p>Penerimanya Google. Kami memakai catatan itu hanya untuk memutuskan apa yang perlu diperbaiki.</p>
+        <SakelarDataPemakaian />
+        <p>
+          Pilihan ini disimpan di perangkat ini dan berlaku saat itu juga. Bila peramban Anda mengirim sinyal Do Not
+          Track atau Global Privacy Control, data pemakaian tidak dikirim walaupun pilihan ini hidup.
         </p>
       </section>
 
       <section>
         <h2>Yang disimpan di perangkat Anda</h2>
-        <p>Hanya hal berikut, dan hanya di perangkat Anda:</p>
+        <p>Aplikasi menyimpan hal berikut di perangkat Anda:</p>
         <ul className="daftar-teks">
           <li>
             Lokasi yang Anda pilih: nama kota atau &quot;Lokasi saya&quot;, garis lintang, garis bujur, dan zona waktu.
@@ -36,13 +83,20 @@ export function Privasi() {
           <li>Hitungan tasbih untuk tiap bacaan beserta tanggalnya, dan bacaan tasbih terakhir yang Anda pakai.</li>
           <li>Tema terang atau gelap, bila Anda memilihnya sendiri.</li>
           <li>Pilihan menutup ajakan memasang aplikasi.</li>
+          <li>Pilihan mengirim data pemakaian, bila Anda pernah mengubahnya.</li>
           <li>
             Teks Al-Qur&apos;an untuk dibaca tanpa internet: surah yang pernah Anda buka, atau semua 114 surah bila Anda
             menekan &quot;Unduh untuk luring&quot; (sekitar 3,4 MB).
           </li>
           <li>Berkas aplikasi (halaman, skrip, huruf, dan ikon), supaya aplikasi bisa dibuka tanpa internet.</li>
         </ul>
-        <p>Semua itu tidak dikirim ke mana pun.</p>
+        <p>Isi daftar di atas tidak dikirim ke mana pun.</p>
+        <p>
+          Selain itu, bila data pemakaian hidup, peramban menyimpan cookie dan pengenal acak milik Google Analytics dan
+          Firebase (cookie bernama _ga dan _ga_ diikuti kode aplikasi, serta basis data Firebase di penyimpanan
+          peramban). Pengenal itu ikut dikirim ke Google bersama data pemakaian. Mematikan pengiriman tidak menghapus
+          yang sudah tersimpan.
+        </p>
         <p>
           Untuk menghapus semuanya, hapus data situs amalanhariankita.web.app di pengaturan peramban.
         </p>
@@ -60,8 +114,9 @@ export function Privasi() {
           dikirim ke server mana pun.
         </p>
         <p>
-          Permintaan jaringan dari aplikasi hanya ke dua alamat yang disebut di bawah, dan alamatnya tidak memuat lokasi
-          Anda. Alamat permintaan suara hanya berisi nomor surah dan ayat.
+          Aplikasi tidak memasukkan lokasi Anda ke dalam permintaan jaringan. Alamat permintaan suara hanya berisi nomor
+          surah dan ayat. Perkiraan negara atau kota di Google Analytics berasal dari alamat IP, bukan dari lokasi yang
+          Anda pilih atau dari GPS.
         </p>
         <p>
           Anda boleh menolak izin lokasi dan memilih kota dari daftar. Arah kiblat memakai sensor arah perangkat; hasil
@@ -71,7 +126,7 @@ export function Privasi() {
 
       <section>
         <h2>Yang terhubung ke internet</h2>
-        <p>Aplikasi ini menghubungi dua alamat:</p>
+        <p>Aplikasi ini menghubungi alamat berikut:</p>
         <ul className="daftar-teks">
           <li>
             <strong>amalanhariankita.web.app</strong> menyajikan berkas aplikasi dan teks surah. Situs ini berjalan di
@@ -84,8 +139,13 @@ export function Privasi() {
             Server itu menerima alamat IP perangkat Anda dan tahu surah serta ayat yang diminta. Aplikasi tidak
             menyimpan berkas suara.
           </li>
+          <li>
+            <strong>Server Google Analytics dan Firebase</strong>, hanya selama data pemakaian hidup. Aplikasi memuat
+            skrip dari www.googletagmanager.com, mendaftarkan pengenal acak di firebaseinstallations.googleapis.com,
+            mengambil pengaturan dari firebase.googleapis.com, lalu skrip itu mengirim data pemakaian ke server Google
+            Analytics, misalnya www.google-analytics.com. Server itu menerima alamat IP perangkat Anda.
+          </li>
         </ul>
-        <p>Aplikasi tidak membuat permintaan ke alamat lain.</p>
         <p>
           Hanya tautan yang Anda buka sendiri: aplikasi tidak menghubungi situs di bawah ini. Situs itu baru dihubungi
           bila Anda mengetuk tautannya, dan terbuka di tab baru.
@@ -108,8 +168,8 @@ export function Privasi() {
       <section>
         <h2>Anak-anak</h2>
         <p>
-          Aplikasi ini tidak mengumpulkan data dari siapa pun, termasuk anak-anak. Yang tersimpan hanya di perangkat
-          pengguna.
+          Aplikasi ini tidak meminta data diri dari siapa pun, termasuk anak-anak. Data pemakaian dikirim dari setiap
+          perangkat selama pilihannya hidup. Orang tua bisa mematikannya di bagian Data pemakaian.
         </p>
       </section>
 

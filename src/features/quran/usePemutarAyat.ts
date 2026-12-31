@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type SyntheticEvent } from 'react'
+import { catat } from '../../lib/analitik'
 import { alamatAudio, ayatBerikut, perluGulir, tandaiGagalAudio } from './audio'
 
 function bolehGerak(): boolean {
@@ -63,6 +64,7 @@ export function usePemutarAyat(surah: number, jumlahAyat: number) {
         return
       }
       mulai(nomor)
+      catat('putar_ayat')
     },
     [mulai, setDiputar],
   )

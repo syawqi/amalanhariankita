@@ -1,12 +1,34 @@
 # Amalan Harian Kita
 
-Aplikasi web (PWA) untuk pengikut @ayatayat_motivasi: konten harian dari akun, Al-Qur'an Kemenag dengan audio, jadwal salat, arah kiblat, tasbih, serta doa, zikir, dan sholawat. Bisa dipasang di layar utama dan dipakai tanpa internet. Tanpa server, tanpa login, tanpa analitik: semua data ikut di dalam aplikasi, pengaturan pengguna disimpan di `localStorage` perangkatnya.
+Aplikasi web (PWA) untuk pengikut @ayatayat_motivasi: konten harian dari akun, Al-Qur'an Kemenag dengan audio, jadwal salat, arah kiblat, tasbih, serta doa, zikir, dan sholawat. Bisa dipasang di layar utama dan dipakai tanpa internet. Tanpa server sendiri dan tanpa login: semua data ikut di dalam aplikasi, pengaturan pengguna disimpan di `localStorage` perangkatnya. Aplikasi mengirim data pemakaian ke Google Analytics, yang bisa dimatikan pengguna (lihat Analitik).
 
 Tema terang atau gelap mengikuti perangkat sampai pengguna menekan tombol Tema di kanan atas; pilihannya disimpan di perangkat (`aam:tema`, `src/lib/tema.ts`).
 
 Amalan saya: di Beranda, pengguna punya daftar Pagi dan Petang sendiri. Bacaan di menu Doa dan surah disimpan lewat "Simpan ke amalan", dibuka dengan satu ketukan, dan bisa dicentang sebagai sudah dibaca; centangnya berlaku untuk hari itu saja. Daftar ada di `aam:amalan`, centang di `aam:amalan:centang` (`src/features/amalan/`).
 
 Rancangan lengkap: `docs/superpowers/specs/2026-12-20-ayatmotivasi-pwa-design.md`.
+
+## Analitik
+
+Firebase Analytics, lewat satu modul: `src/lib/analitik.ts`. Berkas lain tidak mengimpor `firebase`; SDK dimuat dengan `import()` setelah halaman senggang.
+
+Konfigurasi ada di `src/lib/firebase-konfig.ts`, disalin dari Firebase console (Project settings, Your apps, konfigurasi web app). Nilainya bukan rahasia. Selama `appId` atau `measurementId` kosong, analitik mati.
+
+| Kejadian | Kapan | Param |
+| --- | --- | --- |
+| `page_view` | halaman pertama dan setiap ganti halaman | `page_path`, `page_title`, `page_location` (tanpa query; alamat yang tidak ada menjadi `/tidak-ditemukan`) |
+| `simpan_amalan` | bacaan atau surah ditambahkan ke daftar | `waktu` (`pagi`/`petang`), `jenis` (`bacaan`/`surah`) |
+| `centang_amalan` | centang dipasang | `waktu` |
+| `putar_ayat` | pengguna menekan putar (bukan ayat lanjutan otomatis) | tidak ada |
+| `pasang_aplikasi` | peristiwa `appinstalled` | tidak ada |
+
+Kejadian selain `page_view` membawa alamat dan judul beranda, bukan halaman yang sedang dibuka, supaya tidak menyebut bacaan atau surahnya.
+
+Analitik mati bila: konfigurasi kosong, pengguna mematikannya di halaman Kebijakan privasi (`aam:analitik` bernilai `mati`), peramban mengirim Do Not Track atau Global Privacy Control, peramban tidak didukung SDK, atau build bukan produksi (`npm run dev` dan uji tidak pernah mengirim).
+
+Di perangkat: pilihan pengguna di `aam:analitik`, ditambah cookie `_ga` dan `_ga_<kode>` serta basis data IndexedDB `firebase-installations-database` dan `firebase-heartbeat-database`. Host yang dihubungi: `www.googletagmanager.com`, `firebaseinstallations.googleapis.com`, `firebase.googleapis.com`, dan `www.google-analytics.com` (diamati pada build produksi dengan konfigurasi tiruan, 1 Januari 2027; Google bisa memakai host pengumpulan per wilayah). Selain itu aplikasi hanya menghubungi hosting-nya sendiri dan `verses.quran.com` (suara ayat).
+
+Di Firebase console, matikan "Enhanced measurement" pada web data stream. Bila hidup, Google Analytics mencatat sendiri gulir, klik ke situs lain, dan perpindahan halaman, di luar lima kejadian di atas dan di luar yang ditulis di Kebijakan privasi.
 
 ## Kebutuhan
 

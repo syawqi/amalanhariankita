@@ -1,4 +1,5 @@
 import { useId, useState } from 'react'
+import { catat } from '../../lib/analitik'
 import { tanggalLokal } from '../../lib/tanggal'
 import {
   bacaCentang,
@@ -31,6 +32,7 @@ export function SimpanAmalan({ butir }: { butir: Butir }) {
       baru = hasil.daftar
     } else {
       baru = tambahButir(kini, waktu, butir)
+      catat('simpan_amalan', { waktu, jenis: butir.jenis })
     }
     setDaftar(baru)
     simpanDaftar(baru)

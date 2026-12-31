@@ -25,7 +25,7 @@ Bagian 1 dan 3–6 adalah **[usulan]** yang tidak ditolak pemilik.
 
 **Harus dihindari** (gagal walau teknisnya jalan):
 
-- Iklan, penjualan, atau pelacak pengguna. Izin terjemahan belum tertulis; aplikasi harus tetap gratis dan non-komersial.
+- Iklan, penjualan, atau pelacak pengguna. Izin terjemahan belum tertulis; aplikasi harus tetap gratis dan non-komersial. *(Diubah 1 Januari 2027: pemilik menambahkan Firebase Analytics dengan lima kejadian, bisa dimatikan pengguna. Lihat README, bagian Analitik.)*
 - Materi perdebatan: khilafiyah, politik, perbandingan golongan, kalkulator waris, artikel opini.
 - Janji hasil ("baca ini 20 kali supaya kaya").
 - Teks Arab yang diketik ulang atau diubah. Teks selalu disalin dari sumbernya oleh skrip.
@@ -57,7 +57,7 @@ Bagian 1 dan 3–6 adalah **[usulan]** yang tidak ditolak pemilik.
 - Bilah bawah lima tombol: **Beranda · Qur'an · Salat · Tasbih · Doa**. Kiblat dibuka dari halaman Salat. Halaman "Tentang & Sumber" dibuka dari Beranda.
 - Tampilan mengikuti kartu Instagram: latar terang hangat, aksen toska `#1f9aa6`, zaitun `#8a8f3c`, emas `#e0a82e`; huruf Latin Karla. Ada mode gelap mengikuti perangkat.
 - Bisa dipasang ke layar utama (manifest, ikon, tombol "Pasang"; petunjuk khusus iOS). Ada pemberitahuan "versi baru tersedia".
-- Tidak ada login, iklan, analitik, atau cookie pelacak. Semua setelan dan catatan pengguna tersimpan di perangkat.
+- Tidak ada login, iklan, analitik, atau cookie pelacak. Semua setelan dan catatan pengguna tersimpan di perangkat. *(Diubah 1 Januari 2027: pemilik menambahkan Firebase Analytics dengan lima kejadian, bisa dimatikan pengguna. Lihat README, bagian Analitik.)*
 
 ### 5.2 Beranda "Hari ini"
 
@@ -120,7 +120,7 @@ Bagian 1 dan 3–6 adalah **[usulan]** yang tidak ditolak pemilik.
 - Susunan folder, pustaka pendukung (router, penyimpanan lokal), dan rincian tampilan selama mengikuti 5.1.
 - Bentuk persis berkas JSON ringkas.
 - Pengujian: uji unit untuk hitung salat (bandingkan dengan jadwal Kemenag beberapa kota), sudut kiblat, pengubah data (jumlah ayat per surah cocok, teks identik dengan sumber), dan penghitung tasbih; uji pasang dan luring di peramban.
-- Hosting: **Firebase Hosting [keputusan pemilik, 20 Des 2026]**, hanya sebagai hosting statis (tanpa Firestore, Auth, Analytics, atau SDK Firebase di aplikasi). Pembangun menyiapkan `firebase.json`; proyek Firebase, login, dan perintah unggah dilakukan pemilik.
+- Hosting: **Firebase Hosting [keputusan pemilik, 20 Des 2026]**, hanya sebagai hosting statis (tanpa Firestore, Auth, Analytics, atau SDK Firebase di aplikasi). Pembangun menyiapkan `firebase.json`; proyek Firebase, login, dan perintah unggah dilakukan pemilik. *(Diubah 1 Januari 2027: pemilik menambahkan Firebase Analytics dengan lima kejadian, bisa dimatikan pengguna. Lihat README, bagian Analitik.)*
 
 ## 7. Terbuka (urusan pemilik, tidak menghalangi pembangunan)
 

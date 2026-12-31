@@ -1,5 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
+import { aturAnalitik } from '../../lib/analitik'
 import { URL_INSTAGRAM } from '../../lib/instagram'
 import { Privasi } from './Privasi'
 
@@ -13,11 +15,17 @@ function tampil() {
 
 const bagian = (nama: string) => screen.getByRole('heading', { level: 2, name: nama }).parentElement!
 
-it('has one h1 and the seven sections in order', () => {
+afterEach(() => {
+  aturAnalitik(true)
+  localStorage.clear()
+})
+
+it('has one h1 and the eight sections in order', () => {
   tampil()
   expect(screen.getAllByRole('heading', { level: 1 }).map((h) => h.textContent)).toEqual(['Kebijakan privasi'])
   expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
     'Ringkasnya',
+    'Data pemakaian',
     'Yang disimpan di perangkat Anda',
     'Lokasi',
     'Yang terhubung ke internet',
@@ -27,9 +35,54 @@ it('has one h1 and the seven sections in order', () => {
   ])
 })
 
-it('says there is no account, ad, analytics or tracking script', () => {
-  tampil()
-  expect(within(bagian('Ringkasnya')).getByText(/tidak memakai akun, iklan, analitik, atau skrip pelacak/)).toBeInTheDocument()
+it('says there is no account or ad, and that usage data goes to Google Analytics and can be turned off', () => {
+  const { container } = tampil()
+  const isi = bagian('Ringkasnya')
+  expect(within(isi).getByText(/tidak memakai akun atau iklan/)).toBeInTheDocument()
+  expect(within(isi).getByText(/data pemakaian tanpa nama Anda ke Google Analytics \(Firebase\)/)).toBeInTheDocument()
+  expect(within(isi).getByText(/bisa dimatikan di bagian Data pemakaian/)).toBeInTheDocument()
+  expect(container.textContent).not.toMatch(/tanpa pelacakan|skrip pelacak|tidak memakai[^.]*(analitik|pelacak|cookie)/i)
+  expect(container.textContent).not.toMatch(/tidak mengumpulkan data|bukan dari pihak lain/i)
+})
+
+describe('usage data', () => {
+  it.each([
+    /halaman yang dibuka/i,
+    /menyimpan bacaan atau surah ke amalan, dan ke daftar pagi atau petang/,
+    /mencentang amalan/,
+    /memutar suara ayat/,
+    /aplikasi dipasang/,
+    /jenis perangkat dan peramban, perkiraan negara atau kota dari alamat IP/,
+    /pengenal acak yang disimpan di perangkat ini/,
+    /lokasi untuk jadwal salat dan kiblat/,
+    /isi daftar amalan/,
+    /bookmark/,
+    /apa pun yang Anda ketik/,
+    /Penerimanya Google/,
+    /hanya untuk memutuskan apa yang perlu diperbaiki/,
+    /Do Not Track atau Global Privacy Control/,
+    /disimpan di perangkat ini dan berlaku saat itu juga/,
+  ])('says %s', (frasa) => {
+    tampil()
+    expect(bagian('Data pemakaian').textContent).toMatch(frasa)
+  })
+
+  it('has a switch that shows its state, stores it, and can be turned back on', async () => {
+    const { unmount } = tampil()
+    const sakelar = within(bagian('Data pemakaian')).getByRole('button', { name: 'Kirim data pemakaian: hidup' })
+    expect(sakelar).toHaveAttribute('aria-pressed', 'true')
+    expect(sakelar).toHaveClass('tombol-kecil')
+    await userEvent.click(sakelar)
+    expect(sakelar).toHaveAccessibleName('Kirim data pemakaian: mati')
+    expect(sakelar).toHaveAttribute('aria-pressed', 'false')
+    expect(localStorage.getItem('aam:analitik')).toBe('"mati"')
+    unmount()
+    tampil()
+    const lagi = screen.getByRole('button', { name: 'Kirim data pemakaian: mati' })
+    await userEvent.click(lagi)
+    expect(lagi).toHaveAttribute('aria-pressed', 'true')
+    expect(localStorage.getItem('aam:analitik')).toBe('"hidup"')
+  })
 })
 
 describe('what stays on the device', () => {
@@ -47,6 +100,7 @@ describe('what stays on the device', () => {
     /berkas aplikasi/i,
     /daftar amalan pagi dan petang yang Anda simpan/i,
     /centang amalan yang sudah dibaca hari ini/i,
+    /pilihan mengirim data pemakaian/i,
   ])('names %s', (frasa) => {
     tampil()
     expect(within(bagian('Yang disimpan di perangkat Anda')).getByText(frasa)).toBeInTheDocument()
@@ -61,12 +115,20 @@ describe('what stays on the device', () => {
     expect(within(isi).getByText(/tombol Lepas di Amalan saya, atau tombol Pagi dan Petang/)).toBeInTheDocument()
     expect(within(isi).getByText(/Tidak ada tombol untuk menghapus semuanya sekaligus/)).toBeInTheDocument()
   })
+
+  it('says what Google Analytics keeps on the device', () => {
+    tampil()
+    const isi = within(bagian('Yang disimpan di perangkat Anda'))
+    expect(isi.getByText(/cookie dan pengenal acak milik Google Analytics/)).toBeInTheDocument()
+    expect(isi.getByText(/_ga dan _ga_/)).toBeInTheDocument()
+  })
 })
 
 it('says location is used on the device only and may be refused', () => {
   tampil()
   const isi = bagian('Lokasi')
-  expect(within(isi).getByText(/Permintaan jaringan dari aplikasi hanya ke dua alamat yang disebut di bawah/)).toBeInTheDocument()
+  expect(within(isi).getByText(/aplikasi tidak memasukkan lokasi Anda ke dalam permintaan jaringan/i)).toBeInTheDocument()
+  expect(within(isi).getByText(/bukan dari lokasi yang Anda pilih atau dari GPS/)).toBeInTheDocument()
   expect(within(isi).getByText(/Alamat permintaan suara hanya berisi nomor surah dan ayat/)).toBeInTheDocument()
   expect(isi.textContent).not.toMatch(/Satu-satunya permintaan/)
   expect(within(isi).getByText(/hanya untuk menghitung waktu salat dan arah kiblat di perangkat Anda/)).toBeInTheDocument()
@@ -75,7 +137,7 @@ it('says location is used on the device only and may be refused', () => {
 })
 
 describe('what connects to the internet', () => {
-  it('names the two hosts the app contacts and what each sees', () => {
+  it('names the hosts the app contacts and what each sees', () => {
     tampil()
     const isi = bagian('Yang terhubung ke internet')
     expect(within(isi).getByText(/amalanhariankita\.web\.app/)).toBeInTheDocument()
@@ -83,7 +145,16 @@ describe('what connects to the internet', () => {
     expect(within(isi).getByText(/verses\.quran\.com/)).toBeInTheDocument()
     expect(within(isi).getByText(/hanya saat Anda menekan tombol putar/)).toBeInTheDocument()
     expect(within(isi).getByText(/Aplikasi tidak menyimpan berkas suara/)).toBeInTheDocument()
-    expect(within(isi).getAllByText(/alamat IP/).length).toBeGreaterThanOrEqual(2)
+    expect(within(isi).getAllByText(/alamat IP/).length).toBeGreaterThanOrEqual(3)
+    for (const host of [
+      'www.googletagmanager.com',
+      'firebaseinstallations.googleapis.com',
+      'firebase.googleapis.com',
+      'www.google-analytics.com',
+    ]) {
+      expect(isi.textContent).toContain(host)
+    }
+    expect(isi.textContent).not.toMatch(/dua alamat/)
   })
 
   it('lists the sites that are only links', () => {

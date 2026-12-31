@@ -5,8 +5,11 @@ import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi, type M
 import { pageRoutes } from '../../routes'
 import { ambilSurah, type SurahFile } from './data'
 import { lupakanGagalAudio } from './audio'
+import { catat } from '../../lib/analitik'
 import surah1 from '../../../public/quran-kemenag/1.json'
 import surah2 from '../../../public/quran-kemenag/2.json'
+
+vi.mock('../../lib/analitik', () => ({ catat: vi.fn() }))
 
 vi.mock('./data', async (asli) => ({
   ...(await asli<typeof import('./data')>()),
@@ -476,4 +479,17 @@ describe('sequential playback', () => {
     await act(async () => {})
     expect(screen.getByRole('button', { name: 'Hentikan ayat 5' })).toBeInTheDocument()
   })
+})
+
+it('reports each play the visitor starts, and neither a stop nor the next ayah playing by itself', async () => {
+  const putar = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined)
+  vi.mocked(catat).mockClear()
+  const { container } = tampilkan('/quran/1')
+  await screen.findAllByRole('article')
+  await userEvent.click(screen.getByRole('button', { name: 'Putar ayat 5' }))
+  expect(vi.mocked(catat).mock.calls).toEqual([['putar_ayat']])
+  fireEvent.ended(container.querySelector('audio')!)
+  await userEvent.click(screen.getByRole('button', { name: 'Hentikan ayat 6' }))
+  expect(catat).toHaveBeenCalledOnce()
+  putar.mockRestore()
 })

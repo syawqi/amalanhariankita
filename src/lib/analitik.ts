@@ -1,0 +1,114 @@
+import { konfigFirebase } from './firebase-konfig'
+import { NAMA_APLIKASI } from './nama'
+import { baca, tulis } from './store'
+
+type Waktu = 'pagi' | 'petang'
+
+/** Every event the app sends, with all of its params. Only page_view names the open page. */
+type ParamKejadian = {
+  page_view: { page_path: string; page_title: string; page_location: string }
+  simpan_amalan: { waktu: Waktu; jenis: 'bacaan' | 'surah' }
+  centang_amalan: { waktu: Waktu }
+  putar_ayat: undefined
+  pasang_aplikasi: undefined
+}
+
+type Kejadian = { [N in keyof ParamKejadian]: [N, ParamKejadian[N]] }[keyof ParamKejadian]
+
+const KUNCI = 'analitik'
+const BATAS_TUNGGU_MS = 3000
+
+let antrean: Kejadian[] = []
+let kirim: ((...kejadian: Kejadian) => void) | null = null
+let aturPengumpulan: ((hidup: boolean) => void) | null = null
+let dijadwalkan = false
+let takBisa = false
+// Kept beside storage so that switching off holds even where storage refuses the write.
+let dimatikan = false
+
+export function analitikHidup(): boolean {
+  return !dimatikan && baca<unknown>(KUNCI, null) !== 'mati'
+}
+
+function boleh(): boolean {
+  const peramban = navigator as Navigator & { globalPrivacyControl?: boolean }
+  return (
+    import.meta.env.PROD &&
+    konfigFirebase.appId !== '' &&
+    konfigFirebase.measurementId !== '' &&
+    analitikHidup() &&
+    peramban.doNotTrack !== '1' &&
+    peramban.globalPrivacyControl !== true
+  )
+}
+
+function saatSenggang(kerja: () => void) {
+  if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(kerja, { timeout: BATAS_TUNGGU_MS })
+  else window.setTimeout(kerja, BATAS_TUNGGU_MS)
+}
+
+async function muat() {
+  try {
+    if (!boleh()) return
+    const [{ initializeApp }, sdk] = await Promise.all([import('firebase/app'), import('firebase/analytics')])
+    if (!(await sdk.isSupported())) {
+      takBisa = true
+      antrean = []
+      return
+    }
+    // The visitor may have switched off while the SDK was on its way.
+    if (!boleh()) return
+    const analytics = sdk.initializeAnalytics(initializeApp(konfigFirebase), {
+      config: {
+        send_page_view: false,
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+        // Without these, Google Analytics attaches the open page's address to every event, which would
+        // name the reading or surah behind a save or a play. A page view passes its own.
+        page_location: `${window.location.origin}/`,
+        page_title: NAMA_APLIKASI,
+      },
+    })
+    aturPengumpulan = (hidup) => sdk.setAnalyticsCollectionEnabled(analytics, hidup)
+    // logEvent's overloads are per literal name; widening to string picks the custom-event one.
+    kirim = (nama, param) => sdk.logEvent(analytics, nama as string, param)
+    for (const kejadian of antrean.splice(0)) kirim(...kejadian)
+  } catch {
+    takBisa = true
+    antrean = []
+  } finally {
+    dijadwalkan = false
+  }
+}
+
+/** Safe to call from anywhere: it never throws, and it loads the SDK only after the page is idle. */
+export function catat<N extends keyof ParamKejadian>(
+  nama: N,
+  ...[param]: ParamKejadian[N] extends undefined ? [] : [ParamKejadian[N]]
+): void {
+  try {
+    if (takBisa || !boleh()) return
+    const kejadian = [nama, param] as Kejadian
+    if (kirim) {
+      kirim(...kejadian)
+      return
+    }
+    antrean.push(kejadian)
+    if (dijadwalkan) return
+    dijadwalkan = true
+    saatSenggang(() => void muat())
+  } catch {
+    // Analytics must never break the feature that reported to it.
+  }
+}
+
+export function aturAnalitik(hidup: boolean): void {
+  dimatikan = !hidup
+  tulis(KUNCI, hidup ? 'hidup' : 'mati')
+  if (!hidup) antrean = []
+  try {
+    aturPengumpulan?.(hidup)
+  } catch {
+    // The switch above already stops the app's own events.
+  }
+}
