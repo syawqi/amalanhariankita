@@ -93,7 +93,7 @@ export function Privasi() {
           </li>
           <li>Berkas aplikasi (halaman, skrip, huruf, dan ikon), supaya aplikasi bisa dibuka tanpa internet.</li>
         </ul>
-        <p>Isi daftar di atas tidak dikirim ke mana pun.</p>
+        <p>Daftar itu sendiri tidak dikirim. Halaman yang Anda buka tercatat seperti dijelaskan di Data pemakaian.</p>
         <p>
           Selain itu, bila data pemakaian hidup, peramban menyimpan cookie dan pengenal acak milik Google Analytics dan
           Firebase (cookie bernama _ga dan _ga_ diikuti kode aplikasi, serta basis data Firebase di penyimpanan
