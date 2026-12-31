@@ -1,0 +1,176 @@
+import { act, render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { createMemoryRouter, RouterProvider } from 'react-router-dom'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import App from '../../App'
+import { pageRoutes } from '../../routes'
+import { semuaBacaan } from '../doa/bacaan'
+import { simpanDaftar, type Butir } from './daftar'
+
+const BACAAN = semuaBacaan[0]
+const DOA: Butir = { jenis: 'bacaan', id: BACAAN.id }
+const YASIN: Butir = { jenis: 'surah', nomor: 36 }
+const MULK: Butir = { jenis: 'surah', nomor: 67 }
+
+// Only the clock is faked: real timers keep findBy and userEvent working.
+function mulaiWaktu(jam: number) {
+  vi.useFakeTimers({ toFake: ['Date', 'setInterval', 'clearInterval'] })
+  vi.setSystemTime(new Date(2027, 0, 1, jam))
+}
+
+afterEach(() => {
+  vi.useRealTimers()
+  localStorage.clear()
+})
+
+function tampil() {
+  return render(<RouterProvider router={createMemoryRouter(pageRoutes, { initialEntries: ['/'] })} />)
+}
+
+const bagian = () => screen.getByRole('region', { name: 'Amalan saya' })
+const waktu = (nama: 'Pagi' | 'Petang') => within(bagian()).getByRole('button', { name: nama })
+const judul = () => within(bagian()).queryAllByRole('link').map((a) => a.textContent)
+const tombol = (nama: string) => within(bagian()).getByRole('button', { name: nama })
+const kotak = (nama: string) => within(bagian()).getByRole('checkbox', { name: `Sudah dibaca: ${nama}` })
+
+const isiDua = () => simpanDaftar({ pagi: [DOA, YASIN], petang: [MULK] })
+
+it('shows the morning list at 09:00', () => {
+  mulaiWaktu(9)
+  isiDua()
+  tampil()
+  expect(waktu('Pagi')).toHaveAttribute('aria-pressed', 'true')
+  expect(judul()).toEqual([BACAAN.judul, 'Surah Yasin'])
+  expect(within(bagian()).getByRole('link', { name: 'Surah Yasin' })).toHaveAttribute('href', '/quran/36')
+  expect(within(bagian()).getByRole('link', { name: BACAAN.judul })).toHaveAttribute('href', `/doa/${BACAAN.id}`)
+})
+
+it('shows the evening list at 16:00, and the tap of the user wins', async () => {
+  mulaiWaktu(16)
+  isiDua()
+  tampil()
+  expect(waktu('Petang')).toHaveAttribute('aria-pressed', 'true')
+  expect(judul()).toEqual(['Surah Al-Mulk'])
+  await userEvent.click(waktu('Pagi'))
+  expect(judul()).toEqual([BACAAN.judul, 'Surah Yasin'])
+})
+
+it('sits above the daily content', () => {
+  mulaiWaktu(9)
+  const { container } = tampil()
+  const urutan = [...container.querySelectorAll('.amalan, .konten, .pintasan')].map((e) => e.classList[0])
+  expect(urutan).toEqual(['amalan', 'konten', 'pintasan'])
+})
+
+it.each([
+  [9, 'Pagi', 'pagi'],
+  [16, 'Petang', 'petang'],
+])('says how to fill an empty list at %i:00', (jam, label, kata) => {
+  mulaiWaktu(jam)
+  tampil()
+  expect(
+    within(bagian()).getByText(`Belum ada amalan ${kata}. Buka doa atau surah, lalu pilih ${label} di 'Simpan ke amalan'.`),
+  ).toBeInTheDocument()
+  expect(within(bagian()).queryByRole('button', { name: 'Atur' })).not.toBeInTheDocument()
+  expect(within(bagian()).queryByText(/sudah dibaca hari ini/)).not.toBeInTheDocument()
+})
+
+describe('ticks', () => {
+  it('count what was read today, separately per list, and survive leaving the page', async () => {
+    mulaiWaktu(9)
+    simpanDaftar({ pagi: [DOA, YASIN], petang: [YASIN] })
+    const { unmount } = tampil()
+    expect(within(bagian()).getByText('0 dari 2 sudah dibaca hari ini')).toBeInTheDocument()
+    await userEvent.click(kotak('Surah Yasin'))
+    expect(kotak('Surah Yasin')).toBeChecked()
+    expect(within(bagian()).getByText('1 dari 2 sudah dibaca hari ini')).toBeInTheDocument()
+    await userEvent.click(waktu('Petang'))
+    expect(kotak('Surah Yasin')).not.toBeChecked()
+    unmount()
+    tampil()
+    expect(kotak('Surah Yasin')).toBeChecked()
+  })
+
+  it('clear when the date changes while the app is open', async () => {
+    mulaiWaktu(9)
+    isiDua()
+    tampil()
+    await userEvent.click(kotak('Surah Yasin'))
+    vi.setSystemTime(new Date(2027, 0, 2, 0, 1))
+    act(() => {
+      document.dispatchEvent(new Event('visibilitychange'))
+    })
+    expect(kotak('Surah Yasin')).not.toBeChecked()
+    expect(within(bagian()).getByText('0 dari 2 sudah dibaca hari ini')).toBeInTheDocument()
+  })
+})
+
+describe('arranging', () => {
+  it('moves items, disables the ends, and keeps focus on a usable button', async () => {
+    mulaiWaktu(9)
+    simpanDaftar({ pagi: [DOA, YASIN, MULK], petang: [] })
+    tampil()
+    await userEvent.click(tombol('Atur'))
+    expect(tombol(`Naikkan ${BACAAN.judul}`)).toBeDisabled()
+    expect(tombol('Turunkan Surah Al-Mulk')).toBeDisabled()
+    await userEvent.click(tombol('Naikkan Surah Al-Mulk'))
+    expect(judul()).toEqual([BACAAN.judul, 'Surah Al-Mulk', 'Surah Yasin'])
+    expect(tombol('Naikkan Surah Al-Mulk')).toHaveFocus()
+    await userEvent.click(tombol('Naikkan Surah Al-Mulk'))
+    expect(tombol('Turunkan Surah Al-Mulk')).toHaveFocus()
+    await userEvent.click(tombol('Selesai'))
+    expect(within(bagian()).queryByRole('button', { name: /^Lepas/ })).not.toBeInTheDocument()
+    expect(judul()).toEqual(['Surah Al-Mulk', BACAAN.judul, 'Surah Yasin'])
+  })
+
+  it('removes at once, forgets the tick, and ends with the empty sentence', async () => {
+    mulaiWaktu(9)
+    isiDua()
+    tampil()
+    await userEvent.click(kotak('Surah Yasin'))
+    await userEvent.click(tombol('Atur'))
+    await userEvent.click(tombol('Lepas Surah Yasin'))
+    expect(judul()).toEqual([BACAAN.judul])
+    expect(tombol(`Lepas ${BACAAN.judul}`)).toHaveFocus()
+    expect(within(bagian()).getByText('0 dari 1 sudah dibaca hari ini')).toBeInTheDocument()
+    expect(localStorage.getItem('aam:amalan:centang')).not.toContain('surah:36')
+    await userEvent.click(tombol(`Lepas ${BACAAN.judul}`))
+    expect(within(bagian()).getByText(/Belum ada amalan pagi/)).toBeInTheDocument()
+    expect(within(bagian()).getByRole('heading', { name: 'Amalan saya' })).toHaveFocus()
+  })
+
+  it('leaves edit mode when the other list is shown', async () => {
+    mulaiWaktu(9)
+    isiDua()
+    tampil()
+    await userEvent.click(tombol('Atur'))
+    await userEvent.click(waktu('Petang'))
+    expect(tombol('Atur')).toBeInTheDocument()
+  })
+})
+
+describe('coming back from a reading', () => {
+  it.each([
+    ['Surah Yasin', '#/quran/36'],
+    [BACAAN.judul, `#/doa/${BACAAN.id}`],
+  ])('returns to Beranda with %s focused, on the list it was opened from', async (nama, alamat) => {
+    mulaiWaktu(9)
+    simpanDaftar({ pagi: [], petang: [DOA, YASIN] })
+    window.location.hash = '#/'
+    render(<App />)
+    await userEvent.click(waktu('Petang'))
+    await userEvent.click(within(bagian()).getByRole('link', { name: nama }))
+    expect(window.location.hash).toBe(alamat)
+    const kembali = screen.getByRole('link', { name: 'Kembali' })
+    expect(kembali).toHaveAttribute('href', '#/')
+    await userEvent.click(kembali)
+    expect(waktu('Petang')).toHaveAttribute('aria-pressed', 'true')
+    expect(within(bagian()).getByRole('link', { name: nama })).toHaveFocus()
+  })
+
+  it('keeps the usual back target for a page opened any other way', () => {
+    window.location.hash = '#/quran/36'
+    render(<App />)
+    expect(screen.getByRole('link', { name: 'Kembali' })).toHaveAttribute('href', '#/quran')
+  })
+})

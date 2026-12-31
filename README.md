@@ -4,6 +4,8 @@ Aplikasi web (PWA) untuk pengikut @ayatayat_motivasi: konten harian dari akun, A
 
 Tema terang atau gelap mengikuti perangkat sampai pengguna menekan tombol Tema di kanan atas; pilihannya disimpan di perangkat (`aam:tema`, `src/lib/tema.ts`).
 
+Amalan saya: di Beranda, pengguna punya daftar Pagi dan Petang sendiri. Bacaan di menu Doa dan surah disimpan lewat "Simpan ke amalan", dibuka dengan satu ketukan, dan bisa dicentang sebagai sudah dibaca; centangnya berlaku untuk hari itu saja. Daftar ada di `aam:amalan`, centang di `aam:amalan:centang` (`src/features/amalan/`).
+
 Rancangan lengkap: `docs/superpowers/specs/2026-12-20-ayatmotivasi-pwa-design.md`.
 
 ## Kebutuhan
@@ -32,7 +34,7 @@ Sebelum commit: `npm test`, `npm run test:scripts`, `npm run lint`, dan `npm run
 
 ## Peta folder
 
-- `src/features/*`: satu folder per layar (beranda, quran, salat, kiblat, tasbih, doa, tentang, pwa), berisi komponen, logika, CSS, dan ujinya.
+- `src/features/*`: satu folder per layar atau fitur (beranda, amalan, quran, salat, kiblat, tasbih, doa, tentang, pwa), berisi komponen, logika, CSS, dan ujinya.
 - `src/lib`: logika dan teks yang dipakai lintas fitur (penyimpanan `localStorage`, tanggal, lokasi, baris kredit).
 - `src/styles`: `tokens.css` (warna, huruf, jarak) dan `base.css` (gaya bersama).
 - `src/ui`: komponen yang dipakai lintas fitur (ikon, tautan ke situs lain, pemilih lokasi, halaman tidak ditemukan dan halaman galat).

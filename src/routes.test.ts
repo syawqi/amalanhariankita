@@ -24,6 +24,14 @@ describe('indukRute', () => {
     expect(indukRute('/doa/uji-sholawat', [SHOLAWAT])).toBe('/doa?kelompok=sholawat')
   })
 
+  it.each(['/quran/36', '/doa/uji-sholawat'])('sends %s back to Beranda when it was opened from the daily list', (jalur) => {
+    expect(indukRute(jalur, [SHOLAWAT], { amalan: { waktu: 'pagi', kunci: 'surah:36' } })).toBe('/')
+  })
+
+  it('leaves the other pages alone for that origin', () => {
+    expect(indukRute('/kiblat', [SHOLAWAT], { amalan: { waktu: 'pagi', kunci: 'surah:36' } })).toBe('/salat')
+  })
+
   it('sends a reading nobody knows back to the Doa page without a tab', () => {
     expect(indukRute('/doa/tidak-ada', [SHOLAWAT])).toBe('/doa')
   })

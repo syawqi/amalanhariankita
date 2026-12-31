@@ -1,0 +1,104 @@
+/* The personal list on Beranda, and the save control on reading and surah pages. */
+
+.simpan-amalan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--jarak-2);
+  margin: 0 0 var(--jarak-4);
+}
+
+.surah-kepala .simpan-amalan {
+  justify-content: center;
+  margin: var(--jarak-3) 0 0;
+}
+
+.amalan {
+  margin-top: var(--jarak-4);
+}
+
+.amalan-kepala {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--jarak-3);
+  min-height: var(--target-sentuh);
+}
+
+.amalan h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.amalan-hitung,
+.amalan-kosong {
+  color: var(--warna-teks-redup);
+}
+
+.amalan-hitung {
+  margin: 0;
+}
+
+.amalan-kosong {
+  margin: var(--jarak-2) 0 0;
+}
+
+.amalan-waktu {
+  display: flex;
+  gap: var(--jarak-2);
+  margin-top: var(--jarak-2);
+}
+
+.amalan-daftar {
+  margin: var(--jarak-2) 0 0;
+}
+
+.amalan-daftar li {
+  display: flex;
+  align-items: center;
+  gap: var(--jarak-2);
+}
+
+.amalan-daftar a {
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+}
+
+.amalan-centang {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--target-sentuh);
+  height: var(--target-sentuh);
+  cursor: pointer;
+}
+
+.amalan-centang input {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  accent-color: var(--warna-aksen-teks);
+}
+
+.amalan-aksi {
+  display: flex;
+  flex: none;
+  gap: var(--jarak-1);
+}
+
+/* The list's shared row rules strip a button's border; these keep theirs. */
+.amalan-aksi .tombol-kecil {
+  width: var(--target-sentuh);
+  padding: 0;
+  border: 1px solid var(--warna-teks-redup);
+}
+
+/* A dashed, faded outline marks an end of the list without relying on colour alone. */
+.amalan-aksi .tombol-kecil:disabled {
+  border-style: dashed;
+  border-color: var(--warna-garis);
+  background: transparent;
+  color: var(--warna-teks-redup);
+}

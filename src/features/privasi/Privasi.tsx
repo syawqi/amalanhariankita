@@ -30,6 +30,8 @@ export function Privasi() {
           </li>
           <li>Nomor surah dan ayat terakhir yang Anda baca.</li>
           <li>Penanda ayat yang Anda buat.</li>
+          <li>Daftar amalan pagi dan petang yang Anda simpan.</li>
+          <li>Centang amalan yang sudah dibaca hari ini, beserta tanggalnya.</li>
           <li>Pilihan tampilan bacaan Qur&apos;an: tampilkan Latin, tampilkan terjemahan, dan ukuran huruf Arab.</li>
           <li>Hitungan tasbih untuk tiap bacaan beserta tanggalnya, dan bacaan tasbih terakhir yang Anda pakai.</li>
           <li>Tema terang atau gelap, bila Anda memilihnya sendiri.</li>
@@ -112,7 +114,7 @@ export function Privasi() {
 
       <section>
         <h2>Perubahan</h2>
-        <p>Berlaku sejak 30 Desember 2026.</p>
+        <p>Berlaku sejak 1 Januari 2027.</p>
         <p>Bila isinya berubah, kebijakan ini diperbarui di halaman ini dan tanggal di atas diganti.</p>
       </section>
 

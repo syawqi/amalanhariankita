@@ -1,4 +1,5 @@
 import type { RouteObject } from 'react-router-dom'
+import { asalAmalan } from './features/amalan/daftar'
 import { Arsip, ArsipKonten } from './features/beranda/Arsip'
 import { Beranda } from './features/beranda/Beranda'
 import { semuaBacaan, type Bacaan } from './features/doa/bacaan'
@@ -43,12 +44,14 @@ const INDUK_TETAP: Record<string, string | null> = {
   '/privasi': '/tentang',
 }
 
-/** Null on the five bottom-navigation pages, which have nothing above them. */
-export function indukRute(pathname: string, daftarDoa: Bacaan[] = semuaBacaan): string | null {
+/** Null on the five bottom-navigation pages, which have nothing above them. `state` is the router's link state. */
+export function indukRute(pathname: string, daftarDoa: Bacaan[] = semuaBacaan, state?: unknown): string | null {
   const jalur = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
   if (jalur in INDUK_TETAP) return INDUK_TETAP[jalur]
 
   const [, bagian, ...sisa] = jalur.split('/')
+  // A reading opened from the daily list on Beranda goes back to that list.
+  if (sisa.length === 1 && (bagian === 'quran' || bagian === 'doa') && asalAmalan(state)) return '/'
   if (sisa.length === 1 && bagian === 'quran') return '/quran'
   if (sisa.length === 1 && bagian === 'doa') {
     const bacaan = daftarDoa.find((b) => b.id === sisa[0])

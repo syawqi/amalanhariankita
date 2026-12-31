@@ -4,6 +4,7 @@ import { KREDIT_TEKS_KEMENAG } from '../../lib/kredit'
 import { Ikon } from '../../ui/Ikon'
 import { TautanLuar } from '../../ui/TautanLuar'
 import { TidakDitemukan } from '../../ui/TidakDitemukan'
+import { SimpanAmalan } from '../amalan/SimpanAmalan'
 import { jumlahBagianAwal, KELOMPOK, semuaBacaan, type Bacaan, type Bagian } from './bacaan'
 import './doa.css'
 
@@ -116,6 +117,7 @@ export function BacaanDoa({ daftar = semuaBacaan }: { daftar?: Bacaan[] }) {
     <div className="doa">
       <p className="doa-jenis">{kelompok}</p>
       <h1>{bacaan.judul}</h1>
+      <SimpanAmalan butir={{ jenis: 'bacaan', id: bacaan.id }} />
       {/* Keyed by id so the expanded state does not carry over to another reading. */}
       <IsiBacaan key={bacaan.id} bacaan={bacaan} />
       {bacaan.tasbih && (

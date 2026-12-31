@@ -45,6 +45,8 @@ describe('what stays on the device', () => {
     /menutup ajakan memasang aplikasi/,
     /surah yang pernah Anda buka/,
     /berkas aplikasi/i,
+    /daftar amalan pagi dan petang yang Anda simpan/i,
+    /centang amalan yang sudah dibaca hari ini/i,
   ])('names %s', (frasa) => {
     tampil()
     expect(within(bagian('Yang disimpan di perangkat Anda')).getByText(frasa)).toBeInTheDocument()
@@ -94,7 +96,7 @@ describe('what connects to the internet', () => {
 
 it('states the policy date and where changes appear', () => {
   tampil()
-  expect(within(bagian('Perubahan')).getByText(/Berlaku sejak 30 Desember 2026/)).toBeInTheDocument()
+  expect(within(bagian('Perubahan')).getByText(/Berlaku sejak 1 Januari 2027/)).toBeInTheDocument()
   expect(within(bagian('Perubahan')).getByText(/diperbarui di halaman ini/)).toBeInTheDocument()
 })
 

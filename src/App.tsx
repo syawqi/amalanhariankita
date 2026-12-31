@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { createHashRouter, Link, NavLink, Outlet, RouterProvider, useLocation } from 'react-router-dom'
+import { asalAmalan } from './features/amalan/daftar'
 import { Pasang } from './features/pwa/Pasang'
 import { VersiBaru } from './features/pwa/VersiBaru'
 import { indukRute, pageRoutes } from './routes'
@@ -24,11 +25,12 @@ function lewatiKeIsi(event: MouseEvent<HTMLAnchorElement>) {
 }
 
 function Layout() {
-  const { pathname, search } = useLocation()
+  const { pathname, search, state } = useLocation()
 
   // Every page has one h1, so the shell names the tab after it. On a route change (not the first
   // load) a new page starts at the top and focus moves to its h1, so a screen reader hears the new
-  // page. A link that names an ayah (?ayat=) is left to the reader, which scrolls and focuses itself.
+  // page. A link that names an ayah (?ayat=) is left to the reader, which scrolls and focuses itself;
+  // a return to the daily list is left to the list in the same way.
   const jalurTerakhir = useRef<string | null>(null)
   useEffect(() => {
     const judul = document.querySelector<HTMLHeadingElement>('#isi h1')
@@ -38,16 +40,17 @@ function Layout() {
     const awal = jalurTerakhir.current === null
     if (jalurTerakhir.current === pathname) return
     jalurTerakhir.current = pathname
-    if (awal || new URLSearchParams(search).has('ayat')) return
+    if (awal || new URLSearchParams(search).has('ayat') || (pathname === '/' && asalAmalan(state))) return
     document.documentElement.scrollTop = 0
     if (judul) {
       // Headings are not focusable by default; -1 keeps it out of the Tab order.
       if (!judul.hasAttribute('tabindex')) judul.tabIndex = -1
       judul.focus({ preventScroll: true })
     }
-  }, [pathname, search])
+  }, [pathname, search, state])
 
-  const induk = indukRute(pathname)
+  const induk = indukRute(pathname, undefined, state)
+  const asal = asalAmalan(state)
 
   return (
     <>
@@ -57,7 +60,7 @@ function Layout() {
       <VersiBaru />
       <header className="kepala-aplikasi">
         {induk !== null && (
-          <Link to={induk} className="kontrol-kepala tombol-kembali">
+          <Link to={induk} state={induk === '/' && asal ? { amalan: asal } : undefined} className="kontrol-kepala tombol-kembali">
             <Ikon nama="kembali" ukuran={20} />
             <span className="hanya-pembaca-layar">Kembali</span>
           </Link>

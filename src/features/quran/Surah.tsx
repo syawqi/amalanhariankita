@@ -4,6 +4,7 @@ import { KREDIT_AUDIO, KREDIT_TEKS_KEMENAG } from '../../lib/kredit'
 import { useTersimpan } from '../../lib/store'
 import { Ikon } from '../../ui/Ikon'
 import { TidakDitemukan } from '../../ui/TidakDitemukan'
+import { SimpanAmalan } from '../amalan/SimpanAmalan'
 import { Ayat } from './Ayat'
 import { lupakanGagalAudio, useAudioGagal } from './audio'
 import { ambilSurah, daftarSurah, JUMLAH_SURAH, type SurahFile, type SurahMeta } from './data'
@@ -226,6 +227,7 @@ function BacaSurah({ meta }: { meta: SurahMeta }) {
         <p className="surah-ket">
           {meta.arti} · {meta.ayat} ayat · {meta.tempat}
         </p>
+        <SimpanAmalan butir={{ jenis: 'surah', nomor: meta.id }} />
       </header>
 
       {muatan.status === 'memuat' && (

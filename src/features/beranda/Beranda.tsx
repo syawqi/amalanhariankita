@@ -4,6 +4,7 @@ import { useLokasi, type Lokasi } from '../../lib/lokasi'
 import { useHariIni, useSekarang } from '../../lib/tanggal'
 import { Ikon } from '../../ui/Ikon'
 import { TautanLuar } from '../../ui/TautanLuar'
+import { AmalanSaya } from '../amalan/AmalanSaya'
 import { LanjutkanMembaca } from '../quran/LanjutkanMembaca'
 import { jadwalHari, NAMA_WAKTU, singkatanZona } from '../salat/hari'
 import { formatJam } from '../salat/hitung'
@@ -66,34 +67,27 @@ function Pintasan() {
 export function Beranda() {
   const hariIni = useHariIni()
   const konten = kontenHariIni(semuaKonten, hariIni)
+  const untukHariIni = konten === null || konten.tanggal === hariIni
 
   return (
     <div className="beranda">
+      <h1>{untukHariIni ? 'Hari ini' : `Konten ${formatTanggal(konten.tanggal)}`}</h1>
+      <p className="beranda-keterangan">
+        {untukHariIni ? formatTanggal(hariIni, true) : 'Belum ada konten baru untuk hari ini. Ini konten terakhir.'}
+      </p>
+      <AmalanSaya hariIni={hariIni} />
       {konten === null ? (
-        <>
-          <h1>Hari ini</h1>
-          <p className="beranda-keterangan">{formatTanggal(hariIni, true)}</p>
-          <div className="beranda-kosong">
-            <p>Belum ada konten harian di aplikasi ini.</p>
-            <Link to="/quran" className="dengan-ikon">
-              <Ikon nama="quran" ukuran={20} />
-              Baca Al-Qur'an
-            </Link>
-          </div>
-        </>
-      ) : konten.tanggal === hariIni ? (
-        <>
-          <h1>Hari ini</h1>
-          <p className="beranda-keterangan">{formatTanggal(hariIni, true)}</p>
-          <KontenHarian konten={konten} />
-          <KontenLain konten={konten} kapan="hari ini" />
-        </>
+        <div className="beranda-kosong">
+          <p>Belum ada konten harian di aplikasi ini.</p>
+          <Link to="/quran" className="dengan-ikon">
+            <Ikon nama="quran" ukuran={20} />
+            Baca Al-Qur'an
+          </Link>
+        </div>
       ) : (
         <>
-          <h1>Konten {formatTanggal(konten.tanggal)}</h1>
-          <p className="beranda-keterangan">Belum ada konten baru untuk hari ini. Ini konten terakhir.</p>
           <KontenHarian konten={konten} />
-          <KontenLain konten={konten} kapan="tanggal ini" />
+          <KontenLain konten={konten} kapan={untukHariIni ? 'hari ini' : 'tanggal ini'} />
         </>
       )}
       <Pintasan />
