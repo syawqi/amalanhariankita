@@ -2,7 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { gabungKonten, ubahKartu, ubahReel } from './build-konten.mjs';
+import { gabungKonten, ubahKartu, ubahKartuAyat, ubahReel } from './build-konten.mjs';
+
+const daftarSurah = JSON.parse(readFileSync('src/data/surah.json', 'utf8'));
 
 const konten = JSON.parse(readFileSync('src/data/konten.json', 'utf8'));
 const folderKonten = process.env.KONTEN;
@@ -119,4 +121,38 @@ test('the doa of Nabi Sulaiman is a doa and the Abu Daud doa of 30 Nov is a doa'
 
 test('a card without a dated file name is rejected', () => {
   assert.throws(() => ubahKartu({ ...kartuContoh, file: 'kartu-tanpa-tanggal' }), /tanggal/);
+});
+
+test('a reel reciting part of an ayah shows that ayah whole, without "(potongan)" in its source', () => {
+  const reel = { sumber: 'QS Al-Baqarah : 286 (potongan)', audio: [['audio/002286-potongan.mp3', 1]] };
+  const butir = ubahReel('2027-01-12-al-baqarah-286.json', reel, surah);
+  assert.equal(butir.arab, surah(2).a[285].trim());
+  assert.equal(butir.sumber, 'QS Al-Baqarah : 286');
+});
+
+test('a Qur\'an card read by reference takes its text from Kemenag data and carries no address', () => {
+  const kartu = { file: '2027-01-08-al-jumuah-10', label: '-', sumber: 'Al-Jumu\u2018ah : 10', arab: 'x', latin: 'x', terjemah: 'x', url: 'https://quran.nu.or.id/al-jumuah/10' };
+  const butir = ubahKartuAyat(kartu, surah, daftarSurah);
+  const a = surah(62);
+  assert.deepEqual(
+    [butir.tanggal, butir.jenis, butir.arab, butir.latin, butir.terjemah, butir.sumber, 'url' in butir],
+    ['2027-01-08', 'ayat', a.a[9].trim(), a.l[9].trim(), a.t[9].trim(), 'QS Al-Jumu\u2018ah : 10', false],
+  );
+  const rentang = ubahKartuAyat({ ...kartu, sumber: 'Al-Baqarah : 152\u2013153' }, surah, daftarSurah);
+  assert.equal(rentang.arab, `${surah(2).a[151].trim()} ${surah(2).a[152].trim()}`);
+});
+
+test('a card by reference with an unknown surah, a non-ayat label or a missing ayah is rejected', () => {
+  const kartu = { file: '2027-01-08-x', label: '-', sumber: 'Al-Jumu\u2018ah : 10' };
+  assert.throws(() => ubahKartuAyat({ ...kartu, sumber: 'Al-Entah : 1' }, surah, daftarSurah), /nama surah tidak dikenal/);
+  assert.throws(() => ubahKartuAyat({ ...kartu, label: 'HADIS' }, surah, daftarSurah), /kartu ayat butuh/);
+  assert.throws(() => ubahKartuAyat({ ...kartu, sumber: 'Al-Jumu\u2018ah : 12' }, surah, daftarSurah), /62:12/);
+});
+
+test('January 2027 is filled: Friday cards and reels, all from Kemenag data', () => {
+  const januari = konten.filter((k) => k.tanggal.startsWith('2027-01'));
+  assert.equal(januari.length, 18);
+  assert.ok(januari.every((k) => k.jenis === 'ayat' && !('url' in k) && k.sumber.startsWith('QS ') && !k.sumber.includes('potongan')));
+  assert.equal(konten.find((k) => k.tanggal === '2027-01-01').arab, surah(25).a[61].trim());
+  assert.equal(konten.at(-1).tanggal, '2027-01-31');
 });
