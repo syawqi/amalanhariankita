@@ -13,8 +13,11 @@
   margin: var(--jarak-3) 0 0;
 }
 
+/* A hairline closes the list, so the daily content below reads as a separate part. */
 .amalan {
   margin-top: var(--jarak-4);
+  padding-bottom: var(--jarak-5);
+  border-bottom: 1px solid var(--warna-garis);
 }
 
 .amalan-kepala {
