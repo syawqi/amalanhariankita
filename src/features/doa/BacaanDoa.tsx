@@ -1,19 +1,22 @@
 import { useEffect, useRef, useState, type Ref } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import { KREDIT_TEKS_KEMENAG } from '../../lib/kredit'
 import { Ikon } from '../../ui/Ikon'
 import { TautanLuar } from '../../ui/TautanLuar'
 import { TidakDitemukan } from '../../ui/TidakDitemukan'
+import { asalAmalan } from '../amalan/daftar'
 import { SimpanAmalan } from '../amalan/SimpanAmalan'
 import { jumlahBagianAwal, KELOMPOK, semuaBacaan, type Bacaan, type Bagian } from './bacaan'
 import './doa.css'
 
 
-function KembaliKeDaftar({ ke }: { ke: string }) {
+/** A reading opened from the daily list ends with the way back to it; any other, with its tab of the Doa page. */
+function KembaliKeDaftar({ kelompok }: { kelompok: string }) {
+  const asal = asalAmalan(useLocation().state)
   return (
-    <Link to={ke} className="dengan-ikon doa-kembali">
+    <Link to={asal ? '/' : `/doa?kelompok=${kelompok}`} state={asal ? { amalan: asal } : undefined} className="dengan-ikon doa-kembali">
       <Ikon nama="kembali" ukuran={20} />
-      Kembali ke daftar
+      {asal ? 'Kembali ke amalan saya' : 'Kembali ke daftar'}
     </Link>
   )
 }
@@ -129,7 +132,7 @@ export function BacaanDoa({ daftar = semuaBacaan }: { daftar?: Bacaan[] }) {
         </p>
       )}
       <Sumber bacaan={bacaan} />
-      <KembaliKeDaftar ke={`/doa?kelompok=${bacaan.kelompok}`} />
+      <KembaliKeDaftar kelompok={bacaan.kelompok} />
     </div>
   )
 }

@@ -5,12 +5,14 @@ import {
   bacaCentang,
   bacaDaftar,
   kunciButir,
+  centangKosong,
   lepasButir,
   lepasCentang,
+  lepasDariAmalan,
   pindahButir,
   simpanCentang,
   simpanDaftar,
-  ubahButir,
+  tambahButir,
   ubahCentang,
   waktuAwal,
   type Amalan,
@@ -71,11 +73,19 @@ describe('saved list', () => {
 
 describe('changing a list', () => {
   it('adds at the end of one list and leaves the other alone', () => {
-    expect(ubahButir({ pagi: [A], petang: [C] }, 'pagi', B)).toEqual({ pagi: [A, B], petang: [C] })
+    expect(tambahButir({ pagi: [A], petang: [C] }, 'pagi', B)).toEqual({ pagi: [A, B], petang: [C] })
   })
 
-  it('takes an item out when it is already in that list', () => {
-    expect(ubahButir({ pagi: [A, B], petang: [A] }, 'pagi', A)).toEqual({ pagi: [B], petang: [A] })
+  it('takes an item and its tick out of one list together', () => {
+    const centang = { tanggal: '2027-01-01', pagi: [kunciButir(A)], petang: [kunciButir(A)] }
+    expect(lepasDariAmalan({ pagi: [A, B], petang: [A] }, centang, 'pagi', kunciButir(A))).toEqual({
+      daftar: { pagi: [B], petang: [A] },
+      centang: { tanggal: '2027-01-01', pagi: [], petang: [kunciButir(A)] },
+    })
+  })
+
+  it('has one shape for a day without ticks', () => {
+    expect(centangKosong('2027-01-01')).toEqual({ tanggal: '2027-01-01', pagi: [], petang: [] })
   })
 
   it('moves an item one place', () => {

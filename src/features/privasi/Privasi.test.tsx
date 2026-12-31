@@ -58,6 +58,7 @@ describe('what stays on the device', () => {
     expect(within(isi).queryByText(/Android/)).not.toBeInTheDocument()
     expect(within(isi).getByText(/hapus data situs amalanhariankita\.web\.app/)).toBeInTheDocument()
     expect(within(isi).getByText(/tombol Ulang di Tasbih/)).toBeInTheDocument()
+    expect(within(isi).getByText(/tombol Lepas di Amalan saya, atau tombol Pagi dan Petang/)).toBeInTheDocument()
     expect(within(isi).getByText(/Tidak ada tombol untuk menghapus semuanya sekaligus/)).toBeInTheDocument()
   })
 })

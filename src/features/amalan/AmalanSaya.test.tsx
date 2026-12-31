@@ -1,4 +1,4 @@
-import { act, render, screen, within } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -123,6 +123,19 @@ describe('arranging', () => {
     expect(judul()).toEqual(['Surah Al-Mulk', BACAAN.judul, 'Surah Yasin'])
   })
 
+  it('announces the new position after a move', async () => {
+    mulaiWaktu(9)
+    simpanDaftar({ pagi: [DOA, YASIN, MULK], petang: [] })
+    tampil()
+    await userEvent.click(tombol('Atur'))
+    const kabar = within(bagian()).getByRole('status')
+    expect(kabar).toBeEmptyDOMElement()
+    await userEvent.click(tombol('Naikkan Surah Al-Mulk'))
+    expect(kabar).toHaveTextContent('Surah Al-Mulk sekarang urutan 2 dari 3')
+    await userEvent.click(tombol('Turunkan Surah Al-Mulk'))
+    expect(kabar).toHaveTextContent('Surah Al-Mulk sekarang urutan 3 dari 3')
+  })
+
   it('removes at once, forgets the tick, and ends with the empty sentence', async () => {
     mulaiWaktu(9)
     isiDua()
@@ -160,12 +173,61 @@ describe('coming back from a reading', () => {
     render(<App />)
     await userEvent.click(waktu('Petang'))
     await userEvent.click(within(bagian()).getByRole('link', { name: nama }))
-    expect(window.location.hash).toBe(alamat)
-    const kembali = screen.getByRole('link', { name: 'Kembali' })
+    await waitFor(() => expect(window.location.hash).toBe(alamat))
+    const kembali = await screen.findByRole('link', { name: 'Kembali' })
     expect(kembali).toHaveAttribute('href', '#/')
     await userEvent.click(kembali)
     expect(waktu('Petang')).toHaveAttribute('aria-pressed', 'true')
     expect(within(bagian()).getByRole('link', { name: nama })).toHaveFocus()
+  })
+
+  async function bukaDariPetang(nama: string, alamat: string) {
+    mulaiWaktu(9)
+    simpanDaftar({ pagi: [], petang: [DOA, YASIN] })
+    window.location.hash = '#/'
+    render(<App />)
+    await userEvent.click(waktu('Petang'))
+    await userEvent.click(within(bagian()).getByRole('link', { name: nama }))
+    await waitFor(() => expect(window.location.hash).toBe(alamat))
+    await screen.findByRole('link', { name: 'Kembali' })
+  }
+
+  it.each([
+    ['Surah Yasin', '#/quran/36'],
+    [BACAAN.judul, `#/doa/${BACAAN.id}`],
+  ])('returns from the link at the end of %s the same way as the header', async (nama, alamat) => {
+    await bukaDariPetang(nama, alamat)
+    const tautan = await screen.findByRole('link', { name: 'Kembali ke amalan saya' })
+    expect(tautan).toHaveAttribute('href', '#/')
+    await userEvent.click(tautan)
+    expect(waktu('Petang')).toHaveAttribute('aria-pressed', 'true')
+    expect(within(bagian()).getByRole('link', { name: nama })).toHaveFocus()
+  })
+
+  it.each([
+    ['Surah Yasin', '#/quran/36'],
+    [BACAAN.judul, `#/doa/${BACAAN.id}`],
+  ])('returns with the browser Back button to the list and row of %s, once', async (nama, alamat) => {
+    await bukaDariPetang(nama, alamat)
+    act(() => window.history.back())
+    await waitFor(() => expect(within(bagian()).getByRole('link', { name: nama })).toHaveFocus())
+    expect(waktu('Petang')).toHaveAttribute('aria-pressed', 'true')
+    await waitFor(() => expect(window.history.state?.usr ?? null).toBeNull())
+    expect(window.location.hash).toBe('#/')
+    expect(localStorage.length).toBe(1)
+    expect(sessionStorage.length).toBe(0)
+  })
+
+  it('leaves the end of a page as it was when opened any other way', () => {
+    window.location.hash = `#/doa/${BACAAN.id}`
+    const { unmount } = render(<App />)
+    expect(screen.getByRole('link', { name: 'Kembali ke daftar' })).toHaveAttribute('href', `#/doa?kelompok=${BACAAN.kelompok}`)
+    expect(screen.queryByRole('link', { name: 'Kembali ke amalan saya' })).not.toBeInTheDocument()
+    unmount()
+    window.location.hash = '#/quran/36'
+    render(<App />)
+    expect(screen.getByRole('link', { name: 'Daftar surah' })).toHaveAttribute('href', '#/quran')
+    expect(screen.queryByRole('link', { name: 'Kembali ke amalan saya' })).not.toBeInTheDocument()
   })
 
   it('keeps the usual back target for a page opened any other way', () => {

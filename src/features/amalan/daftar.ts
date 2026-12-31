@@ -61,9 +61,7 @@ export function lepasButir(daftar: Amalan, waktu: Waktu, kunci: string): Amalan 
   return { ...daftar, [waktu]: daftar[waktu].filter((b) => kunciButir(b) !== kunci) }
 }
 
-export function ubahButir(daftar: Amalan, waktu: Waktu, butir: Butir): Amalan {
-  const kunci = kunciButir(butir)
-  if (daftar[waktu].some((b) => kunciButir(b) === kunci)) return lepasButir(daftar, waktu, kunci)
+export function tambahButir(daftar: Amalan, waktu: Waktu, butir: Butir): Amalan {
   return { ...daftar, [waktu]: [...daftar[waktu], butir] }
 }
 
@@ -76,11 +74,15 @@ export function pindahButir(daftar: Amalan, waktu: Waktu, kunci: string, arah: -
   return { ...daftar, [waktu]: isi }
 }
 
+export function centangKosong(hariIni: string): Centang {
+  return { tanggal: hariIni, pagi: [], petang: [] }
+}
+
 /** Ticks of any other date read as none, so the list starts clean each day. */
 export function bacaCentang(hariIni: string): Centang {
   const { tanggal, pagi, petang } = objek(baca<unknown>(KUNCI_CENTANG, null))
   const teks = (x: unknown) => larik(x).filter((k): k is string => typeof k === 'string')
-  if (tanggal !== hariIni) return { tanggal: hariIni, pagi: [], petang: [] }
+  if (tanggal !== hariIni) return centangKosong(hariIni)
   return { tanggal: hariIni, pagi: teks(pagi), petang: teks(petang) }
 }
 
@@ -95,6 +97,11 @@ export function lepasCentang(centang: Centang, waktu: Waktu, kunci: string): Cen
 export function ubahCentang(centang: Centang, waktu: Waktu, kunci: string): Centang {
   if (centang[waktu].includes(kunci)) return lepasCentang(centang, waktu, kunci)
   return { ...centang, [waktu]: [...centang[waktu], kunci] }
+}
+
+/** An item leaves a list together with its tick there. */
+export function lepasDariAmalan(daftar: Amalan, centang: Centang, waktu: Waktu, kunci: string): { daftar: Amalan; centang: Centang } {
+  return { daftar: lepasButir(daftar, waktu, kunci), centang: lepasCentang(centang, waktu, kunci) }
 }
 
 export function waktuAwal(jam: number): Waktu {

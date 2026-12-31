@@ -4,11 +4,12 @@ import {
   bacaCentang,
   bacaDaftar,
   kunciButir,
-  lepasCentang,
+  lepasDariAmalan,
   simpanCentang,
   simpanDaftar,
-  ubahButir,
+  tambahButir,
   WAKTU,
+  type Amalan,
   type Butir,
   type Waktu,
 } from './daftar'
@@ -21,10 +22,16 @@ export function SimpanAmalan({ butir }: { butir: Butir }) {
   const tersimpan = (isi: Butir[]) => isi.some((b) => kunciButir(b) === kunci)
 
   function ubah(waktu: Waktu) {
-    const baru = ubahButir(daftar, waktu, butir)
+    let baru: Amalan
+    if (tersimpan(daftar[waktu])) {
+      const hasil = lepasDariAmalan(daftar, bacaCentang(tanggalLokal(new Date())), waktu, kunci)
+      simpanCentang(hasil.centang)
+      baru = hasil.daftar
+    } else {
+      baru = tambahButir(daftar, waktu, butir)
+    }
     setDaftar(baru)
     simpanDaftar(baru)
-    if (!tersimpan(baru[waktu])) simpanCentang(lepasCentang(bacaCentang(tanggalLokal(new Date())), waktu, kunci))
   }
 
   return (

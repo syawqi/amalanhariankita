@@ -48,7 +48,8 @@ export function Privasi() {
         </p>
         <p>
           Sebagian bisa dihapus dari dalam aplikasi: tombol Ulang di Tasbih mengembalikan hitungan satu bacaan ke nol,
-          dan tombol Bookmark di ayat mencabut penandanya. Tidak ada tombol untuk menghapus semuanya sekaligus.
+          tombol Bookmark di ayat mencabut penandanya, dan tombol Lepas di Amalan saya, atau tombol Pagi dan Petang di halaman
+          bacaan, mengeluarkan bacaan dari daftar. Tidak ada tombol untuk menghapus semuanya sekaligus.
         </p>
       </section>
 

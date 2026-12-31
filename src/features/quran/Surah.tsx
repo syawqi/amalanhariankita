@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
-import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import { KREDIT_AUDIO, KREDIT_TEKS_KEMENAG } from '../../lib/kredit'
 import { useTersimpan } from '../../lib/store'
 import { Ikon } from '../../ui/Ikon'
 import { TidakDitemukan } from '../../ui/TidakDitemukan'
+import { asalAmalan } from '../amalan/daftar'
 import { SimpanAmalan } from '../amalan/SimpanAmalan'
 import { Ayat } from './Ayat'
 import { lupakanGagalAudio, useAudioGagal } from './audio'
@@ -158,6 +159,7 @@ function BacaSurah({ meta }: { meta: SurahMeta }) {
     }
   }, [muatan.status, meta.id])
 
+  const asal = asalAmalan(useLocation().state)
   const sebelum = daftarSurah[meta.id - 2]
   const sesudah = daftarSurah[meta.id]
 
@@ -273,6 +275,12 @@ function BacaSurah({ meta }: { meta: SurahMeta }) {
       )}
 
       <nav className="surah-lain" aria-label="Surah lain">
+        {asal && (
+          <Link to="/" state={{ amalan: asal }} className="surah-lain-daftar dengan-ikon">
+            <Ikon nama="kembali" ukuran={20} />
+            Kembali ke amalan saya
+          </Link>
+        )}
         {sebelum && <Link to={`/quran/${sebelum.id}`}>Sebelumnya: {sebelum.nama}</Link>}
         {sesudah && <Link to={`/quran/${sesudah.id}`} className="surah-lain-berikut">Berikutnya: {sesudah.nama}</Link>}
         <Link to="/quran" className="surah-lain-daftar dengan-ikon">
