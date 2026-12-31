@@ -76,9 +76,11 @@ describe('stays off', () => {
     expect(sdk.logEvent).not.toHaveBeenCalled()
   })
 
-  it('ships with an empty config, so the app as committed sends nothing', async () => {
+  it('the committed config is the owner\'s web app for this project', async () => {
     const { konfigFirebase } = await vi.importActual<typeof import('./firebase-konfig')>('./firebase-konfig')
-    expect(konfigFirebase).toEqual({ apiKey: '', authDomain: '', projectId: '', appId: '', measurementId: '' })
+    expect(konfigFirebase.projectId).toBe('amalanhariankita')
+    expect(konfigFirebase.measurementId).toMatch(/^G-[A-Z0-9]+$/)
+    expect(konfigFirebase.appId).toMatch(/^1:\d+:web:[0-9a-f]+$/)
   })
 })
 
