@@ -22,13 +22,15 @@ export function SimpanAmalan({ butir }: { butir: Butir }) {
   const tersimpan = (isi: Butir[]) => isi.some((b) => kunciButir(b) === kunci)
 
   function ubah(waktu: Waktu) {
+    // Read again at each tap: the list on Beranda, or a tap just before this one, may have changed it.
+    const kini = bacaDaftar()
     let baru: Amalan
-    if (tersimpan(daftar[waktu])) {
-      const hasil = lepasDariAmalan(daftar, bacaCentang(tanggalLokal(new Date())), waktu, kunci)
+    if (tersimpan(kini[waktu])) {
+      const hasil = lepasDariAmalan(kini, bacaCentang(tanggalLokal(new Date())), waktu, kunci)
       simpanCentang(hasil.centang)
       baru = hasil.daftar
     } else {
-      baru = tambahButir(daftar, waktu, butir)
+      baru = tambahButir(kini, waktu, butir)
     }
     setDaftar(baru)
     simpanDaftar(baru)

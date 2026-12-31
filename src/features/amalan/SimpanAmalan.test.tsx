@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
@@ -62,4 +62,13 @@ it('drops the tick of the list an item is removed from', async () => {
   tampil(`/doa/${ID}`)
   await userEvent.click(tombol('Pagi'))
   expect(bacaCentang(hariIni)).toEqual({ tanggal: hariIni, pagi: [], petang: [`bacaan:${ID}`] })
+})
+
+it('keeps both lists when Pagi and Petang are tapped before the screen redraws', () => {
+  tampil(`/doa/${ID}`)
+  const [pagi, petang] = [tombol('Pagi'), tombol('Petang')]
+  fireEvent.click(pagi)
+  fireEvent.click(petang)
+  const butir = { jenis: 'bacaan', id: ID }
+  expect(bacaDaftar()).toEqual({ pagi: [butir], petang: [butir] })
 })
