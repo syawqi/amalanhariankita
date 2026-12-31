@@ -1,6 +1,6 @@
 import { konfigFirebase } from './firebase-konfig'
 import { NAMA_APLIKASI } from './nama'
-import { baca, tulis } from './store'
+import { AWALAN, baca, tulis } from './store'
 
 type Waktu = 'pagi' | 'petang'
 
@@ -102,13 +102,25 @@ export function catat<N extends keyof ParamKejadian>(
   }
 }
 
-export function aturAnalitik(hidup: boolean): void {
-  dimatikan = !hidup
-  tulis(KUNCI, hidup ? 'hidup' : 'mati')
+function terapkan(hidup: boolean) {
   if (!hidup) antrean = []
   try {
     aturPengumpulan?.(hidup)
   } catch {
-    // The switch above already stops the app's own events.
+    // The switch itself already stops the app's own events.
   }
 }
+
+export function aturAnalitik(hidup: boolean): void {
+  dimatikan = !hidup
+  tulis(KUNCI, hidup ? 'hidup' : 'mati')
+  terapkan(hidup)
+}
+
+// The SDK also records on its own, so a tab that already loaded it must hear about the switch.
+window.addEventListener('storage', (e) => {
+  if (e.key !== AWALAN + KUNCI) return
+  // The other tab's choice is the newer one.
+  dimatikan = false
+  terapkan(analitikHidup())
+})

@@ -7,14 +7,19 @@ const sdk = vi.hoisted(() => ({
   setAnalyticsCollectionEnabled: vi.fn(),
 }))
 
+// Kept in a variable so the test that breaks the import can put it back.
+const tiruan = vi.hoisted(() => ({
+  analytics: () => ({
+    initializeAnalytics: sdk.initializeAnalytics,
+    isSupported: sdk.isSupported,
+    logEvent: sdk.logEvent,
+    setAnalyticsCollectionEnabled: sdk.setAnalyticsCollectionEnabled,
+  }),
+}))
+
 vi.mock('./firebase-konfig', () => ({ konfigFirebase: sdk.konfig }))
 vi.mock('firebase/app', () => ({ initializeApp: sdk.initializeApp }))
-vi.mock('firebase/analytics', () => ({
-  initializeAnalytics: sdk.initializeAnalytics,
-  isSupported: sdk.isSupported,
-  logEvent: sdk.logEvent,
-  setAnalyticsCollectionEnabled: sdk.setAnalyticsCollectionEnabled,
-}))
+vi.mock('firebase/analytics', tiruan.analytics)
 
 const KONFIG = {
   apiKey: 'kunci-uji',
@@ -162,6 +167,22 @@ describe('loading', () => {
     expect(sdk.logEvent).not.toHaveBeenCalled()
   })
 
+  it('stays silent, without throwing, when the SDK cannot be downloaded', async () => {
+    vi.doMock('firebase/analytics', () => {
+      throw new Error('luring')
+    })
+    onTestFinished(() => {
+      vi.doMock('firebase/analytics', tiruan.analytics)
+    })
+    const { catat } = await muatModul()
+    catat('pasang_aplikasi')
+    await jalankanSenggang()
+    expect(() => catat('putar_ayat')).not.toThrow()
+    expect(senggang).toHaveLength(0)
+    expect(sdk.initializeApp).not.toHaveBeenCalled()
+    expect(sdk.logEvent).not.toHaveBeenCalled()
+  })
+
   it('does not throw when sending fails', async () => {
     sdk.logEvent.mockImplementation(() => {
       throw new Error('gagal')
@@ -206,6 +227,59 @@ describe('the switch', () => {
     aturAnalitik(false)
     await jalankanSenggang()
     expect(sdk.initializeApp).not.toHaveBeenCalled()
+    aturAnalitik(true)
+    catat('putar_ayat')
+    await jalankanSenggang()
+    expect(terkirim()).toEqual([['putar_ayat', undefined]])
+  })
+
+  it('starts nothing when turned off while the browser check is still pending', async () => {
+    let jawab: (didukung: boolean) => void = () => {}
+    sdk.isSupported.mockReturnValue(new Promise<boolean>((selesai) => (jawab = selesai)))
+    const { catat, aturAnalitik } = await muatModul()
+    catat('pasang_aplikasi')
+    await jalankanSenggang()
+    await vi.waitFor(() => expect(sdk.isSupported).toHaveBeenCalled())
+    aturAnalitik(false)
+    jawab(true)
+    await new Promise((selesai) => setTimeout(selesai))
+    expect(sdk.initializeApp).not.toHaveBeenCalled()
+    expect(sdk.initializeAnalytics).not.toHaveBeenCalled()
+    expect(sdk.logEvent).not.toHaveBeenCalled()
+  })
+
+  it('follows the switch being turned off and on in another tab', async () => {
+    const tabLain = (nilai: string) => {
+      localStorage.setItem('aam:analitik', JSON.stringify(nilai))
+      window.dispatchEvent(new StorageEvent('storage', { key: 'aam:analitik' }))
+    }
+    const { catat } = await muatModul()
+    catat('pasang_aplikasi')
+    await jalankanSenggang()
+    tabLain('mati')
+    expect(sdk.setAnalyticsCollectionEnabled).toHaveBeenLastCalledWith({ nama: 'analytics' }, false)
+    catat('putar_ayat')
+    expect(sdk.logEvent).toHaveBeenCalledOnce()
+    tabLain('hidup')
+    expect(sdk.setAnalyticsCollectionEnabled).toHaveBeenLastCalledWith({ nama: 'analytics' }, true)
+    catat('putar_ayat')
+    expect(sdk.logEvent).toHaveBeenCalledTimes(2)
+  })
+
+  it('lets a later choice in another tab undo a switch-off made in this one', async () => {
+    const { analitikHidup, aturAnalitik } = await muatModul()
+    aturAnalitik(false)
+    localStorage.setItem('aam:analitik', '"hidup"')
+    window.dispatchEvent(new StorageEvent('storage', { key: 'aam:analitik' }))
+    expect(analitikHidup()).toBe(true)
+  })
+
+  it('drops queued events when another tab turns the switch off, and ignores other keys', async () => {
+    const { catat, aturAnalitik } = await muatModul()
+    catat('pasang_aplikasi')
+    window.dispatchEvent(new StorageEvent('storage', { key: 'aam:tema' }))
+    localStorage.setItem('aam:analitik', '"mati"')
+    window.dispatchEvent(new StorageEvent('storage', { key: 'aam:analitik' }))
     aturAnalitik(true)
     catat('putar_ayat')
     await jalankanSenggang()

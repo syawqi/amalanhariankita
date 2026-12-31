@@ -51,12 +51,15 @@ export function Privasi() {
           <li>Saat aplikasi dipasang.</li>
         </ul>
         <p>
-          Google Analytics juga mencatat sendiri jenis perangkat dan peramban, perkiraan negara atau kota dari alamat IP,
-          dan pengenal acak yang disimpan di perangkat ini.
+          Google Analytics juga mencatat sendiri jenis perangkat dan peramban, bahasa dan ukuran layar perangkat, alamat
+          halaman yang Anda buka sebelumnya, bila ada, perkiraan negara atau kota dari alamat IP, dan pengenal acak yang
+          disimpan di perangkat ini. Ia juga mencatat kapan dan berapa lama aplikasi dipakai: kunjungan pertama, awal
+          tiap kunjungan, dan lamanya aplikasi aktif.
         </p>
         <p>
-          Yang tidak dikirim: lokasi untuk jadwal salat dan kiblat, isi daftar amalan Anda, bookmark, dan apa pun yang
-          Anda ketik.
+          Yang tidak dikirim: lokasi untuk jadwal salat dan kiblat, daftar amalan itu sendiri, bookmark, dan apa pun yang
+          Anda ketik. Tetapi karena halaman yang dibuka dan saat Anda menyimpan ikut dicatat, apa yang Anda simpan bisa
+          disimpulkan.
         </p>
         <p>Penerimanya Google. Kami memakai catatan itu hanya untuk memutuskan apa yang perlu diperbaiki.</p>
         <SakelarDataPemakaian />
